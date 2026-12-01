@@ -476,12 +476,12 @@
 
     .project-item {
       display: grid;
-      grid-template-columns: 26px minmax(0, 1fr) auto;
-      align-items: start;
+      grid-template-columns: 26px 150px minmax(0, 1fr) auto;
+      align-items: center;
       gap: 16px;
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 20px;
+      padding: 16px 20px;
       background: var(--item-bg);
       transition: border-color 0.18s ease, background 0.18s ease;
     }
@@ -496,9 +496,27 @@
       color: var(--green);
       font-size: 0.75rem;
       letter-spacing: 0.1em;
-      padding-top: 4px;
       font-variant-numeric: tabular-nums;
     }
+
+    .project-thumb {
+      display: block;
+      width: 150px;
+      height: 96px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-2);
+      overflow: hidden;
+      transition: border-color 0.18s ease;
+    }
+
+    .project-thumb svg { display: block; width: 100%; height: 100%; }
+
+    .project-item:hover .project-thumb { border-color: var(--green-2); }
+
+    .is-misaka .project-thumb { color: var(--green); }
+    .is-guard .project-thumb { color: var(--warning); }
+    .is-rag .project-thumb { color: var(--blue); }
 
     .project-body {
       display: grid;
@@ -519,10 +537,28 @@
       line-height: 1.55;
     }
 
+    .project-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .project-tags i {
+      font-style: normal;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 9px;
+      color: var(--muted);
+      background: var(--card-input);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+
     .project-link {
       color: var(--green);
       font-size: 0.78rem;
-      padding-top: 5px;
       white-space: nowrap;
       transition: transform 0.18s ease;
     }
@@ -531,12 +567,18 @@
       transform: translateX(3px);
     }
 
+    @media (max-width: 960px) {
+      .project-item { grid-template-columns: 26px 118px minmax(0, 1fr); }
+      .project-thumb { width: 118px; height: 76px; }
+      .project-link { display: none; }
+    }
+
     @media (max-width: 640px) {
       .project-item {
-        grid-template-columns: 34px minmax(0, 1fr);
-        gap: 12px;
+        grid-template-columns: 26px minmax(0, 1fr);
+        gap: 14px;
       }
-      .project-link { display: none; }
+      .project-thumb { display: none; }
     }
 
     .repo-note {
@@ -1009,27 +1051,83 @@
           </div>
         </div>
         <div class="project-list">
-          <a href="https://misakanet.org" target="_blank" rel="noreferrer" class="project-item">
+          <a href="https://misakanet.org" target="_blank" rel="noreferrer" class="project-item is-misaka">
             <span class="project-index">01</span>
+            <span class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 150 96" role="presentation">
+                <g stroke="currentColor" stroke-width="1.2" opacity="0.5" fill="none">
+                  <path d="M34 30 L62 44 M62 44 L46 68 M62 44 L96 32 M96 32 L116 56 M46 68 L84 72 M84 72 L116 56"/>
+                </g>
+                <g fill="currentColor" opacity="0.5">
+                  <circle cx="34" cy="30" r="2.8"/>
+                  <circle cx="46" cy="68" r="2.8"/>
+                  <circle cx="96" cy="32" r="2.8"/>
+                  <circle cx="84" cy="72" r="2.8"/>
+                  <circle cx="116" cy="56" r="2.8"/>
+                </g>
+                <circle cx="62" cy="44" r="10" fill="currentColor" opacity="0.14"/>
+                <circle cx="62" cy="44" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                <circle cx="62" cy="44" r="1.8" fill="currentColor"/>
+              </svg>
+            </span>
             <div class="project-body">
               <strong>MisakaNet</strong>
               <span>Failure-memory MCP server for AI coding agents. 393 indexed lessons.</span>
+              <span class="project-tags"><i>MCP</i><i>Python</i><i>Git-backed</i></span>
             </div>
             <span class="project-link">misakanet.org →</span>
           </a>
-          <a href="https://github.com/Ikalus1988/MisakaNet/tree/main/packages/fatal-guard" target="_blank" rel="noreferrer" class="project-item">
+          <a href="https://github.com/Ikalus1988/MisakaNet/tree/main/packages/fatal-guard" target="_blank" rel="noreferrer" class="project-item is-guard">
             <span class="project-index">02</span>
+            <span class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 150 96" role="presentation">
+                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.55">
+                  <rect x="16" y="20" width="66" height="11" rx="3"/>
+                  <rect x="16" y="37" width="54" height="11" rx="3"/>
+                  <rect x="16" y="54" width="60" height="11" rx="3"/>
+                  <rect x="16" y="71" width="38" height="11" rx="3"/>
+                </g>
+                <g stroke="currentColor" stroke-width="1.6" fill="none" opacity="0.95">
+                  <path d="M90 48 H104"/>
+                  <path d="M99 43 L105 48 L99 53"/>
+                </g>
+                <g stroke="currentColor" stroke-width="1.5" fill="none">
+                  <circle cx="124" cy="48" r="13" opacity="0.6"/>
+                  <path d="M118 48 L122.5 53 L131 42"/>
+                </g>
+              </svg>
+            </span>
             <div class="project-body">
               <strong>fatal-guard</strong>
               <span>Non-invasive crash capture for Node.js. Zero dependencies.</span>
+              <span class="project-tags"><i>Node.js</i><i>zero-dep</i><i>npm</i></span>
             </div>
             <span class="project-link">npm →</span>
           </a>
-          <a href="https://github.com/Ikalus1988/self-grow-wiki" target="_blank" rel="noreferrer" class="project-item">
+          <a href="https://github.com/Ikalus1988/self-grow-wiki" target="_blank" rel="noreferrer" class="project-item is-rag">
             <span class="project-index">03</span>
+            <span class="project-thumb" aria-hidden="true">
+              <svg viewBox="0 0 150 96" role="presentation">
+                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.55">
+                  <rect x="14" y="18" width="24" height="30" rx="3"/>
+                  <rect x="14" y="54" width="24" height="24" rx="3"/>
+                  <path d="M19 26 H33 M19 32 H33 M19 38 H28 M19 60 H33 M19 66 H30"/>
+                </g>
+                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.4">
+                  <path d="M42 33 C52 33 52 44 60 46 M42 66 C52 66 52 52 60 50"/>
+                </g>
+                <g fill="currentColor">
+                  <rect x="64" y="24" width="72" height="6" rx="3" opacity="0.85"/>
+                  <rect x="64" y="38" width="54" height="6" rx="3" opacity="0.6"/>
+                  <rect x="64" y="52" width="38" height="6" rx="3" opacity="0.42"/>
+                  <rect x="64" y="66" width="24" height="6" rx="3" opacity="0.28"/>
+                </g>
+              </svg>
+            </span>
             <div class="project-body">
               <strong>Industrial RAG</strong>
               <span>Hybrid retrieval for FANUC robot manuals. 190+ PDFs, 230k+ chunks.</span>
+              <span class="project-tags"><i>Python</i><i>Hybrid retrieval</i><i>Feishu</i></span>
             </div>
             <span class="project-link">GitHub →</span>
           </a>
