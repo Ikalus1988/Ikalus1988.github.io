@@ -112,6 +112,25 @@
     a { color: inherit; text-decoration: none; }
     a:hover { color: var(--green); }
 
+    ::selection {
+      background: rgba(63, 185, 80, 0.28);
+      color: var(--text);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--green);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
     .page {
       width: min(1120px, calc(100% - 40px));
       margin: 0 auto;
@@ -173,10 +192,10 @@
     }
 
     .hero {
-      min-height: calc(88vh - 74px);
+      min-height: auto;
       display: grid;
       align-content: center;
-      padding: 60px 0 42px;
+      padding: 56px 0 40px;
     }
 
     .kicker {
@@ -189,9 +208,10 @@
 
     h1 {
       margin: 0;
-      font-size: clamp(2.75rem, 9vw, 6.4rem);
-      line-height: 0.92;
-      letter-spacing: -0.08em;
+      font-size: clamp(2.75rem, 7.4vw, 5.4rem);
+      line-height: 0.94;
+      letter-spacing: -0.065em;
+      text-wrap: balance;
       overflow-wrap: anywhere;
     }
 
@@ -205,7 +225,7 @@
     .profile-avatar {
       margin: 0;
       color: var(--green);
-      font-size: clamp(0.5rem, 0.82vw, 0.62rem);
+      font-size: clamp(0.46rem, 0.72vw, 0.54rem);
       line-height: 1.08;
       letter-spacing: -0.04em;
       white-space: pre;
@@ -215,14 +235,14 @@
     }
 
     .identity {
-      margin: 16px 0 0;
+      margin: 12px 0 0;
       color: var(--muted);
       font-size: 0.92rem;
     }
 
     .claim {
       max-width: 820px;
-      margin: 34px 0 0;
+      margin: 28px 0 0;
       font-size: clamp(1rem, 2vw, 1.22rem);
       line-height: 1.7;
     }
@@ -235,9 +255,41 @@
       line-height: 1.85;
     }
 
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 22px 0 0;
+    }
+
+    .hero-stats div {
+      min-width: 148px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--item-bg);
+    }
+
+    .hero-stats strong {
+      display: block;
+      font-size: 1.22rem;
+      line-height: 1.2;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .hero-stats span {
+      display: block;
+      margin-top: 3px;
+      color: var(--muted);
+      font-size: 0.66rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
     details.pollution {
       max-width: 820px;
-      margin: 22px 0 0;
+      margin: 18px 0 0;
       color: var(--muted);
       font-size: 0.8125rem;
       border-left: 2px solid var(--border);
@@ -255,25 +307,28 @@
     details.pollution[open] summary::before { content: "[-] "; }
 
     .links {
-      display: grid;
+      display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      width: min(540px, 100%);
-      margin: 28px 0 0;
+      margin: 18px 0 0;
       font-size: 0.8125rem;
     }
 
     .links a {
-      display: block;
+      display: inline-flex;
+      align-items: center;
       color: var(--muted);
       border: 1px solid var(--border);
       background: var(--item-bg);
-      border-radius: 10px;
-      padding: 10px 12px;
+      border-radius: 999px;
+      padding: 8px 14px;
       overflow-wrap: anywhere;
+      transition: border-color 0.18s ease, color 0.18s ease;
     }
 
     .links a::before {
-      content: "> ";
+      content: ">";
+      margin-right: 7px;
       color: var(--green);
     }
 
@@ -283,7 +338,7 @@
     }
 
     section {
-      padding: 54px 0;
+      padding: 64px 0;
       border-top: 1px solid var(--border);
     }
 
@@ -292,20 +347,23 @@
       align-items: baseline;
       justify-content: space-between;
       gap: 16px;
-      margin-bottom: 24px;
+      margin-bottom: 28px;
     }
 
     .section-label {
+      margin: 0 0 6px;
       color: var(--green);
-      font-size: 0.8125rem;
-      letter-spacing: 0.12em;
+      font-size: 0.75rem;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
     h2 {
       margin: 0;
-      font-size: clamp(1.4rem, 3vw, 2rem);
-      letter-spacing: -0.05em;
+      font-size: clamp(1.5rem, 3.2vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.045em;
+      text-wrap: balance;
     }
 
     .muted { color: var(--muted); }
@@ -413,46 +471,70 @@
     .project-list {
       display: grid;
       gap: 10px;
-      max-width: 680px;
+      max-width: 860px;
     }
 
     .project-item {
       display: grid;
-      grid-template-columns: 130px 1fr auto;
-      align-items: center;
+      grid-template-columns: 26px minmax(0, 1fr) auto;
+      align-items: start;
       gap: 16px;
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 16px;
+      border-radius: 14px;
+      padding: 18px 20px;
       background: var(--item-bg);
-      transition: border-color 0.2s;
+      transition: border-color 0.18s ease, background 0.18s ease;
     }
 
     .project-item:hover {
       border-color: var(--green);
+      background: var(--card-flat);
       color: var(--text);
+    }
+
+    .project-index {
+      color: var(--green);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      padding-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .project-body {
+      display: grid;
+      gap: 5px;
+      min-width: 0;
     }
 
     .project-item strong {
       color: var(--text);
-      font-size: 0.92rem;
+      font-size: 1.1rem;
+      letter-spacing: -0.025em;
+      line-height: 1.35;
     }
 
-    .project-item span {
+    .project-item .project-body span {
       color: var(--muted);
-      font-size: 0.84rem;
+      font-size: 0.82rem;
+      line-height: 1.55;
     }
 
     .project-link {
       color: var(--green);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
+      padding-top: 5px;
       white-space: nowrap;
+      transition: transform 0.18s ease;
+    }
+
+    .project-item:hover .project-link {
+      transform: translateX(3px);
     }
 
     @media (max-width: 640px) {
       .project-item {
-        grid-template-columns: 1fr;
-        gap: 6px;
+        grid-template-columns: 34px minmax(0, 1fr);
+        gap: 12px;
       }
       .project-link { display: none; }
     }
@@ -661,11 +743,12 @@
       background: var(--case-bg);
       padding: 18px;
       min-height: 220px;
-      transition: border-color 0.2s, background 0.2s;
+      transition: border-color 0.18s ease, background 0.18s ease, transform 0.18s ease;
     }
     .case-card:hover {
       border-color: var(--green);
       background: var(--case-hover);
+      transform: translateY(-2px);
     }
 
     .case-card.featured {
@@ -847,7 +930,7 @@
       <a class="brand" href="#profile" aria-label="Ikalus1988 home"><span class="brand-mark">&gt;_</span><span>Ikalus1988</span></a>
       <nav aria-label="Primary navigation">
         <a href="#profile">Profile</a>
-        <a href="#projects">Projects</a>
+        <a href="#projects">Work</a>
         <a href="#repositories">Repos</a>
         <a href="#artifacts">Proof</a>
         <a href="#cases">Notes</a>
@@ -902,6 +985,11 @@
         </div>
         <p class="claim">MisakaNet turns real engineering failures into searchable lessons for Cursor, Claude, Codex, and other coding agents. One agent's failure shouldn't be another agent's lesson.</p>
         <p class="claim-cn">一个 Agent 踩过的坑，不该让其他 Agent 再踩一次。MisakaNet 将真实工程失败经验转化为编程 Agent 可搜索的课程。</p>
+        <div class="hero-stats" aria-label="Activity at a glance">
+          <div><strong>3,200</strong><span>commits / 90 days</span></div>
+          <div><strong>567</strong><span>stars · MisakaNet</span></div>
+          <div><strong>12</strong><span>active repositories</span></div>
+        </div>
         <details class="pollution">
           <summary>automation pollution / 抗自动化污染</summary>
           <p>Automation pollution refers to the progressive degradation of knowledge quality when automated systems (bots, scrapers, LLM-generated content) write back into a knowledge base without human audit.</p>
@@ -916,24 +1004,33 @@
       <section id="projects" aria-labelledby="projects-title">
         <div class="section-head">
           <div>
-            <p class="section-label">02 / Projects</p>
-            <h2 id="projects-title">Things I build</h2>
+            <p class="section-label">02 / Work</p>
+            <h2 id="projects-title">Selected work</h2>
           </div>
         </div>
         <div class="project-list">
           <a href="https://misakanet.org" target="_blank" rel="noreferrer" class="project-item">
-            <strong>MisakaNet</strong>
-            <span>Failure-memory MCP server for AI coding agents. 393 indexed lessons.</span>
+            <span class="project-index">01</span>
+            <div class="project-body">
+              <strong>MisakaNet</strong>
+              <span>Failure-memory MCP server for AI coding agents. 393 indexed lessons.</span>
+            </div>
             <span class="project-link">misakanet.org →</span>
           </a>
           <a href="https://github.com/Ikalus1988/MisakaNet/tree/main/packages/fatal-guard" target="_blank" rel="noreferrer" class="project-item">
-            <strong>fatal-guard</strong>
-            <span>Non-invasive crash capture for Node.js. Zero dependencies.</span>
+            <span class="project-index">02</span>
+            <div class="project-body">
+              <strong>fatal-guard</strong>
+              <span>Non-invasive crash capture for Node.js. Zero dependencies.</span>
+            </div>
             <span class="project-link">npm →</span>
           </a>
           <a href="https://github.com/Ikalus1988/self-grow-wiki" target="_blank" rel="noreferrer" class="project-item">
-            <strong>Industrial RAG</strong>
-            <span>Hybrid retrieval for FANUC robot manuals. 190+ PDFs, 230k+ chunks.</span>
+            <span class="project-index">03</span>
+            <div class="project-body">
+              <strong>Industrial RAG</strong>
+              <span>Hybrid retrieval for FANUC robot manuals. 190+ PDFs, 230k+ chunks.</span>
+            </div>
             <span class="project-link">GitHub →</span>
           </a>
         </div>
