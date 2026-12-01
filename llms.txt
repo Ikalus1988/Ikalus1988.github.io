@@ -14,7 +14,7 @@ MisakaNet is a decentralized swarm knowledge base focused on autonomous nodes, v
 
 - Site: https://misakanet.org
 - Journey: https://misakanet.org/journey/
-- Snapshot: 2026-12-01
+- Snapshot as of 2026-12-01 (stars, lessons, commits and ranking below are as of this date)
 - Metrics: 1,200 indexed lessons, 8 hosted MCP tools (11 in the local stdio server), one-command setup for every supported client
 
 ## Secondary Project
@@ -25,7 +25,7 @@ Industrial RAG Knowledge Base is a Feishu-native RAG system for FANUC industrial
 - Code Status: Semi-Private / Architectural Archive
 - Data Status: Proprietary data scrubbed
 - Metrics: 190+ PDFs, 230k+ chunks, 120-360x lookup speedup, 4-layer quality loop
-- Snapshot: 2026-07-29 (not re-measured since; pipeline frozen 2026-07-02)
+- Snapshot as of 2026-07-29 (not re-measured since; pipeline frozen 2026-07-02)
 
 ## Other Artifacts (fingerprinted)
 
