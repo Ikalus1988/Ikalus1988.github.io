@@ -6,6 +6,14 @@
   <meta name="description" content="Ikalus1988 — I build auditable knowledge systems for AI agents. MisakaNet, fatal-guard, industrial RAG.">
   <meta name="theme-color" content="#0d1117">
   <meta name="llms" content="llms.txt">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ikalus1988">
+  <meta property="og:title" content="Ikalus1988 · AI Agent Infrastructure">
+  <meta property="og:description" content="I build auditable knowledge systems for AI agents. MisakaNet, fatal-guard, industrial RAG.">
+  <meta property="og:url" content="https://ikalus1988.github.io/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Ikalus1988 · AI Agent Infrastructure">
+  <meta name="twitter:description" content="I build auditable knowledge systems for AI agents. MisakaNet, fatal-guard, industrial RAG.">
   <link rel="manifest" href="manifest.json">
   <script type="application/ld+json">
   {
@@ -510,7 +518,15 @@
       transition: border-color 0.18s ease;
     }
 
-    .project-thumb svg { display: block; width: 100%; height: 100%; }
+    .project-thumb svg {
+      display: block;
+      width: 100%;
+      height: 100%;
+      opacity: 0.88;
+      transition: opacity 0.18s ease;
+    }
+
+    .project-item:hover .project-thumb svg { opacity: 1; }
 
     .project-item:hover .project-thumb { border-color: var(--green-2); }
 
@@ -1072,7 +1088,7 @@
             </span>
             <div class="project-body">
               <strong>MisakaNet</strong>
-              <span>Failure-memory MCP server for AI coding agents. 393 indexed lessons.</span>
+              <span>Failure-memory MCP server for AI coding agents. 1,200 indexed lessons.</span>
               <span class="project-tags"><i>MCP</i><i>Python</i><i>Git-backed</i></span>
             </div>
             <span class="project-link">misakanet.org →</span>
@@ -1283,16 +1299,16 @@
         </div>
 
         <div class="artifact-grid">
-          <article class="card primary" data-snapshot-date="2026-07-29">
+          <article class="card primary" data-snapshot-date="2026-12-01">
             <h3><span class="green">MisakaNet</span> · Decentralized Swarm Knowledge Base</h3>
             <p>Primary artifact and narrative center: a Git-backed swarm knowledge system for verified lessons, autonomous nodes, audit loops, and public construction.</p>
             <div class="metrics" aria-label="MisakaNet metrics">
               <div class="metric"><strong>Active Sandbox</strong><span>Status</span></div>
-              <div class="metric"><strong>300+</strong><span>GitHub Stars</span></div>
-              <div class="metric"><strong>393</strong><span>Indexed Lessons</span></div>
+              <div class="metric"><strong>567</strong><span>GitHub Stars</span></div>
+              <div class="metric"><strong>1,200</strong><span>Indexed Lessons</span></div>
               <div class="metric"><strong>Git-backed</strong><span>Knowledge State</span></div>
             </div>
-            <p class="snapshot">Snapshot updated: 2026-07-29</p>
+            <p class="snapshot">Snapshot updated: 2026-12-01</p>
             <p class="stale-warning" data-stale-warning></p>
             <div class="actions">
               <a class="button" href="https://misakanet.org" target="_blank" rel="noreferrer">Open MisakaNet</a>
@@ -1482,9 +1498,9 @@
         'Project: MisakaNet',
         'Type: Decentralized Swarm Knowledge Base',
         'Status: Active Sandbox',
-        'Stars: 300+ GitHub Stars',
-        'Lessons: 393 Indexed Lessons',
-        'Snapshot: 2026-09-16',
+        'Stars: 567 GitHub Stars',
+        'Lessons: 1,200 Indexed Lessons',
+        'Snapshot: 2026-12-01',
         'Link: https://misakanet.org',
         'Journey: https://misakanet.org/journey/'
       ],

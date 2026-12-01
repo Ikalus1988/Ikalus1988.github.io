@@ -24,11 +24,11 @@
     "machine_spec": "https://misakanet.org/journey/scenario_191.json",
     "metrics": {
       "nodes": "235+ Registered Nodes",
-      "lessons": "765 Indexed Lessons",
+      "lessons": "1200 Indexed Lessons",
       "status": "Active Sandbox"
     },
     "snapshot": {
-      "updated": "2026-07-29"
+      "updated": "2026-12-01"
     }
   },
   "secondary_projects": [

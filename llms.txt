@@ -14,8 +14,8 @@ MisakaNet is a decentralized swarm knowledge base focused on autonomous nodes, v
 
 - Site: https://misakanet.org
 - Journey: https://misakanet.org/journey/
-- Snapshot: 2026-11-01
-- Metrics: 765 indexed lessons across 49 domains, 8 hosted MCP tools (11 in the local stdio server), one-command setup for every supported client
+- Snapshot: 2026-12-01
+- Metrics: 1,200 indexed lessons, 8 hosted MCP tools (11 in the local stdio server), one-command setup for every supported client
 
 ## Secondary Project
 
