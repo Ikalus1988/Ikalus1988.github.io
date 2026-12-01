@@ -13,7 +13,7 @@
   "profile": {
     "claim_en": "I build small, auditable, long-running knowledge systems for swarm intelligence, industrial RAG, decentralized knowledge, and automation-resistant engineering.",
     "claim_zh": "我构建小型、可审计、可长期运行的知识系统，关注群体智能、工业 RAG、去中心化知识库与抗自动化污染的工程实践。",
-    "automation_pollution_definition": "Automation pollution refers to the progressive degradation of knowledge quality when automated systems, including bots, scrapers, and LLM-generated content, write back into a knowledge base without human audit."
+    "automation_pollution_definition": "Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used. Each entry looks like knowledge; none of it is evidence. Enforced by evidence rather than rate limits: every lesson carries its source session, the verified command, and the conditions it held under; no match returns no_match instead of an invented lesson."
   },
   "primary_project": {
     "name": "MisakaNet",

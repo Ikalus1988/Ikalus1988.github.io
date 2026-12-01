@@ -11,7 +11,12 @@
   <meta property="og:title" content="Ikalus1988 · AI Agent Infrastructure">
   <meta property="og:description" content="I build auditable knowledge systems for AI agents. MisakaNet, fatal-guard, industrial RAG.">
   <meta property="og:url" content="https://ikalus1988.github.io/">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:image" content="https://ikalus1988.github.io/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ikalus1988 — auditable knowledge systems for AI agents">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ikalus1988.github.io/og.png">
   <meta name="twitter:title" content="Ikalus1988 · AI Agent Infrastructure">
   <meta name="twitter:description" content="I build auditable knowledge systems for AI agents. MisakaNet, fatal-guard, industrial RAG.">
   <link rel="manifest" href="manifest.json">
@@ -22,6 +27,7 @@
     "name": "Ikalus1988",
     "description": "I build auditable knowledge systems for AI agents",
     "url": "https://ikalus1988.github.io",
+    "image": "https://ikalus1988.github.io/og.png",
     "knowsAbout": ["MCP Servers", "AI Agent Infrastructure", "Industrial RAG", "Failure Memory", "Automation-Resistant Engineering"],
     "mainEntityOfPage": {
       "@type": "WebSite",
@@ -345,6 +351,15 @@
       border-color: var(--green-2);
     }
 
+    .links a .meta {
+      margin-left: 8px;
+      color: var(--muted);
+      font-size: 0.72rem;
+      opacity: 0.72;
+    }
+
+    .links a:hover .meta { opacity: 0.95; }
+
     section {
       padding: 64px 0;
       border-top: 1px solid var(--border);
@@ -567,8 +582,8 @@
       padding: 2px 9px;
       color: var(--muted);
       background: var(--card-input);
-      font-size: 0.64rem;
-      letter-spacing: 0.04em;
+      font-size: 0.68rem;
+      letter-spacing: 0.035em;
       white-space: nowrap;
     }
 
@@ -969,7 +984,7 @@
       h1 { font-size: clamp(2.4rem, 16vw, 4.5rem); }
       .claim { margin-top: 24px; }
       details.pollution:not([open]) p { display: none; }
-      .links a .url { display: none; }
+      .links a .url, .links a .meta { display: none; }
       .links a .mobile-label { display: inline; }
       section { padding: 40px 0; }
       .metrics { grid-template-columns: 1fr; }
@@ -1048,15 +1063,19 @@
           <div><strong>567</strong><span>stars · MisakaNet</span></div>
           <div><strong>12</strong><span>active repositories</span></div>
         </div>
+        <div class="links" aria-label="Core links">
+          <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer"><span class="url">github.com/Ikalus1988</span><span class="meta">63 repos · 12 private</span><span class="mobile-label">GitHub</span></a>
+          <a href="https://misakanet.org" target="_blank" rel="noreferrer"><span class="url">misakanet.org</span><span class="meta">1,200 lessons</span><span class="mobile-label">MisakaNet</span></a>
+          <a href="https://misakanet.org/journey/" target="_blank" rel="noreferrer"><span class="url">journey</span><span class="meta">build log · machine spec</span><span class="mobile-label">Journey</span></a>
+        </div>
         <details class="pollution">
           <summary>automation pollution / 抗自动化污染</summary>
-          <p>Automation pollution refers to the progressive degradation of knowledge quality when automated systems (bots, scrapers, LLM-generated content) write back into a knowledge base without human audit.</p>
-          <p>当机器人、爬虫、LLM 生成内容等自动化系统未经人工审计就回写知识库时，知识质量会逐步退化；相关工程实践的目标就是阻止这种退化进入长期知识资产。</p>
+          <p>Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used. Each entry looks like knowledge; none of it is evidence.</p>
+          <p>自动化污染指的是知识退化的速度快于审计速度：机器人、爬虫与 LLM 输出回写重复条目、编造的引用、以及没人真正用成功过的修法——看起来都像知识，但没有一条是证据。</p>
+          <p>The answer here is not rate limiting but evidence: every lesson carries the session it came from, the command that was verified, and the conditions it held under. When nothing matches, MisakaNet returns <code>no_match</code> instead of inventing a lesson.</p>
+          <p>这里的做法不是限流，而是让每条知识自带证据：来源会话、验证过的命令、生效条件。查不到时返回 <code>no_match</code>，而不是编一条课程。</p>
+          <p>Applied in: MisakaNet intake audit · Industrial RAG brand-pollution filter · the shared pattern behind both is <em>resist pollution, preserve evidence, keep knowledge auditable</em>.</p>
         </details>
-        <div class="links" aria-label="Core links">
-          <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer"><span class="url">github.com/Ikalus1988</span><span class="mobile-label">GitHub</span></a>
-          <a href="https://misakanet.org" target="_blank" rel="noreferrer"><span class="url">misakanet.org</span><span class="mobile-label">MisakaNet</span></a>
-        </div>
       </section>
 
       <section id="projects" aria-labelledby="projects-title">
@@ -1071,17 +1090,17 @@
             <span class="project-index">01</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.2" opacity="0.5" fill="none">
+                <g stroke="currentColor" stroke-width="1.4" opacity="0.72" fill="none">
                   <path d="M34 30 L62 44 M62 44 L46 68 M62 44 L96 32 M96 32 L116 56 M46 68 L84 72 M84 72 L116 56"/>
                 </g>
-                <g fill="currentColor" opacity="0.5">
+                <g fill="currentColor" opacity="0.75">
                   <circle cx="34" cy="30" r="2.8"/>
                   <circle cx="46" cy="68" r="2.8"/>
                   <circle cx="96" cy="32" r="2.8"/>
                   <circle cx="84" cy="72" r="2.8"/>
                   <circle cx="116" cy="56" r="2.8"/>
                 </g>
-                <circle cx="62" cy="44" r="10" fill="currentColor" opacity="0.14"/>
+                <circle cx="62" cy="44" r="10" fill="currentColor" opacity="0.2"/>
                 <circle cx="62" cy="44" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
                 <circle cx="62" cy="44" r="1.8" fill="currentColor"/>
               </svg>
@@ -1097,7 +1116,7 @@
             <span class="project-index">02</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.55">
+                <g stroke="currentColor" stroke-width="1.4" fill="none" opacity="0.82">
                   <rect x="16" y="20" width="66" height="11" rx="3"/>
                   <rect x="16" y="37" width="54" height="11" rx="3"/>
                   <rect x="16" y="54" width="60" height="11" rx="3"/>
@@ -1124,19 +1143,19 @@
             <span class="project-index">03</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.55">
+                <g stroke="currentColor" stroke-width="1.4" fill="none" opacity="0.82">
                   <rect x="14" y="18" width="24" height="30" rx="3"/>
                   <rect x="14" y="54" width="24" height="24" rx="3"/>
                   <path d="M19 26 H33 M19 32 H33 M19 38 H28 M19 60 H33 M19 66 H30"/>
                 </g>
-                <g stroke="currentColor" stroke-width="1.2" fill="none" opacity="0.4">
+                <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.62">
                   <path d="M42 33 C52 33 52 44 60 46 M42 66 C52 66 52 52 60 50"/>
                 </g>
                 <g fill="currentColor">
-                  <rect x="64" y="24" width="72" height="6" rx="3" opacity="0.85"/>
-                  <rect x="64" y="38" width="54" height="6" rx="3" opacity="0.6"/>
-                  <rect x="64" y="52" width="38" height="6" rx="3" opacity="0.42"/>
-                  <rect x="64" y="66" width="24" height="6" rx="3" opacity="0.28"/>
+                  <rect x="64" y="24" width="72" height="6" rx="3" opacity="0.92"/>
+                  <rect x="64" y="38" width="54" height="6" rx="3" opacity="0.74"/>
+                  <rect x="64" y="52" width="38" height="6" rx="3" opacity="0.58"/>
+                  <rect x="64" y="66" width="24" height="6" rx="3" opacity="0.42"/>
                 </g>
               </svg>
             </span>

@@ -6,7 +6,7 @@ Core identity: Auditable Knowledge Systems Builder.
 
 Primary claim: I build small, auditable, long-running knowledge systems for swarm intelligence, industrial RAG, decentralized knowledge, and automation-resistant engineering.
 
-Automation pollution refers to the progressive degradation of knowledge quality when automated systems, including bots, scrapers, and LLM-generated content, write back into a knowledge base without human audit.
+Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used — each entry looks like knowledge, none of it is evidence. The practice here is evidentiary rather than rate-limiting: every lesson carries the session it came from, the command that was verified, and the conditions it held under; when nothing matches, MisakaNet returns no_match instead of inventing a lesson.
 
 ## Primary Project
 
