@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Ranked 13th of 2,074 GitHub MCP servers on Glama's list — and the honest reading of it: the score is quality times keyword proximity, and the loud part was the 0.60. Plus what actually moved today (TDQS 4.2 → 4.4) and the milestones behind it.">
   <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Ranked 13th of 2,074">
+  <meta property="og:description" content="Glama's #13 of 2,074, and the arithmetic behind it: quality 85.3 × relevance 0.60.">
+  <meta property="og:url" content="https://ikalus1988.github.io/cases/ranked-13th-of-2074.html">
+  <meta property="og:image" content="https://ikalus1988.github.io/og/cases-ranked-13th-of-2074.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Ranked 13th of 2,074">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ranked 13th of 2,074">
+  <meta name="twitter:description" content="Glama's #13 of 2,074, and the arithmetic behind it: quality 85.3 × relevance 0.60.">
+  <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-ranked-13th-of-2074.png">
+  <link rel="canonical" href="https://ikalus1988.github.io/cases/ranked-13th-of-2074.html">
   <title>Ranked 13th of 2,074 · Ikalus1988</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; --shadow: rgba(1,4,9,0.78); }
@@ -19,9 +32,12 @@
     h3 { font-size: 1rem; margin: 24px 0 8px; }
     p { margin: 0 0 16px; color: var(--muted); }
     .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
-    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 26px; display: inline-block;
+            padding: 6px 2px; }
     .back:hover { color: var(--green); }
-    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px;
+           font-size: 0.88em; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
     pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 16px 0; }
     pre code { background: none; padding: 0; border-radius: 0; }
     blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
@@ -37,7 +53,38 @@
     .timeline li.fail::before { color: var(--danger); }
     .timeline li.done::before { color: var(--green); }
     .timeline li span { color: var(--muted); font-size: 0.78rem; }
-    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+    .article-nav {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 48px 0 0;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .article-nav a { color: var(--muted); padding: 6px 2px; }
+    .article-nav a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .page { padding: 24px 0 64px; }
+      h1 { font-size: 1.25rem; }
+      pre { font-size: 0.72rem; padding: 10px; }
+      blockquote { padding: 6px 12px; }
+      .meta { font-size: 0.76rem; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      table { border: 0; margin: 14px 0; }
+      tr { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+      td { border: 0; padding: 3px 0; }
+      td::before {
+        content: attr(data-label); display: block;
+        color: var(--green); font-size: 0.68rem; letter-spacing: 0.08em;
+        text-transform: uppercase; opacity: 0.85;
+      }
+      td:empty, td[data-label=""] { display: none; }
+      tr td:first-child {
+        font-size: 0.95rem; font-weight: 700; color: var(--text);
+        padding-bottom: 6px;
+      }
+      tr td:first-child::before { content: none; }
+      tr td[colspan] { font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -64,14 +111,14 @@
   <table>
     <thead><tr><th>term</th><th>weight</th><th>score</th><th>what it means</th></tr></thead>
     <tbody>
-      <tr><td>Adoption</td><td>40%</td><td>72</td><td>stars, installs, "used through Glama"</td></tr>
-      <tr><td>Maintenance</td><td>24%</td><td>100</td><td>release cadence, issue response</td></tr>
-      <tr><td>Momentum</td><td>14%</td><td>85</td><td>star velocity, recent activity</td></tr>
-      <tr><td>Tool quality</td><td>13%</td><td>88</td><td>TDQS — the tool-description audit</td></tr>
-      <tr><td>Trust</td><td>9%</td><td>100</td><td>license, provenance, transparency</td></tr>
-      <tr><td colspan="2"><strong>weighted mean</strong></td><td colspan="2"><strong>85.3</strong></td></tr>
-      <tr><td colspan="2">× relevance</td><td colspan="2"><strong>0.60</strong> (the keyword is <em>tagged</em>, not <em>declared</em>)</td></tr>
-      <tr><td colspan="2"><strong>= 51.2 → #13</strong></td><td colspan="2">an 85.3 weighted mean would sit around #9 on the same page</td></tr>
+      <tr><td data-label="term">Adoption</td><td data-label="weight">40%</td><td data-label="score">72</td><td data-label="what it means">stars, installs, "used through Glama"</td></tr>
+      <tr><td data-label="term">Maintenance</td><td data-label="weight">24%</td><td data-label="score">100</td><td data-label="what it means">release cadence, issue response</td></tr>
+      <tr><td data-label="term">Momentum</td><td data-label="weight">14%</td><td data-label="score">85</td><td data-label="what it means">star velocity, recent activity</td></tr>
+      <tr><td data-label="term">Tool quality</td><td data-label="weight">13%</td><td data-label="score">88</td><td data-label="what it means">TDQS — the tool-description audit</td></tr>
+      <tr><td data-label="term">Trust</td><td data-label="weight">9%</td><td data-label="score">100</td><td data-label="what it means">license, provenance, transparency</td></tr>
+      <tr><td colspan="2" data-label=""><strong>weighted mean</strong></td><td colspan="2" data-label=""><strong>85.3</strong></td></tr>
+      <tr><td colspan="2" data-label="">× relevance</td><td colspan="2" data-label=""><strong>0.60</strong> (the keyword is <em>tagged</em>, not <em>declared</em>)</td></tr>
+      <tr><td colspan="2" data-label=""><strong>= 51.2 → #13</strong></td><td colspan="2" data-label="">an 85.3 weighted mean would sit around #9 on the same page</td></tr>
     </tbody>
   </table>
 
@@ -92,11 +139,11 @@
   <table>
     <thead><tr><th></th><th>2026-10-23</th><th>2026-11-01 15:25</th></tr></thead>
     <tbody>
-      <tr><td>TDQS</td><td>4.2 / 5.0</td><td><strong>A 4.4 / 5.0</strong></td></tr>
-      <tr><td>Behavior</td><td>—</td><td><strong>5 / 5</strong> — "annotations already declare read-only, idempotent, open-world, non-destructive"</td></tr>
-      <tr><td>Conciseness</td><td>4 / 5</td><td><strong>5 / 5</strong></td></tr>
-      <tr><td>Completeness</td><td>—</td><td><strong>5 / 5</strong></td></tr>
-      <tr><td>Disambiguation</td><td>3 / 5</td><td><strong>3 / 5</strong> — "three tools all match a" … still the one that did not move</td></tr>
+      <tr><td data-label="">TDQS</td><td data-label="2026-10-23">4.2 / 5.0</td><td data-label="2026-11-01 15:25"><strong>A 4.4 / 5.0</strong></td></tr>
+      <tr><td data-label="">Behavior</td><td data-label="2026-10-23">—</td><td data-label="2026-11-01 15:25"><strong>5 / 5</strong> — "annotations already declare read-only, idempotent, open-world, non-destructive"</td></tr>
+      <tr><td data-label="">Conciseness</td><td data-label="2026-10-23">4 / 5</td><td data-label="2026-11-01 15:25"><strong>5 / 5</strong></td></tr>
+      <tr><td data-label="">Completeness</td><td data-label="2026-10-23">—</td><td data-label="2026-11-01 15:25"><strong>5 / 5</strong></td></tr>
+      <tr><td data-label="">Disambiguation</td><td data-label="2026-10-23">3 / 5</td><td data-label="2026-11-01 15:25"><strong>3 / 5</strong> — "three tools all match a" … still the one that did not move</td></tr>
     </tbody>
   </table>
 
@@ -128,6 +175,11 @@
   <p>Second, <strong>the thing that moved was not marketing</strong>. The score went up because eleven tools started telling clients what they do to the world, and a test now keeps them telling it. If the list had stayed at 4.2 while the annotations were correct, that would have been the more interesting outcome — and it would have been the one I wrote up instead.</p>
 
   <p><em>The list: <a href="https://glama.ai/mcp/best/github">glama.ai/mcp/best/github</a> · the server page: <a href="https://glama.ai/mcp/servers/Ikalus1988/MisakaNet">glama.ai/mcp/servers/Ikalus1988/MisakaNet</a> · the repository: <a href="https://github.com/Ikalus1988/MisakaNet">github.com/Ikalus1988/MisakaNet</a></em></p>
+  <nav class="article-nav">
+    <a href="/notes/">← All notes</a>
+    <a href="/">← Back to hub</a>
+    <a href="/now/">What I am working on →</a>
+  </nav>
 </div>
 </body>
 </html>

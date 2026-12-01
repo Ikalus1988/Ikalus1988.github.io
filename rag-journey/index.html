@@ -3,6 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="从 FANUC PDF 到向量知识库：混合检索、实体索引、RRF 融合与 Bad Case 驱动的质量循环。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Industrial RAG: from 190 manuals to a self-evolving knowledge base">
+<meta property="og:description" content="从 FANUC PDF 到向量知识库：混合检索、实体索引、RRF 融合与 Bad Case 驱动的质量循环。">
+<meta property="og:url" content="https://ikalus1988.github.io/rag-journey/">
+<meta property="og:image" content="https://ikalus1988.github.io/og/rag-journey.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="工业 RAG 知识库 — 自我演进旅程">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Industrial RAG: from 190 manuals to a self-evolving knowledge base">
+<meta name="twitter:description" content="从 FANUC PDF 到向量知识库：混合检索、实体索引、RRF 融合与 Bad Case 驱动的质量循环。">
+<meta name="twitter:image" content="https://ikalus1988.github.io/og/rag-journey.png">
+<link rel="canonical" href="https://ikalus1988.github.io/rag-journey/">
 <title>工业 RAG 知识库 — 自我演进旅程</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -93,6 +107,26 @@ h1{font-size:1.5rem;font-weight:600;color:#58a6ff;margin-bottom:.25rem}
 .node-item{display:flex;flex-direction:column;align-items:center;padding:.5rem .75rem;border:1px solid #30363d;border-radius:6px;background:#0d1117;font-size:.75rem}
 .node-item .num{font-size:.6rem;color:#8b949e}
 .arrow{color:#30363d;font-size:1.2rem}
+
+/* Mobile: keep the journey timeline on-screen */
+.step-dot{min-width:0}
+@media (max-width:640px){
+  body{padding:1.25rem .75rem}
+  h1{font-size:1.15rem}
+  .subtitle{font-size:.8rem;margin-bottom:1.25rem}
+  .progress-bar{gap:0;padding:0 0 1.9rem;overflow:visible;justify-content:space-between;position:relative}
+  .step-dot{flex:1 1 auto;min-width:0}
+  .dot{width:20px;height:20px;font-size:.6rem}
+  .dot-label{display:none}
+  .step-dot.active .dot-label{
+    display:block;position:absolute;top:26px;left:50%;transform:translateX(-50%);
+    white-space:nowrap;font-size:.66rem;line-height:1.2;letter-spacing:0;
+  }
+  .step-dot::after{top:10px}
+  .card{padding:1rem}
+  .card-body{font-size:.84rem}
+  .card-body pre,.log{font-size:.7rem}
+}
 </style>
 </head>
 <body>

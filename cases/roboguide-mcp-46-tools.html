@@ -6,6 +6,19 @@
   <meta name="description" content="roboguide-mcp: 46 MCP tools across 4 channels for FANUC ROBOGUIDE cells in 22 days — why tool count is a design problem before it is an achievement.">
   <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="article">
+  <meta property="og:title" content="46 MCP tools for a robot cell simulator, in 22 days">
+  <meta property="og:description" content="46 MCP tools across 4 channels for ROBOGUIDE cells: backup → workcell in 22 days.">
+  <meta property="og:url" content="https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html">
+  <meta property="og:image" content="https://ikalus1988.github.io/og/cases-roboguide-mcp-46-tools.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="46 MCP tools for a robot cell simulator, in 22 days">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="46 MCP tools for a robot cell simulator, in 22 days">
+  <meta name="twitter:description" content="46 MCP tools across 4 channels for ROBOGUIDE cells: backup → workcell in 22 days.">
+  <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-roboguide-mcp-46-tools.png">
+  <link rel="canonical" href="https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html">
+  <meta property="og:type" content="article">
   <meta property="og:title" content="46 MCP tools for a robot cell simulator, in 22 days · Ikalus1988">
   <meta property="og:description" content="MCP remote control for ROBOGUIDE cells: 46 tools, 4 channels, backup → workcell. Why the tool count is a design problem, not a trophy.">
   <title>46 MCP tools for a robot cell simulator, in 22 days · Ikalus1988</title>
@@ -22,9 +35,12 @@
     h3 { font-size: 1rem; margin: 24px 0 8px; }
     p { margin: 0 0 16px; color: var(--muted); }
     .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
-    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 26px; display: inline-block;
+            padding: 6px 2px; }
     .back:hover { color: var(--green); }
-    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px;
+           font-size: 0.88em; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
     blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
     blockquote p { margin: 4px 0; }
     table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.84rem; }
@@ -36,7 +52,38 @@
     .timeline li { padding: 4px 0 4px 20px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; font-size: 0.88rem; }
     .timeline li::before { content: '◆'; position: absolute; left: -10px; color: var(--green); font-size: 0.7rem; top: 6px; }
     .timeline li span { color: var(--muted); font-size: 0.78rem; }
-    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+    .article-nav {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 48px 0 0;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .article-nav a { color: var(--muted); padding: 6px 2px; }
+    .article-nav a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .page { padding: 24px 0 64px; }
+      h1 { font-size: 1.25rem; }
+      pre { font-size: 0.72rem; padding: 10px; }
+      blockquote { padding: 6px 12px; }
+      .meta { font-size: 0.76rem; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      table { border: 0; margin: 14px 0; }
+      tr { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+      td { border: 0; padding: 3px 0; }
+      td::before {
+        content: attr(data-label); display: block;
+        color: var(--green); font-size: 0.68rem; letter-spacing: 0.08em;
+        text-transform: uppercase; opacity: 0.85;
+      }
+      td:empty, td[data-label=""] { display: none; }
+      tr td:first-child {
+        font-size: 0.95rem; font-weight: 700; color: var(--text);
+        padding-bottom: 6px;
+      }
+      tr td:first-child::before { content: none; }
+      tr td[colspan] { font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -88,8 +135,11 @@
   </ul>
 
   <p>If you want the read-only half of this picture today, <a href="https://misakanet.org">MisakaNet</a> answers "how did this fail before" in one search, and <a href="/rag-journey/">the RAG journey</a> explains how the 190+ PDFs behind it were made searchable.</p>
-
-  <p><a href="/">← back to hub</a></p>
+  <nav class="article-nav">
+    <a href="/notes/">← All notes</a>
+    <a href="/">← Back to hub</a>
+    <a href="/now/">What I am working on →</a>
+  </nav>
 </div>
 </body>
 </html>

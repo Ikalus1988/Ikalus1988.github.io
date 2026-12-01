@@ -5,6 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="What 3,775 Commits Actually Buy — a composition analysis of a failure-memory knowledge base: 40% machine bookkeeping, 26% feature and fix work, and the four things a person who does not know AI actually receives.">
   <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="What 3,775 Commits Actually Buy">
+  <meta property="og:description" content="A composition analysis: 40% machine bookkeeping, 26% feature and fix work, four real deliverables.">
+  <meta property="og:url" content="https://ikalus1988.github.io/cases/what-3775-commits-actually-buy.html">
+  <meta property="og:image" content="https://ikalus1988.github.io/og/cases-what-3775-commits-actually-buy.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="What 3,775 Commits Actually Buy">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="What 3,775 Commits Actually Buy">
+  <meta name="twitter:description" content="A composition analysis: 40% machine bookkeeping, 26% feature and fix work, four real deliverables.">
+  <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-what-3775-commits-actually-buy.png">
+  <link rel="canonical" href="https://ikalus1988.github.io/cases/what-3775-commits-actually-buy.html">
   <title>What 3,775 Commits Actually Buy · Ikalus1988</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; --shadow: rgba(1,4,9,0.78); }
@@ -19,9 +32,12 @@
     h3 { font-size: 1rem; margin: 24px 0 8px; }
     p { margin: 0 0 16px; color: var(--muted); }
     .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
-    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 26px; display: inline-block;
+            padding: 6px 2px; }
     .back:hover { color: var(--green); }
-    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px;
+           font-size: 0.88em; overflow-wrap: anywhere; }
+    pre code { overflow-wrap: normal; }
     pre { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 14px; overflow-x: auto; font-size: 0.82rem; line-height: 1.5; margin: 16px 0; }
     pre code { background: none; padding: 0; border-radius: 0; }
     blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
@@ -37,7 +53,38 @@
     .timeline li.fail::before { color: var(--danger); }
     .timeline li.done::before { color: var(--green); }
     .timeline li span { color: var(--muted); font-size: 0.78rem; }
-    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+    .article-nav {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; margin: 48px 0 0;
+      padding-top: 20px; border-top: 1px solid var(--border);
+      font-size: 0.84rem;
+    }
+    .article-nav a { color: var(--muted); padding: 6px 2px; }
+    .article-nav a:hover { color: var(--green); }
+
+    @media (max-width: 600px) {
+      .page { padding: 24px 0 64px; }
+      h1 { font-size: 1.25rem; }
+      pre { font-size: 0.72rem; padding: 10px; }
+      blockquote { padding: 6px 12px; }
+      .meta { font-size: 0.76rem; }
+      table, thead, tbody, tr, th, td { display: block; }
+      thead { display: none; }
+      table { border: 0; margin: 14px 0; }
+      tr { border: 1px solid var(--border); border-radius: 10px; padding: 8px 12px; margin-bottom: 10px; }
+      td { border: 0; padding: 3px 0; }
+      td::before {
+        content: attr(data-label); display: block;
+        color: var(--green); font-size: 0.68rem; letter-spacing: 0.08em;
+        text-transform: uppercase; opacity: 0.85;
+      }
+      td:empty, td[data-label=""] { display: none; }
+      tr td:first-child {
+        font-size: 0.95rem; font-weight: 700; color: var(--text);
+        padding-bottom: 6px;
+      }
+      tr td:first-child::before { content: none; }
+      tr td[colspan] { font-size: 0.82rem; }
+    }
   </style>
 </head>
 <body>
@@ -58,12 +105,12 @@
   <table>
     <thead><tr><th>what</th><th>count</th><th>share</th></tr></thead>
     <tbody>
-      <tr><td>total commits on <code>main</code></td><td><strong>3,775</strong></td><td>100%</td></tr>
-      <tr><td>leaderboard snapshots (bot, <code>[skip ci]</code>)</td><td>933</td><td>25%</td></tr>
-      <tr><td>lesson index / feed / badge data syncs</td><td>598</td><td>16%</td></tr>
-      <tr><td><code>chore</code> in total</td><td>1,752</td><td>46%</td></tr>
-      <tr><td><code>docs</code> (generated site pages, notes)</td><td>501</td><td>13%</td></tr>
-      <tr><td><strong><code>feat</code> + <code>fix</code></strong></td><td><strong>991</strong></td><td><strong>26%</strong></td></tr>
+      <tr><td data-label="what">total commits on <code>main</code></td><td data-label="count"><strong>3,775</strong></td><td data-label="share">100%</td></tr>
+      <tr><td data-label="what">leaderboard snapshots (bot, <code>[skip ci]</code>)</td><td data-label="count">933</td><td data-label="share">25%</td></tr>
+      <tr><td data-label="what">lesson index / feed / badge data syncs</td><td data-label="count">598</td><td data-label="share">16%</td></tr>
+      <tr><td data-label="what"><code>chore</code> in total</td><td data-label="count">1,752</td><td data-label="share">46%</td></tr>
+      <tr><td data-label="what"><code>docs</code> (generated site pages, notes)</td><td data-label="count">501</td><td data-label="share">13%</td></tr>
+      <tr><td data-label="what"><strong><code>feat</code> + <code>fix</code></strong></td><td data-label="count"><strong>991</strong></td><td data-label="share"><strong>26%</strong></td></tr>
     </tbody>
   </table>
 
@@ -117,10 +164,11 @@
     Retrieval numbers from <code>scripts/eval_query_aliases.py</code> (20 Chinese questions, before/after).<br>
     Related: <a href="/cases/five-failures-that-passed-every-check.html">Five Failures That Passed Every Check</a>.
   </p>
-
-  <p style="font-size: 0.82rem; color: var(--muted); margin-top: 48px;">
-    <a href="/">← back to hub</a>
-  </p>
+  <nav class="article-nav">
+    <a href="/notes/">← All notes</a>
+    <a href="/">← Back to hub</a>
+    <a href="/now/">What I am working on →</a>
+  </nav>
 </div>
 </body>
 </html>

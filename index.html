@@ -171,6 +171,7 @@
       gap: 10px;
       font-weight: 700;
       letter-spacing: -0.03em;
+      padding: 6px 0;
     }
 
     .brand-mark {
@@ -609,7 +610,23 @@
         grid-template-columns: 26px minmax(0, 1fr);
         gap: 14px;
       }
-      .project-thumb { display: none; }
+@media (max-width: 640px) {
+      .project-item {
+        grid-template-columns: 20px 64px minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px 16px;
+      }
+      .project-thumb {
+        display: block;
+        width: 64px;
+        height: 42px;
+        border-radius: 8px;
+      }
+      .project-index { font-size: 0.68rem; }
+      .project-item strong { font-size: 1rem; }
+      .project-item .project-body span { font-size: 0.78rem; }
+      .project-tags i { font-size: 0.62rem; padding: 1px 7px; }
+      .project-thumb svg { opacity: 1; }
     }
 
     .repo-note {
@@ -652,6 +669,7 @@
       gap: 7px;
       color: var(--text);
       font-size: 0.88rem;
+      padding: 4px 0;
       overflow-wrap: anywhere;
     }
 
@@ -1090,7 +1108,7 @@
             <span class="project-index">01</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.4" opacity="0.72" fill="none">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" opacity="0.72" fill="none">
                   <path d="M34 30 L62 44 M62 44 L46 68 M62 44 L96 32 M96 32 L116 56 M46 68 L84 72 M84 72 L116 56"/>
                 </g>
                 <g fill="currentColor" opacity="0.75">
@@ -1116,17 +1134,17 @@
             <span class="project-index">02</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.4" fill="none" opacity="0.82">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
                   <rect x="16" y="20" width="66" height="11" rx="3"/>
                   <rect x="16" y="37" width="54" height="11" rx="3"/>
                   <rect x="16" y="54" width="60" height="11" rx="3"/>
                   <rect x="16" y="71" width="38" height="11" rx="3"/>
                 </g>
-                <g stroke="currentColor" stroke-width="1.6" fill="none" opacity="0.95">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.6" fill="none" opacity="0.95">
                   <path d="M90 48 H104"/>
                   <path d="M99 43 L105 48 L99 53"/>
                 </g>
-                <g stroke="currentColor" stroke-width="1.5" fill="none">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.5" fill="none">
                   <circle cx="124" cy="48" r="13" opacity="0.6"/>
                   <path d="M118 48 L122.5 53 L131 42"/>
                 </g>
@@ -1143,12 +1161,12 @@
             <span class="project-index">03</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" stroke-width="1.4" fill="none" opacity="0.82">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
                   <rect x="14" y="18" width="24" height="30" rx="3"/>
                   <rect x="14" y="54" width="24" height="24" rx="3"/>
                   <path d="M19 26 H33 M19 32 H33 M19 38 H28 M19 60 H33 M19 66 H30"/>
                 </g>
-                <g stroke="currentColor" stroke-width="1.3" fill="none" opacity="0.62">
+                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.3" fill="none" opacity="0.62">
                   <path d="M42 33 C52 33 52 44 60 46 M42 66 C52 66 52 52 60 50"/>
                 </g>
                 <g fill="currentColor">
