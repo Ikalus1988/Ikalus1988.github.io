@@ -27,6 +27,12 @@
       "lessons": "1200 Indexed Lessons",
       "status": "Active Sandbox"
     },
+    "fingerprint": {
+      "repository": "https://github.com/Ikalus1988/MisakaNet",
+      "commits": 5998,
+      "version": "v1.5.35",
+      "ranking": "Glama #13 of 2,074 (composite 51.2, 2026-11-01)"
+    },
     "snapshot": {
       "updated": "2026-12-01"
     }
@@ -47,8 +53,72 @@
         "entry": "Feishu Bot / Web / HTTP API"
       },
       "snapshot": {
-        "updated": "2026-07-29"
+        "updated": "2026-07-29",
+        "note": "not re-measured since; pipeline frozen 2026-07-02"
       }
+    },
+    {
+      "name": "roboguide-rust / rgx",
+      "role": "Architect / Builder",
+      "type": "FANUC OLP kernel in Rust, replacing ROBOGUIDE from the format layer up",
+      "visibility": "private",
+      "started": "2026-11-17",
+      "metrics": {
+        "commits_first_14_days": 247,
+        "first_named_snapshot": "v0.1.0-dev.20261124"
+      },
+      "note_article": "https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html",
+      "published_boundary": "name, dates and commit counts only; no links, no contents"
+    },
+    {
+      "name": "roboguide-mcp",
+      "role": "Architect / Builder",
+      "type": "MCP remote control for FANUC ROBOGUIDE cells (backup to workcell)",
+      "visibility": "private",
+      "started": "2026-11-09",
+      "metrics": {
+        "commits": 320,
+        "baseline": "v0.5",
+        "mcp_tools": 46,
+        "channels": 4
+      },
+      "note_article": "https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html",
+      "published_boundary": "name, dates and commit counts only; no links, no contents"
+    },
+    {
+      "name": "account-ops-workflow",
+      "role": "Builder",
+      "type": "Zero-dependency CDP pipeline: one markdown draft to four Chinese platform drafts",
+      "visibility": "private",
+      "started": "2026-10-03",
+      "metrics": {
+        "commits_first_4_weeks": 154,
+        "publishing": "manual by design"
+      },
+      "note_article": "https://ikalus1988.github.io/cases/one-draft-four-platforms.html",
+      "published_boundary": "name, dates and commit counts only; no links, no contents"
+    },
+    {
+      "name": "Decompile-pcode",
+      "role": "Builder",
+      "type": "FANUC KAREL p-code to compilable .kl behind four quality gates",
+      "visibility": "public",
+      "repository": "https://github.com/Ikalus1988/Decompile-pcode",
+      "started": "2026-10-30",
+      "metrics": {
+        "version": "v0.1"
+      }
+    },
+    {
+      "name": "gas-bridge",
+      "role": "Builder",
+      "type": "Cindy plugin: packs a repository into web-LLM context and harvests the reply as a verified patch",
+      "visibility": "private",
+      "started": "2026-11-29",
+      "metrics": {
+        "commits": 7
+      },
+      "public_compliance_snapshot": "https://github.com/Ikalus1988/gas-bridge-docs"
     }
   ],
   "case_studies": [

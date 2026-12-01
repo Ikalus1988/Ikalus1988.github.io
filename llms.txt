@@ -25,6 +25,18 @@ Industrial RAG Knowledge Base is a Feishu-native RAG system for FANUC industrial
 - Code Status: Semi-Private / Architectural Archive
 - Data Status: Proprietary data scrubbed
 - Metrics: 190+ PDFs, 230k+ chunks, 120-360x lookup speedup, 4-layer quality loop
+- Snapshot: 2026-07-29 (not re-measured since; pipeline frozen 2026-07-02)
+
+## Other Artifacts (fingerprinted)
+
+Private repositories are published by name only: no links, no contents. Commit counts are default-branch commits by this account in 2026-09-02 → 2026-12-01.
+
+- roboguide-rust / rgx (private) — FANUC OLP kernel in Rust, replacing ROBOGUIDE from the format layer up. Started 2026-11-17; 247 commits in 14 days; first named snapshot v0.1.0-dev.20261124. Note: /cases/rgx-format-layer-strangler.html
+- roboguide-mcp (private) — MCP remote control for ROBOGUIDE cells (backup → workcell). Started 2026-11-09; baseline v0.5 with 46 MCP tools across 4 channels; 320 commits. Note: /cases/roboguide-mcp-46-tools.html
+- account-ops-workflow (private) — Zero-dependency CDP pipeline, one markdown draft to four Chinese platform drafts; publishing manual by design. Started 2026-10-03; 154 commits in four weeks. Note: /cases/one-draft-four-platforms.html
+- Decompile-pcode (public) — FANUC KAREL p-code to compilable .kl behind four quality gates; v0.1 on 2026-10-30. https://github.com/Ikalus1988/Decompile-pcode
+- gas-bridge (private) — Cindy plugin that packs a repository into web-LLM context and harvests the reply as a verified patch. Started 2026-11-29.
+- robot-utilization (private) — Utilization and line-balance analysis over 1.36M events, 668 robots, 305 stations.
 
 ## Case Studies
 
