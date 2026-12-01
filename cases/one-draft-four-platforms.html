@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="account-ops-workflow: one markdown draft becomes four Chinese platform drafts through a zero-dependency CDP pipeline — and the publish button stays human.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="One draft, four platform drafts — and the button stays human · Ikalus1988">
+  <meta property="og:description" content="A zero-dependency CDP pipeline that turns one markdown draft into four Chinese platform drafts. Publishing is manual by design.">
+  <title>One draft, four platform drafts — and the button stays human · Ikalus1988</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; line-height: 1.7; }
+    a { color: var(--blue); }
+    a:hover { color: var(--green); }
+    .page { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 96px; }
+    h1 { font-size: 1.6rem; margin: 0 0 8px; line-height: 1.3; }
+    h2 { font-size: 1.15rem; margin: 32px 0 12px; color: var(--green); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1rem; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back:hover { color: var(--green); }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+    blockquote p { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+    th { background: var(--surface); color: var(--text); }
+    .badge { display: table; border: 1px solid var(--green); color: var(--green); background: rgba(35,134,54,0.1); border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; margin: 10px 0 16px; }
+    .verdict { background: linear-gradient(135deg, rgba(35,134,54,0.08), transparent); border: 1px solid var(--green); border-radius: 12px; padding: 20px; margin: 24px 0; }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { padding: 4px 0 4px 20px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; font-size: 0.88rem; }
+    .timeline li::before { content: '◆'; position: absolute; left: -10px; color: var(--green); font-size: 0.7rem; top: 6px; }
+    .timeline li span { color: var(--muted); font-size: 0.78rem; }
+    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <a href="/" class="back">← back to hub</a>
+  <span class="badge">✦ Project Note · Private Repository</span>
+  <h1>One draft, four platform drafts — and the button stays human</h1>
+  <p class="meta">2026-12-01 · 4 min read · account-ops-workflow (private) · <a href="/#repositories">commit ledger</a></p>
+
+  <blockquote>
+    <p>The expensive part of publishing is not writing. It is carrying the same article across four editors that each want it in a different shape — and doing it four times without letting the meaning drift.</p>
+  </blockquote>
+
+  <p><code>account-ops-workflow</code> started on <strong>2026-10-03</strong> and took <strong>154 commits in its first four weeks</strong>. Its job is one sentence long: a single markdown draft goes in, four Chinese-platform drafts come out — the WeChat official-account post, the Juejin post, the Xiaohongshu post, and the fourth one that always has its own rules. The pipeline is <strong>zero-dependency</strong>, driven by <strong>CDP</strong> (Chrome DevTools Protocol) plus the platforms' draft APIs.</p>
+
+  <h2>The shape of the problem</h2>
+
+  <p>Four platforms, four editors, four sets of conventions. WeChat wants a different title length and its own image handling; Juejin wants code blocks that survive; Xiaohongshu wants a caption and a carousel; each has a 草稿 box that either has an API or has to be driven like a person would drive it. Doing this by hand is not hard, it is just <em>dull</em> — and dull is where copy-paste errors live: a draft that still says "this week" three weeks later, a code sample that lost its indentation, a headline that was trimmed for one platform and never restored for another.</p>
+
+  <p>So the pipeline holds the transformation, and a human holds the decision. The markdown is the single source; the four drafts are derived artifacts, regenerated rather than edited.</p>
+
+  <h2>Why CDP and not "just use the APIs"</h2>
+
+  <p>Because the API is not always the surface that exists. Some platforms expose a real draft API and some expose a text box. CDP covers both without a dependency tree: it drives the browser the same way a person would, so the workflow can put a draft in front of the editor a human will eventually check — in the platform's own rendering, not in a preview I invented.</p>
+
+  <div class="verdict">
+    <p><strong>The line I did not cross:</strong> publishing stays manual by design. The workflow produces drafts and stops. An automated publish that misfires on a real account is not a bug you patch — it is an audience you lose, and a platform that starts treating the account as a bot.</p>
+  </div>
+
+  <h2>What 154 commits in four weeks actually bought</h2>
+
+  <p>Not four integrations. Reading the history honestly: most of those commits are the boring middle — the mapping layer that turns one markdown AST into four platform-specific shapes, the CDP steps that survive a slow page, and the retries when an editor takes a second to mount. The deliverable is one command that produces four drafts that are <em>recognisably the same article</em>. Everything else is scaffolding.</p>
+
+  <p>This is the same accounting I did for MisakaNet in <a href="/cases/what-3775-commits-actually-buy.html">What 3,775 Commits Actually Buy</a>: count the thing a person receives, not the commits.</p>
+
+  <h2>The public boundary</h2>
+
+  <p>Private repository, public name — the site's rule: name, dates and commit counts are published; contents are not. This one is private for a second reason as well: it drives logged-in sessions. Even described at this altitude, the specifics of how it holds a session are not something to publish.</p>
+
+  <h2>What is next</h2>
+
+  <ul class="timeline">
+    <li><strong>A drift check between the four drafts</strong><br>
+      The failure mode is not "it broke", it is "three of four still agree". A diff of the shared sentences across the four outputs, reported as a number.</li>
+    <li><strong>Reproducible drafts</strong><br>
+      Same markdown in, same four drafts out, minus timestamps — so a rerun is a no-op and a change is visible.</li>
+    <li><strong>Keep the last step dumb</strong><br>
+      The publish action stays a human clicking a button that the workflow never presses.</li>
+  </ul>
+
+  <p>Related: <a href="/cases/roboguide-mcp-46-tools.html">46 MCP tools for a robot cell simulator</a> — a different repository, the same rule about which steps a machine is allowed to finish.</p>
+
+  <p><a href="/">← back to hub</a></p>
+</div>
+</body>
+</html>

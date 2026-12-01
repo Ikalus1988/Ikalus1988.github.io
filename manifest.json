@@ -53,18 +53,40 @@
   ],
   "case_studies": [
     {
+      "title": "rgx: strangling ROBOGUIDE from the format layer up",
+      "status": "available",
+      "date": "2026-12-01",
+      "url": "https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html",
+      "summary": "A FANUC OLP kernel in Rust replacing a cell simulator one file format at a time; 247 commits in its first 14 days."
+    },
+    {
+      "title": "46 MCP tools for a robot cell simulator, in 22 days",
+      "status": "available",
+      "date": "2026-12-01",
+      "url": "https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html",
+      "summary": "MCP remote control for ROBOGUIDE cells: backup to workcell, 46 tools across 4 channels, tool count as a design problem."
+    },
+    {
+      "title": "One draft, four platform drafts — and the button stays human",
+      "status": "available",
+      "date": "2026-12-01",
+      "url": "https://ikalus1988.github.io/cases/one-draft-four-platforms.html",
+      "summary": "Zero-dependency CDP pipeline turning one markdown draft into four Chinese platform drafts; publishing stays manual by design."
+    },
+    {
       "title": "MisakaNet: Git as a Distributed Knowledge State Machine",
       "status": "available",
       "summary": "Git-backed lessons, autonomous nodes, and audit loops as a durable decentralized knowledge state."
     },
     {
       "title": "Industrial RAG: From Robot Manuals to Self-Evolving Knowledge Base",
-      "status": "draft / coming in Q3",
+      "status": "available",
+      "url": "https://ikalus1988.github.io/rag-journey/",
       "summary": "Industrial robot manuals transformed into a Feishu-native RAG loop with retrieval quality feedback."
     },
     {
       "title": "Audit Loops Against Low-Quality Automation",
-      "status": "draft / coming in Q3",
+      "status": "draft",
       "summary": "Shared audit patterns for resisting automated knowledge pollution."
     }
   ],

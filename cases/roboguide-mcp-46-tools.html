@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="roboguide-mcp: 46 MCP tools across 4 channels for FANUC ROBOGUIDE cells in 22 days — why tool count is a design problem before it is an achievement.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="46 MCP tools for a robot cell simulator, in 22 days · Ikalus1988">
+  <meta property="og:description" content="MCP remote control for ROBOGUIDE cells: 46 tools, 4 channels, backup → workcell. Why the tool count is a design problem, not a trophy.">
+  <title>46 MCP tools for a robot cell simulator, in 22 days · Ikalus1988</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; line-height: 1.7; }
+    a { color: var(--blue); }
+    a:hover { color: var(--green); }
+    .page { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 96px; }
+    h1 { font-size: 1.6rem; margin: 0 0 8px; line-height: 1.3; }
+    h2 { font-size: 1.15rem; margin: 32px 0 12px; color: var(--green); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1rem; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back:hover { color: var(--green); }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+    blockquote p { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+    th { background: var(--surface); color: var(--text); }
+    .badge { display: table; border: 1px solid var(--green); color: var(--green); background: rgba(35,134,54,0.1); border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; margin: 10px 0 16px; }
+    .verdict { background: linear-gradient(135deg, rgba(35,134,54,0.08), transparent); border: 1px solid var(--green); border-radius: 12px; padding: 20px; margin: 24px 0; }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { padding: 4px 0 4px 20px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; font-size: 0.88rem; }
+    .timeline li::before { content: '◆'; position: absolute; left: -10px; color: var(--green); font-size: 0.7rem; top: 6px; }
+    .timeline li span { color: var(--muted); font-size: 0.78rem; }
+    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <a href="/" class="back">← back to hub</a>
+  <span class="badge">✦ Project Note · Private Repository</span>
+  <h1>46 MCP tools for a robot cell simulator, in 22 days</h1>
+  <p class="meta">2026-12-01 · 4 min read · roboguide-mcp (private) · <a href="/#repositories">commit ledger</a></p>
+
+  <blockquote>
+    <p>A tool count is not a feature list. Forty-six tools is a surface four different clients will read, and every one of them has to say clearly what it does to the world.</p>
+  </blockquote>
+
+  <p>On <strong>2026-11-09</strong> I started <code>roboguide-mcp</code>: remote control for FANUC ROBOGUIDE cells over MCP. Twenty-two days and <strong>320 commits</strong> later, the baseline it reached — <strong>v0.5 — exposes 46 MCP tools across four channels</strong>, and the pipeline it exists for is short and specific: <strong>backup → workcell</strong>, take a cell you have, hand back a cell you can use.</p>
+
+  <h2>Why MCP, and why a simulator</h2>
+
+  <p>Most of what an agent knows about an industrial cell comes from documents: manuals, backups, run logs. That is the part <a href="/rag-journey/">Industrial RAG</a> handles, and it is genuinely useful. But reading a manual is not the same as <em>being able to act</em> on the thing the manual describes. ROBOGUIDE is where a cell actually gets built and simulated, and until an agent can reach into that, every answer it gives has to be re-executed by a human with a mouse.</p>
+
+  <p>MCP is the one interface that makes that reach standard instead of bespoke: the same tool surface works from Claude Code, Codex, Cursor, and the rest, without a plugin per client. So the repository is not "an agent for robots" — it is a <em>channel</em>: the cell simulator becomes addressable.</p>
+
+  <h2>The uncomfortable part: 46 tools</h2>
+
+  <p>Forty-six is a lot of tools, and I have a hard-won opinion about what that costs. On MisakaNet's Glama listing, the one sub-score that refused to move was <em>Disambiguation: 3/5</em> — three retrieval-shaped tools whose descriptions never told a client which to use <em>instead of</em> the others. The annotation work moved Behavior, Conciseness and Completeness to 5/5; naming did not fix itself.</p>
+
+  <div class="verdict">
+    <p><strong>The rule I am applying here:</strong> a tool is only "done" when its name and description say what it does to the world and when <em>not</em> to call it. 46 tools across four channels means 46 chances to be ambiguous — and the audit will happen before this goes anywhere near a stranger's client.</p>
+  </div>
+
+  <p>Four channels is the structural answer to part of that: the tools are grouped by what they act on, so a client can reason about a channel instead of memorising 46 names. The rest is description work, which is boring, checkable, and the reason MisakaNet's own tool surface is annotated in a table that a test compares against the hosted worker.</p>
+
+  <h2>What stays manual, on purpose</h2>
+
+  <p>The pipeline is called <strong>backup → workcell</strong>, and the arrow is not automatic in the direction that matters. Anything that writes back to a real cell, or to a machine someone depends on, keeps a human at the decision point. Automation that removes the human from that step is not a feature — it is how you get a cell that nobody can explain. The same principle shows up in <a href="/cases/one-draft-four-platforms.html">account-ops-workflow</a>: the drafts are generated, the publish button is not.</p>
+
+  <h2>The public boundary</h2>
+
+  <p>This is a private repository, and the site's rule applies: name, dates and commit counts are public; contents are not. What I will say is what the commit ledger already says — started 2026-11-09, 320 commits, baseline v0.5 at 46 tools and four channels — because that part costs nothing to publish and everything else would.</p>
+
+  <h2>What is next</h2>
+
+  <ul class="timeline">
+    <li><strong>A tool-description audit, before adoption</strong><br>
+      Every one of the 46 gets read as a stranger would: name, read/write semantics, and the "do not call this when" line.</li>
+    <li><strong>The backup → workcell pipeline, end to end</strong> <span>one real cell</span><br>
+      Not "all the tools work" — one cell that goes through the whole arrow and comes out usable.</li>
+    <li><strong>Receipts for actions that change a cell</strong><br>
+      Same standard as the lessons: an action without a record of what it changed is not auditable.</li>
+  </ul>
+
+  <p>If you want the read-only half of this picture today, <a href="https://misakanet.org">MisakaNet</a> answers "how did this fail before" in one search, and <a href="/rag-journey/">the RAG journey</a> explains how the 190+ PDFs behind it were made searchable.</p>
+
+  <p><a href="/">← back to hub</a></p>
+</div>
+</body>
+</html>

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="rgx (roboguide-rust): a FANUC OLP kernel in Rust that replaces ROBOGUIDE one format layer at a time — 247 commits in its first 14 days, and what that number does not prove.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="rgx: strangling ROBOGUIDE from the format layer up · Ikalus1988">
+  <meta property="og:description" content="A Rust OLP kernel replacing a 20-year-old cell simulator one file format at a time. 247 commits in 14 days — and the honest reading of that number.">
+  <title>rgx: strangling ROBOGUIDE from the format layer up · Ikalus1988</title>
+  <style>
+    :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin: 0; color: var(--text); background: var(--bg); font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; line-height: 1.7; }
+    a { color: var(--blue); }
+    a:hover { color: var(--green); }
+    .page { width: min(760px, calc(100% - 40px)); margin: 0 auto; padding: 48px 0 96px; }
+    h1 { font-size: 1.6rem; margin: 0 0 8px; line-height: 1.3; }
+    h2 { font-size: 1.15rem; margin: 32px 0 12px; color: var(--green); border-bottom: 1px solid var(--border); padding-bottom: 6px; }
+    h3 { font-size: 1rem; margin: 24px 0 8px; }
+    p { margin: 0 0 16px; color: var(--muted); }
+    .meta { font-size: 0.82rem; color: var(--muted); margin-bottom: 32px; }
+    .back { color: var(--muted); font-size: 0.82rem; margin-bottom: 32px; display: inline-block; }
+    .back:hover { color: var(--green); }
+    code { background: rgba(48,54,61,0.4); padding: 2px 6px; border-radius: 4px; font-size: 0.88em; }
+    blockquote { border-left: 3px solid var(--green); margin: 16px 0; padding: 8px 16px; background: rgba(35,134,54,0.04); border-radius: 0 8px 8px 0; font-size: 0.9rem; }
+    blockquote p { margin: 4px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 0.84rem; }
+    th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+    th { background: var(--surface); color: var(--text); }
+    .badge { display: table; border: 1px solid var(--green); color: var(--green); background: rgba(35,134,54,0.1); border-radius: 999px; padding: 3px 10px; font-size: 0.72rem; margin: 10px 0 16px; }
+    .verdict { background: linear-gradient(135deg, rgba(35,134,54,0.08), transparent); border: 1px solid var(--green); border-radius: 12px; padding: 20px; margin: 24px 0; }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { padding: 4px 0 4px 20px; border-left: 2px solid var(--border); margin-left: 6px; position: relative; font-size: 0.88rem; }
+    .timeline li::before { content: '◆'; position: absolute; left: -10px; color: var(--green); font-size: 0.7rem; top: 6px; }
+    .timeline li span { color: var(--muted); font-size: 0.78rem; }
+    @media (max-width: 600px) { .page { padding: 24px 0 64px; } h1 { font-size: 1.25rem; } }
+  </style>
+</head>
+<body>
+<div class="page">
+  <a href="/" class="back">← back to hub</a>
+  <span class="badge">✦ Project Note · Private Repository</span>
+  <h1>rgx: strangling ROBOGUIDE from the format layer up</h1>
+  <p class="meta">2026-12-01 · 4 min read · roboguide-rust (private) · <a href="/#repositories">commit ledger</a></p>
+
+  <blockquote>
+    <p>You do not replace a cell simulator that has been in production for decades by rewriting it. You replace its file formats, one at a time, and let the old tool keep reading the new files until it has nothing left to do.</p>
+  </blockquote>
+
+  <p>On <strong>2026-11-17</strong> a new private repository appeared on my account: <code>roboguide-rust</code>, the home of <strong>rgx</strong> — a FANUC OLP kernel written in Rust, built to replace ROBOGUIDE starting from the format layer and working upward. Fourteen days later it was at <strong>247 commits</strong> (208 in November, 39 so far in December), with its first named dev snapshot, <code>v0.1.0-dev.20261124</code>, published on 2026-11-24.</p>
+
+  <h2>What it is</h2>
+
+  <p>ROBOGUIDE is an offline programming environment: you model a cell, write programs, simulate them, and hand the result to a real robot. It is also a Windows program of a certain age, and the friction is not in the simulation — it is in everything around it: the project files it owns, the formats it insists on, the way every tool that wants to touch a cell has to go <em>through</em> it.</p>
+
+  <p>rgx takes the opposite side of that interface. It reads and writes those formats itself, in a kernel that has no UI and no dependency on the original application. The rule for building it is the strangler pattern, applied one layer at a time:</p>
+
+  <ul class="timeline">
+    <li><strong>Format layer first</strong> <span>read a project, write a project, round-trip it byte-honestly</span><br>
+      If a file comes back different after a read/write cycle, nothing above it can be trusted. This is the layer that has to be boring.</li>
+    <li><strong>Then the model</strong> <span>cells, robots, motions, tooling</span><br>
+      Once the files are stable, the things inside them can be modelled properly instead of parsed ad hoc.</li>
+    <li><strong>Then the kernel</strong> <span>program generation and validation without the old application running</span><br>
+      The end state: a build machine can produce and check a cell the way a compiler produces and checks code.</li>
+  </ul>
+
+  <h2>What 247 commits in 14 days does and does not mean</h2>
+
+  <p>Commit counts are construction noise. I wrote a whole piece about this after auditing MisakaNet's history: <a href="/cases/what-3775-commits-actually-buy.html">What 3,775 Commits Actually Buy</a> — 40% of that history was machine bookkeeping, and the number that mattered was four deliverables a person could use. The same discipline applies here. 247 commits says a repository is being built fast; it says nothing about whether the format round-trip is correct.</p>
+
+  <div class="verdict">
+    <p><strong>What actually shipped in those 14 days:</strong> a first named snapshot (<code>v0.1.0-dev.20261124</code>) and a kernel skeleton that parses and writes the formats it targets. That is a foundation, not a replacement. The claim I am willing to make is the small one: the format layer exists, and it is versioned.</p>
+  </div>
+
+  <h2>Why a private repository, on a site that lists it</h2>
+
+  <p>This site has a standing rule, written on the homepage: private repositories are listed by <em>name only</em> — no links, no contents. The reason is not secrecy theatre. A cell simulator's file formats are the kind of thing that lives on customer machines, and a Rust kernel aimed at them carries their assumptions in its tests. Publishing the commit count costs nothing; publishing the fixtures would.</p>
+
+  <p>So what you get here is the part that is genuinely public: the repository exists, it started on a date, it has this many commits, it has this snapshot, and this is what it is trying to do. Everything below that line stays in the repository.</p>
+
+  <h2>What is next</h2>
+
+  <ul class="timeline">
+    <li><strong>Round-trip proof, not more features</strong><br>
+      A corpus of files that go in and come out unchanged, run as a gate. Until that number is 100%, the kernel stays a dev snapshot.</li>
+    <li><strong>Model layer on top of the stable format layer</strong><br>
+      Cells, motions and tooling modelled once, used by generation and validation.</li>
+    <li><strong>The honest exit criterion</strong><br>
+      The kernel is done when a cell can be produced and checked on a build machine, with the old application installed nowhere.</li>
+  </ul>
+
+  <p>If you want the same discipline applied to something you can actually install today, that is <a href="https://misakanet.org">MisakaNet</a>: 1,200 searchable failure lessons, built on the rule that a lesson without evidence is not a lesson.</p>
+
+  <p><a href="/">← back to hub</a></p>
+</div>
+</body>
+</html>
