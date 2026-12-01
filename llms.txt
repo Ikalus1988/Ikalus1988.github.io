@@ -34,6 +34,36 @@ Industrial RAG Knowledge Base is a Feishu-native RAG system for FANUC industrial
 5. What 3,775 Commits Actually Buy — available at /cases/what-3775-commits-actually-buy.html (composition analysis: 40% machine bookkeeping, 26% feat/fix, and the four deliverables that matter to a non-technical user).
 4. Five Failures That Passed Every Check — available at /cases/five-failures-that-passed-every-check.html (green checks hiding a 404 source, a CJK-dropping tokenizer, a 112-commit drift, and SSRF holes in our own gate).
 
+## Recent Repositories (2026-09-02 → 2026-12-01)
+
+3,200 commits across 12 repositories on the personal account, private workspaces included (6 of 12 private). Private repositories are named only; no links or contents are published.
+
+1. MisakaNet (public) — 2,416 commits · Sep 1,016 / Oct 766 / Nov 609 / Dec 25 · 567 stars · https://github.com/Ikalus1988/MisakaNet
+2. roboguide-mcp (private) — 320 commits · Nov 320 · MCP remote control for FANUC ROBOGUIDE cells, 46 tools across 4 channels
+3. roboguide-rust (private) — 247 commits · Nov 208 / Dec 39 · rgx, a Rust OLP kernel replacing ROBOGUIDE from the format layer up
+4. account-ops-workflow (private) — 154 commits · Oct 154 · zero-dependency CDP pipeline turning one markdown draft into four Chinese platform drafts
+5. self-grow-wiki (private) — 24 commits · Sep 8 / Oct 16 · FANUC RAG knowledge baseline, 190+ PDFs, 230k chunks
+6. Ikalus1988 (public) — 11 commits · profile README, architecture engineering logs
+7. robot-utilization (private) — 10 commits · utilization and line-balance analysis over 1.36M events, 668 robots, 305 stations
+8. gas-bridge (private) — 7 commits · Cindy plugin that packs a repo into web-LLM context and harvests a verified patch
+9. ai-robot-backup-checker-feedback (public) — 6 commits · release artifacts for the robot backup checker, v6.31.1
+10. Ikalus1988.github.io (public) — 3 commits · this zero-dependency static site
+11. Decompile-pcode (public) — 1 commit · KAREL p-code to compilable .kl behind four quality gates
+12. gas-bridge-docs (public) — 1 commit · compliance review snapshot
+
+## Milestones
+
+- 2026-12-01 — MisakaNet v1.5.35; repository at 5,998 commits, 567 stars, 242 forks.
+- 2026-12-01 — roboguide-rust reaches 247 commits in its first 14 days.
+- 2026-11-25 — Robot backup checker v6.31.1 released.
+- 2026-11-24 — rgx v0.1.0-dev.20261124, first named dev snapshot.
+- 2026-11-09 — roboguide-mcp started; baseline v0.5 exposes 46 MCP tools across 4 channels.
+- 2026-11-01 — Glama ranks MisakaNet #13 of 2,074 (composite 51.2).
+- 2026-10-30 — Decompile-pcode v0.1.
+- 2026-10-03 — account-ops-workflow started; 154 commits in its first four weeks.
+- 2026-07-02 — Industrial RAG v1.0.
+- 2026-04-29 — MisakaNet first commit.
+
 ## Machine-Readable Index
 
 See `manifest.json` for structured metadata, project metrics, snapshot fingerprints, and contact preferences.

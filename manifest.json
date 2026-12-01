@@ -2,7 +2,7 @@
   "schema_version": "misaka-manifest-v2",
   "developer": "Ikalus1988",
   "core_identity": "Auditable Knowledge Systems Builder",
-  "last_updated": "2026-11-01",
+  "last_updated": "2026-12-01",
   "focus": [
     "Swarm Intelligence",
     "Industrial RAG",
@@ -67,6 +67,47 @@
       "status": "draft / coming in Q3",
       "summary": "Shared audit patterns for resisting automated knowledge pollution."
     }
+  ],
+  "recent_repositories": {
+    "window": {
+      "from": "2026-09-02",
+      "to": "2026-12-01",
+      "days": 90,
+      "method": "Default-branch commits authored under this account's commit identities; forks excluded; private repositories listed by name only, without links."
+    },
+    "totals": {
+      "commits": 3200,
+      "repositories": 12,
+      "private_repositories": 6,
+      "owned_repositories": 63,
+      "private_owned_repositories": 12
+    },
+    "repositories": [
+      { "name": "MisakaNet", "visibility": "public", "commits": 2416, "monthly": { "2026-09": 1016, "2026-10": 766, "2026-11": 609, "2026-12": 25 }, "stars": 567, "url": "https://github.com/Ikalus1988/MisakaNet" },
+      { "name": "roboguide-mcp", "visibility": "private", "commits": 320, "monthly": { "2026-11": 320 } },
+      { "name": "roboguide-rust", "visibility": "private", "commits": 247, "monthly": { "2026-11": 208, "2026-12": 39 } },
+      { "name": "account-ops-workflow", "visibility": "private", "commits": 154, "monthly": { "2026-10": 154 } },
+      { "name": "self-grow-wiki", "visibility": "private", "commits": 24, "monthly": { "2026-09": 8, "2026-10": 16 } },
+      { "name": "Ikalus1988", "visibility": "public", "commits": 11, "monthly": { "2026-09": 4, "2026-10": 4, "2026-11": 3 }, "url": "https://github.com/Ikalus1988/Ikalus1988" },
+      { "name": "robot-utilization", "visibility": "private", "commits": 10, "monthly": { "2026-09": 10 } },
+      { "name": "gas-bridge", "visibility": "private", "commits": 7, "monthly": { "2026-11": 7 } },
+      { "name": "ai-robot-backup-checker-feedback", "visibility": "public", "commits": 6, "monthly": { "2026-10": 6 }, "url": "https://github.com/Ikalus1988/ai-robot-backup-checker-feedback" },
+      { "name": "Ikalus1988.github.io", "visibility": "public", "commits": 3, "monthly": { "2026-09": 2, "2026-11": 1 }, "url": "https://github.com/Ikalus1988/Ikalus1988.github.io" },
+      { "name": "Decompile-pcode", "visibility": "public", "commits": 1, "monthly": { "2026-10": 1 }, "url": "https://github.com/Ikalus1988/Decompile-pcode" },
+      { "name": "gas-bridge-docs", "visibility": "public", "commits": 1, "monthly": { "2026-11": 1 }, "url": "https://github.com/Ikalus1988/gas-bridge-docs" }
+    ]
+  },
+  "milestones": [
+    { "date": "2026-12-01", "event": "MisakaNet v1.5.35 released; repository at 5,998 commits, 567 stars, 242 forks." },
+    { "date": "2026-12-01", "event": "roboguide-rust reaches 247 commits in its first 14 days." },
+    { "date": "2026-11-25", "event": "Robot backup checker v6.31.1 released." },
+    { "date": "2026-11-24", "event": "rgx v0.1.0-dev.20261124 — first named dev snapshot of roboguide-rust." },
+    { "date": "2026-11-09", "event": "roboguide-mcp started; baseline v0.5 exposes 46 MCP tools across 4 channels." },
+    { "date": "2026-11-01", "event": "Glama ranks MisakaNet #13 of 2,074 (composite 51.2)." },
+    { "date": "2026-10-30", "event": "Decompile-pcode v0.1 — KAREL p-code to compilable .kl behind four quality gates." },
+    { "date": "2026-10-03", "event": "account-ops-workflow started; 154 commits in its first four weeks." },
+    { "date": "2026-07-02", "event": "Industrial RAG v1.0 — RAG + SAG + OKF pipeline frozen as a knowledge baseline." },
+    { "date": "2026-04-29", "event": "MisakaNet first commit." }
   ],
   "contact_preference": {
     "github": "https://github.com/Ikalus1988",

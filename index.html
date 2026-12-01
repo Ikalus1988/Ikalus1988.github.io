@@ -457,6 +457,189 @@
       .project-link { display: none; }
     }
 
+    .repo-note {
+      max-width: 900px;
+      margin: -6px 0 18px;
+      color: var(--muted);
+      font-size: 0.84rem;
+      line-height: 1.75;
+    }
+
+    .repo-note strong { color: var(--text); }
+    .repo-note .cn { display: block; margin-top: 4px; font-size: 0.78rem; }
+
+    .repo-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 8px;
+    }
+
+    .repo-row {
+      display: grid;
+      grid-template-columns: minmax(0, 230px) minmax(0, 1fr) 148px 84px;
+      align-items: center;
+      gap: 14px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      background: var(--item-bg);
+      transition: border-color 0.2s;
+    }
+
+    .repo-row:hover { border-color: var(--green-2); }
+
+    .repo-name {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      color: var(--text);
+      font-size: 0.88rem;
+      overflow-wrap: anywhere;
+    }
+
+    .repo-name:hover { color: var(--green); }
+
+    .badge {
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.6rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .badge-private { border-color: rgba(210, 153, 34, 0.55); color: var(--warning); }
+    .badge-public { border-color: rgba(63, 185, 80, 0.45); color: var(--green); }
+
+    .repo-desc {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .repo-months {
+      margin: 0;
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 4px;
+      font-size: 0.64rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .repo-months span {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1px 5px;
+      white-space: nowrap;
+    }
+
+    .repo-count {
+      margin: 0;
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .repo-count strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.98rem;
+      letter-spacing: -0.02em;
+    }
+
+    .repo-count span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.62rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .milestone-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 14px;
+      margin: 38px 0 16px;
+      padding-top: 22px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .milestone-list {
+      list-style: none;
+      margin: 0;
+      padding: 0 0 0 16px;
+      border-left: 1px solid var(--border);
+      display: grid;
+      gap: 16px;
+    }
+
+    .milestone-list li {
+      position: relative;
+      margin: 0;
+      padding: 0 0 0 16px;
+    }
+
+    .milestone-list li::before {
+      content: "";
+      position: absolute;
+      left: -21px;
+      top: 7px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 3px var(--bg);
+    }
+
+    .milestone-list time {
+      display: block;
+      color: var(--muted);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .milestone-list p {
+      margin: 3px 0 0;
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .milestone-list strong { color: var(--text); }
+
+    @media (max-width: 760px) {
+      #repositories .section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 6px;
+      }
+    }
+
+    @media (max-width: 900px) {
+      .repo-row {
+        grid-template-columns: minmax(0, 1fr) 84px;
+        grid-template-areas:
+          "name count"
+          "desc desc"
+          "months months";
+        row-gap: 7px;
+      }
+      .repo-name { grid-area: name; }
+      .repo-count { grid-area: count; }
+      .repo-desc { grid-area: desc; }
+      .repo-months { grid-area: months; justify-content: flex-start; }
+      .milestone-head { flex-direction: column; gap: 4px; }
+    }
+
     .disclosure {
       margin-top: 14px;
       border: 1px dashed var(--border);
@@ -665,6 +848,7 @@
       <nav aria-label="Primary navigation">
         <a href="#profile">Profile</a>
         <a href="#projects">Projects</a>
+        <a href="#repositories">Repos</a>
         <a href="#artifacts">Proof</a>
         <a href="#cases">Notes</a>
         <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">Contact</a>
@@ -755,10 +939,145 @@
         </div>
       </section>
 
+      <section id="repositories" aria-labelledby="repositories-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 / Repositories</p>
+            <h2 id="repositories-title">Where the commits went.</h2>
+          </div>
+          <span class="muted">2026-09-02 → 2026-12-01 · 3,200 commits · 12 repos</span>
+        </div>
+        <p class="repo-note">
+          Last 90 days of this personal account, private workspaces included: <strong>6 of the 12</strong> are private. Private repositories are listed by name only — no links, no contents.
+          <span class="cn muted">统计口径：默认分支提交，按本账号的提交身份合计，fork 不计；私有仓库只出现名字，不给链接、不露内容。</span>
+        </p>
+        <ol class="repo-list">
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/MisakaNet" target="_blank" rel="noreferrer">MisakaNet<span class="badge badge-public">public</span></a>
+            <p class="repo-desc">Failure-memory MCP server for coding agents. 567 stars, 242 forks, 716 open issues and PRs.</p>
+            <p class="repo-months"><span>Sep: 1,016</span><span>Oct: 766</span><span>Nov: 609</span><span>Dec: 25</span></p>
+            <p class="repo-count"><strong>2,416</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">roboguide-mcp<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">MCP remote control for FANUC ROBOGUIDE cells: 46 tools, 4 channels, backup → workcell pipeline.</p>
+            <p class="repo-months"><span>Nov: 320</span></p>
+            <p class="repo-count"><strong>320</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">roboguide-rust<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">rgx: a modern FANUC OLP kernel in Rust, strangling ROBOGUIDE from the format layer up.</p>
+            <p class="repo-months"><span>Nov: 208</span><span>Dec: 39</span></p>
+            <p class="repo-count"><strong>247</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">account-ops-workflow<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">Zero-dependency CDP pipeline that turns one markdown draft into four Chinese platform drafts.</p>
+            <p class="repo-months"><span>Oct: 154</span></p>
+            <p class="repo-count"><strong>154</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">self-grow-wiki<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">FANUC RAG knowledge baseline: 190+ PDFs, 230k chunks, review archive and sync gates.</p>
+            <p class="repo-months"><span>Sep: 8</span><span>Oct: 16</span></p>
+            <p class="repo-count"><strong>24</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/Ikalus1988" target="_blank" rel="noreferrer">Ikalus1988<span class="badge badge-public">profile</span></a>
+            <p class="repo-desc">Profile README — architecture engineering logs.</p>
+            <p class="repo-months"><span>Sep: 4</span><span>Oct: 4</span><span>Nov: 3</span></p>
+            <p class="repo-count"><strong>11</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">robot-utilization<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">Utilization and line-balance analysis over 1.36M events, 668 robots and 305 stations.</p>
+            <p class="repo-months"><span>Sep: 10</span></p>
+            <p class="repo-count"><strong>10</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <span class="repo-name">gas-bridge<span class="badge badge-private">private</span></span>
+            <p class="repo-desc">Cindy plugin: pack a repo into web-LLM context, harvest the reply as a verified patch.</p>
+            <p class="repo-months"><span>Nov: 7</span></p>
+            <p class="repo-count"><strong>7</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/ai-robot-backup-checker-feedback" target="_blank" rel="noreferrer">ai-robot-backup-checker-feedback<span class="badge badge-public">public</span></a>
+            <p class="repo-desc">Release artifacts for the robot backup checker; v6.31.1 ships the telemetry receiver source.</p>
+            <p class="repo-months"><span>Oct: 6</span></p>
+            <p class="repo-count"><strong>6</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/Ikalus1988.github.io" target="_blank" rel="noreferrer">Ikalus1988.github.io<span class="badge badge-public">public</span></a>
+            <p class="repo-desc">This site: zero-dependency static harbor, no build step.</p>
+            <p class="repo-months"><span>Sep: 2</span><span>Nov: 1</span></p>
+            <p class="repo-count"><strong>3</strong><span>commits</span></p>
+          </li>
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode<span class="badge badge-public">public</span></a>
+            <p class="repo-desc">FANUC KAREL p-code → compilable .kl, gated by four quality checks.</p>
+            <p class="repo-months"><span>Oct: 1</span></p>
+            <p class="repo-count"><strong>1</strong><span>commit</span></p>
+          </li>
+          <li class="repo-row">
+            <a class="repo-name" href="https://github.com/Ikalus1988/gas-bridge-docs" target="_blank" rel="noreferrer">gas-bridge-docs<span class="badge badge-public">public</span></a>
+            <p class="repo-desc">Compliance review snapshot for Gas Bridge.</p>
+            <p class="repo-months"><span>Nov: 1</span></p>
+            <p class="repo-count"><strong>1</strong><span>commit</span></p>
+          </li>
+        </ol>
+
+        <div class="milestone-head">
+          <p class="section-label">Milestones</p>
+          <span class="muted">Dated from releases, first commits and live repository facts.</span>
+        </div>
+        <ol class="milestone-list">
+          <li>
+            <time datetime="2026-12-01">2026-12-01</time>
+            <p><strong>MisakaNet v1.5.35</strong> shipped the same day the repository passed <strong>5,998 commits</strong> with 567 stars and 242 forks — the plugin release train now runs several times a day.</p>
+          </li>
+          <li>
+            <time datetime="2026-12-01">2026-12-01</time>
+            <p><strong>roboguide-rust</strong> is 14 days old and already at <strong>247 commits</strong> — a Rust OLP kernel built to replace ROBOGUIDE one format layer at a time.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-25">2026-11-25</time>
+            <p><strong>Robot backup checker v6.31.1</strong> released; the public repo carries the release artifacts and the Cloudflare telemetry receiver source, not the client code.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-24">2026-11-24</time>
+            <p><strong>rgx v0.1.0-dev.20261124</strong> — first named dev snapshot of the roboguide-rust kernel.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-09">2026-11-09</time>
+            <p><strong>roboguide-mcp</strong> started, reaching <strong>320 commits in 22 days</strong>; baseline v0.5 exposes 46 MCP tools across 4 channels.</p>
+          </li>
+          <li>
+            <time datetime="2026-11-01">2026-11-01</time>
+            <p><strong>Glama ranks MisakaNet #13 of 2,074</strong> (composite 51.2) — and publishes the arithmetic behind it.</p>
+          </li>
+          <li>
+            <time datetime="2026-10-30">2026-10-30</time>
+            <p><strong>Decompile-pcode v0.1</strong> — KAREL p-code rebuilt into compilable .kl behind four quality gates.</p>
+          </li>
+          <li>
+            <time datetime="2026-10-03">2026-10-03</time>
+            <p><strong>account-ops-workflow</strong> started: 154 commits in its first four weeks, and publishing stays manual by design.</p>
+          </li>
+          <li>
+            <time datetime="2026-07-02">2026-07-02</time>
+            <p><strong>Industrial RAG v1.0</strong> — RAG + SAG + OKF pipeline frozen as a knowledge baseline.</p>
+          </li>
+          <li>
+            <time datetime="2026-04-29">2026-04-29</time>
+            <p><strong>MisakaNet first commit</strong> — the repository that became the primary artifact.</p>
+          </li>
+        </ol>
+      </section>
+
       <section id="artifacts" aria-labelledby="artifacts-title">
         <div class="section-head">
           <div>
-            <p class="section-label">03 / Artifacts</p>
+            <p class="section-label">04 / Artifacts</p>
             <h2 id="artifacts-title">Projects are the resume.</h2>
           </div>
           <span class="muted">Snapshot-only, commit-fingerprinted.</span>
@@ -810,7 +1129,7 @@
       <section id="cases" aria-labelledby="cases-title">
         <div class="section-head">
           <div>
-            <p class="section-label">04 / Case Studies</p>
+            <p class="section-label">05 / Case Studies</p>
             <h2 id="cases-title">Engineering notes, not lifestyle posts.</h2>
           </div>
           <a href="notes/" style="color: var(--green); font-size: 0.84rem;">View all notes →</a>
@@ -881,7 +1200,7 @@
       <section id="field-notes" aria-labelledby="field-notes-title">
         <div class="section-head">
           <div>
-            <p class="section-label">05 / Field Notes</p>
+            <p class="section-label">06 / Field Notes</p>
             <h2 id="field-notes-title">Moments where knowledge became auditable.</h2>
           </div>
         </div>
@@ -941,6 +1260,7 @@
       <button class="chip" type="button" data-terminal-command="about">about</button>
       <button class="chip" type="button" data-terminal-command="misaka">misaka</button>
       <button class="chip" type="button" data-terminal-command="rag">rag</button>
+      <button class="chip" type="button" data-terminal-command="repos">repos</button>
       <button class="chip" type="button" data-terminal-command="neofetch">neofetch</button>
       <button class="chip" type="button" data-terminal-command="pulse">pulse</button>
       <button class="chip" type="button" data-terminal-command="exit">exit</button>
@@ -1039,6 +1359,7 @@
           '  about     identity summary',
           '  misaka    MisakaNet summary',
           '  rag       Industrial RAG summary',
+          '  repos     recent commits by repository',
           '  logs      case study list',
           '  contact   public contact routes',
           '  neofetch  environment fingerprint',
@@ -1061,6 +1382,36 @@
       },
       misaka() { return data.misaka.join('\n'); },
       rag() { return data.rag.join('\n'); },
+      repos() {
+        return [
+          'Repositories · 2026-09-02 → 2026-12-01 · 3,200 commits · 12 repos',
+          '',
+          '  2,416  MisakaNet (public)                Sep 1,016 · Oct 766 · Nov 609 · Dec 25',
+          '    320  roboguide-mcp (private)           Nov 320',
+          '    247  roboguide-rust (private)          Nov 208 · Dec 39',
+          '    154  account-ops-workflow (private)    Oct 154',
+          '     24  self-grow-wiki (private)          Sep 8 · Oct 16',
+          '     11  Ikalus1988 (profile)              Sep 4 · Oct 4 · Nov 3',
+          '     10  robot-utilization (private)       Sep 10',
+          '      7  gas-bridge (private)              Nov 7',
+          '      6  ai-robot-backup-checker-feedback  Oct 6',
+          '      3  Ikalus1988.github.io             Sep 2 · Nov 1',
+          '      1  Decompile-pcode                   Oct 1',
+          '      1  gas-bridge-docs                  Nov 1',
+          '',
+          'Milestones:',
+          '  2026-12-01  MisakaNet v1.5.35 · 5,998 commits · 567 stars',
+          '  2026-12-01  roboguide-rust · 247 commits in 14 days',
+          '  2026-11-25  robot backup checker v6.31.1',
+          '  2026-11-24  rgx v0.1.0-dev.20261124',
+          '  2026-11-09  roboguide-mcp · 320 commits in 22 days',
+          '  2026-11-01  Glama: MisakaNet #13 of 2,074',
+          '  2026-10-30  Decompile-pcode v0.1',
+          '  2026-10-03  account-ops-workflow started',
+          '  2026-07-02  Industrial RAG v1.0',
+          '  2026-04-29  MisakaNet first commit'
+        ].join('\n');
+      },
       logs() {
         return [
           'Case Studies:',
