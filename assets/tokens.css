@@ -38,9 +38,21 @@
   --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace;
 }
 
-/* ---------- 变体 B 的字体应用范围：只有标题 ---------- */
-h1,h2,.case-card h3,.project-item strong,.project-status h3
-{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:1.18}
+/* ---------- 变体 B 的字体应用范围：只有标题 ----------
+   2026-12-02 调参（依据实测，见 review-f7lzk/typography-audit.md）：
+   1. Instrument Serif 的空格前进宽度只有 0.163em（等宽体 0.6em），叠上原来的
+      letter-spacing:-.015em 后有效词距掉到 0.133em，渲染实测相邻词只有 2.70px，
+      看起来像「247commitsin14days」。改 ls:-.005em + word-spacing:.12em → 5.20px。
+   2. text-wrap:balance 修 390 下的孤字末行（3/4 处有效；第 4 处物理上必须两行）。
+   3. .case-card h3 从 0.98rem 提到 1.08rem：原来衬线 x-height 只比卡内等宽正文大 14%，
+      层级读不出来。
+   4. .project-item strong 退出衬线：它和下一行等宽描述是同卡同级，衬线反而模糊层级。
+*/
+h1,h2,.case-card h3,.project-status h3
+{font-family:var(--display);font-weight:400;letter-spacing:-.005em;word-spacing:.12em;
+ line-height:1.18;text-wrap:balance}
+
+.case-card h3{font-size:1.08rem}
 
 /* 明确不动：正文继续等宽（body 与 p/li/td 都保持页面原样），
    徽章、语义色、其余一切颜色不碰。 */
