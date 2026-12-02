@@ -53,7 +53,44 @@
 
 - **必须排在各页内联 `<style>` 之后**，否则页面自带的 `font-family` 会同特异度覆盖掉 token 表。
 - 根目录页用 `assets/…`，一层深页面用 `../assets/…`；`tokens.css` 内部字体路径是 `fonts/…`（相对 CSS 文件），所以任何深度的页面共用同一套路径。
-- 回退 = 按标记整块删除 + 删掉 `assets/`。读写用 `newline=""`（按字节原样），Windows 上默认文本模式会把 LF 变 CRLF、导致哈希对不上。
+## 回退（已实测，两条路都回到 `815ca47` 外观）
+
+改动是提交 `267d781`，基线是 `815ca47`。两条路都验过，结果都是 `git diff 815ca47` = **0 行**。
+
+### 路 A：整提交回退（最稳，推荐）
+
+```bash
+git worktree add ../wt-revert 267d781      # 别在主树里试
+cd ../wt-revert
+git revert --no-commit 267d781            # 无冲突，exit 0；19 个文件全数改回（12 页 + 7 个 assets）
+git diff 815ca47 | wc -l                  # → 0
+git status --porcelain | wc -l            # → 19（revert 已暂存，提交即完成回退）
+git commit -m "revert: drop the serif type experiment"
+```
+
+在真站上做同样的事只需要把 `--no-commit` 换成普通 `git revert 267d781`（会生成回退提交）。
+
+### 路 B：只删注入内容（不碰提交历史）
+
+删掉每页那 6 行标记块，再删 `assets/` 目录。**正则必须容忍 CRLF**——注入块自身是 LF，周围文件是 CRLF，只写 `
+` 会匹配到 0 页：
+
+```python
+pat = re.compile(r'[ 	]*<!-- tokens:preload:start -->?
+.*?<!-- tokens:preload:end -->?
+'
+                 r'[ 	]*<!-- tokens:stylesheet:start -->?
+.*?<!-- tokens:stylesheet:end -->?
+', re.S)
+```
+
+实测：12 页命中、`assets/` 删除后 `git diff 815ca47` = **0 行**。
+
+### 两个已踩过的坑
+
+1. **换行符**：读写一律 `newline=""`（按字节原样）。Windows 默认文本模式会把 LF 改成 CRLF，回退后哈希对不上。
+2. **CRLF 匹配**：见路 B。第一次用 `
+` 版本的正则，报「removed from 0 pages」，差点以为标记没写进去。
 
 ## 冻结项（未采用）
 
