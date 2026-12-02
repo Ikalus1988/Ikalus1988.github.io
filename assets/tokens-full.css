@@ -1,0 +1,86 @@
+/* =====================================================================
+   assets/tokens.css — ikalus1988.github.io 共享 token 表
+   ---------------------------------------------------------------------
+   范围（本次只做这三件事，其余一律不动）：
+     1. 字体三档：--display / --sans / --mono
+     2. 状态四色：--live / --frozen / --private / --external（品牌绿 --green 原样保留）
+     3. 把「谁用哪档字体、哪个徽章用哪个语义色」写成一张表
+
+   冻结项（本次不碰，等主人拍板）：信号橙 --accent、纸色底 --bg/--surface、bento 网格
+
+   加载位置：必须在各页内联 <style> 之后（</head> 前），
+   这样同特异度下本表覆盖页面自带样式。
+   字体文件相对本 CSS 所在目录（/assets/fonts/），因此所有层级的页面都能用同一条路径。
+   ===================================================================== */
+
+/* ---------- 1. 自托管字体（latin 子集；CJK 走系统栈，不做 CJK webfont） ---------- */
+@font-face{
+  font-family:'Instrument Serif';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/instrument-serif-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face{
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/ibm-plex-mono-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face{
+  font-family:'IBM Plex Mono';font-style:normal;font-weight:600;font-display:swap;
+  src:url('fonts/ibm-plex-mono-600.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+@font-face{
+  font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;
+  src:url('fonts/ibm-plex-sans-400.woff2') format('woff2');
+  unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD
+}
+
+/* ---------- 2. token 变量 ---------- */
+:root{
+  --display:'Instrument Serif','Iowan Old Style',Georgia,'Songti SC',serif;
+  --sans:'IBM Plex Sans',system-ui,-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans SC',sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,SFMono-Regular,Menlo,Consolas,'PingFang SC','Microsoft YaHei',monospace;
+
+  /* 状态语义：与品牌绿（--green）正交，互不兼任 */
+  --live:#3fb950;      /* 在动 / 旗舰 */
+  --frozen:#d29922;    /* 冻结 / 暂停 / 归档 */
+  --private:#8b949e;   /* 不对外：只给名字 */
+  --external:#58a6ff;  /* 外链 / 公开仓库 */
+}
+html[data-theme="light"]{
+  --live:#1a7f37;
+  --frozen:#9a6700;
+  --private:#656d76;
+  --external:#0969da;
+}
+
+/* ---------- 3a. 字体角色表：界面与数据 = mono ---------- */
+body{font-family:var(--sans)}
+
+.brand,.brand-mark,.topbar,.back-link,.back,.article-nav,.kicker,.hero-stats,.proofline,
+.roster,.roster-more,.section-label,.notes-sub,.notes-hint,.section-more,.links,
+.repo-name,.repo-count,.repo-meta,.ledger-name,.ledger-what,.ledger-when,.ledger-count,
+.chip,.badge,.tag,.project-tags i,.project-index,.project-link,.status-badge,.updated,
+.sub,.foot,.meta,.snapshot,.fingerprint,.evidence-foot,.stale-warning,.milestone-list time,
+.timeline time,.timeline li span,.terminal-panel,.terminal-titlebar,.terminal-output,
+.terminal-input,.prompt,.command-chips,input,button,code,pre,th,td.num,ol.timeline time
+{font-family:var(--mono)}
+
+/* ---------- 3b. 字体角色表：散文 = sans ---------- */
+p,li,td,blockquote p,.claim,.claim-cn,.case-card p,.project-item .project-body span,
+.repo-desc,.repo-note,details.pollution p,.subtitle,.project-status p,.timeline p,.note p
+{font-family:var(--sans)}
+
+/* ---------- 3c. 字体角色表：标题 = display ---------- */
+h1,h2,.case-card h3,.project-item strong,.project-status h3
+{font-family:var(--display);font-weight:400;letter-spacing:-.015em;line-height:1.18}
+
+/* ---------- 4. 状态语义 → 徽章 / 状态点 ---------- */
+.badge-live{border-color:color-mix(in srgb,var(--live) 48%,transparent);color:var(--live)}
+.badge-frozen{border-color:color-mix(in srgb,var(--frozen) 48%,transparent);color:var(--frozen)}
+.badge-private{border-color:var(--border);color:var(--private)}
+.badge-public{border-color:color-mix(in srgb,var(--external) 45%,transparent);color:var(--external)}
+.badge-profile{border-color:var(--border);color:var(--private)}
+
+/* 说明：.badge-public 原本是绿色（与「primary/旗舰」混用），这里改为蓝=外链；
+   旗舰改用 .badge-live（绿）。若页面里暂不改类名，颜色变化同样成立，只是语义未拆分。 */
