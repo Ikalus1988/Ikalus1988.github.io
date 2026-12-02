@@ -47,7 +47,8 @@
       "name": "Industrial RAG Knowledge Base",
       "role": "Architect / Builder",
       "type": "Feishu-native RAG system for industrial robot manuals",
-      "repository": "https://github.com/Ikalus1988/self-grow-wiki",
+      "repository": null,
+      "repository_note": "private; name only, no link",
       "code_status": "Semi-Private / Architectural Archive",
       "data_status": "Proprietary data scrubbed",
       "metrics": {

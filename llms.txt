@@ -21,7 +21,7 @@ MisakaNet is a decentralized swarm knowledge base focused on autonomous nodes, v
 
 Industrial RAG Knowledge Base is a Feishu-native RAG system for FANUC industrial robot manuals. It uses hybrid retrieval, entity indexes, RRF fusion, brand-pollution filtering, and a four-layer quality loop.
 
-- Repository / archive: https://github.com/Ikalus1988/self-grow-wiki
+- Repository: private / architectural archive — named only, no link (private repositories get no links)
 - Code Status: Semi-Private / Architectural Archive
 - Data Status: Proprietary data scrubbed
 - Metrics: 190+ PDFs, 230k+ chunks, 120-360x lookup speedup, 4-layer quality loop

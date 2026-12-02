@@ -275,10 +275,10 @@
 
     .roster li {
       display: grid;
-      grid-template-columns: minmax(0, 168px) minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 172px) minmax(0, 1fr);
       align-items: baseline;
       gap: 14px;
-      padding: 7px 2px;
+      padding: 8px 2px;
       border-bottom: 1px dashed var(--border);
     }
 
@@ -300,9 +300,11 @@
       line-height: 1.5;
     }
 
-    .roster-num {
+    .roster-inline { color: var(--blue); text-decoration: underline; text-underline-offset: 2px; }
+
+    .roster-what b {
       color: var(--green);
-      font-size: 0.74rem;
+      font-weight: 400;
       white-space: nowrap;
       font-variant-numeric: tabular-nums;
     }
@@ -768,8 +770,8 @@
 
     @media (max-width: 640px) {
       .roster li {
-        grid-template-columns: minmax(0, 1fr) auto;
-        gap: 4px 12px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 2px;
       }
       .roster-what { grid-column: 1 / -1; }
       .roster a { white-space: normal; }
@@ -1318,27 +1320,23 @@
         <ul class="roster" aria-label="What I build">
           <li>
             <a href="https://misakanet.org" target="_blank" rel="noreferrer">MisakaNet</a>
-            <span class="roster-what">failure-memory MCP server — 1,200 lessons, 567 stars, 13 assistants</span>
-            <span class="roster-num">5,998 commits</span>
+            <span class="roster-what">Failure-memory MCP server for coding agents — 1,200 lessons, 567 stars, 13 assistants <b>5,998 commits</b></span>
           </li>
           <li>
             <a href="rag-journey/">Industrial RAG</a>
-            <span class="roster-what">FANUC manuals to hybrid retrieval — 190+ PDFs, 230k chunks, Feishu-native</span>
-            <span class="roster-num">120–360x</span>
+            <span class="roster-what">FANUC manuals to hybrid retrieval — 190+ PDFs, 230k chunks, Feishu-native <b>120–360x</b></span>
           </li>
           <li>
             <a href="cases/roboguide-mcp-46-tools.html">ROBOGUIDE stack</a>
-            <span class="roster-what">46 MCP tools over a real cell simulator, and a Rust OLP kernel replacing its formats</span>
-            <span class="roster-num">567 commits</span>
+            <span class="roster-what">46 MCP tools over a real cell simulator, plus a Rust OLP kernel replacing its formats <b>567 commits</b> · <a class="roster-inline" href="cases/rgx-format-layer-strangler.html">rgx note →</a></span>
           </li>
           <li>
-            <a href="cases/one-draft-four-platforms.html">gas-bridge</a>
-            <span class="roster-what">Packs a repo into web-LLM context, harvests the reply as a verified patch</span>
-            <span class="roster-num">7 commits</span>
+            <a href="cases/one-draft-four-platforms.html">account-ops-workflow</a>
+            <span class="roster-what">One markdown draft to four platform drafts; publishing stays human <b>154 commits</b></span>
           </li>
         </ul>
         <p class="proofline">3,200 commits / 90 days · 12 repositories, 6 of them private · snapshot as of 2026-12-01</p>
-        <p class="roster-more">Also shipping: <a href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode</a> · account-ops-workflow · robot-utilization · <a href="activity/">the full timeline</a></p>
+        <p class="roster-more">Also shipping: <a href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode</a> · gas-bridge · robot-utilization · <a href="activity/">the full timeline</a></p>
         <div class="links" aria-label="Core links">
           <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer"><span class="url">github.com/Ikalus1988</span><span class="meta">63 repos · 12 private</span><span class="mobile-label">GitHub</span></a>
           <a href="https://misakanet.org" target="_blank" rel="noreferrer"><span class="url">misakanet.org</span><span class="meta">1,200 lessons</span><span class="mobile-label">MisakaNet</span></a>
@@ -1388,7 +1386,7 @@
             </div>
             <span class="project-link">misakanet.org →</span>
           </a>
-<a href="https://github.com/Ikalus1988/self-grow-wiki" target="_blank" rel="noreferrer" class="project-item is-rag">
+<a href="rag-journey/" class="project-item is-rag">
             <span class="project-index">02</span>
             <span class="project-thumb" aria-hidden="true">
               <svg viewBox="0 0 150 96" role="presentation">
@@ -1413,7 +1411,7 @@
               <span>Hybrid retrieval for FANUC robot manuals. 190+ PDFs, 230k+ chunks.</span>
               <span class="project-tags"><i>Python</i><i>Hybrid retrieval</i><i>Feishu</i></span>
             </div>
-            <span class="project-link">GitHub →</span>
+            <span class="project-link">journey →</span>
           </a>
 <a href="cases/rgx-format-layer-strangler.html" class="project-item is-rgx">
             <span class="project-index">03</span>
@@ -1577,7 +1575,7 @@
             <p class="repo-meta"><span class="chip">Active sandbox</span><span class="chip">567 ★</span><span class="chip">1,200 lessons</span><span class="chip">Git-backed</span><a href="https://misakanet.org" target="_blank" rel="noreferrer">misakanet.org →</a><a href="https://misakanet.org/journey/" target="_blank" rel="noreferrer">journey →</a></p>
           </li>
           <li class="repo-row featured">
-            <a class="repo-name" href="https://github.com/Ikalus1988/self-grow-wiki" target="_blank" rel="noreferrer">Industrial RAG<span class="badge badge-private">archive</span></a>
+            <span class="repo-name">Industrial RAG<span class="badge badge-private">private · archive</span></span>
             <p class="repo-desc">Feishu-native RAG for FANUC manuals: hybrid retrieval, entity indexes, RRF fusion, brand-pollution filtering, four-layer quality loop.</p>
             <p class="repo-count"><strong>24</strong><span>commits</span></p>
             <p class="repo-meta"><span class="chip">190+ PDFs</span><span class="chip">230k+ chunks</span><span class="chip">120–360x</span><span class="chip">4 layers</span><a href="rag-journey/">rag journey →</a><button type="button" data-terminal-command="rag">terminal →</button></p>
@@ -1636,7 +1634,7 @@
 
         <div class="evidence-foot" data-snapshot-date="2026-07-29">
           <p><strong>Fingerprint as of 2026-12-01:</strong> github.com/Ikalus1988/MisakaNet · 5,998 commits · v1.5.35 · Glama #13 of 2,074</p>
-          <p><strong>Fingerprint as of 2026-07-29:</strong> github.com/Ikalus1988/self-grow-wiki · pipeline frozen 2026-07-02 (RAG + SAG + OKF) · not re-measured since</p>
+          <p><strong>Fingerprint as of 2026-07-29:</strong> self-grow-wiki (private) · pipeline frozen 2026-07-02 (RAG + SAG + OKF) · not re-measured since</p>
           <p class="stale-warning" data-stale-warning></p>
         </div>
         </div>
@@ -1652,9 +1650,9 @@
             <p class="section-label">04 / Notes</p>
             <h2 id="notes-title">Engineering notes, not lifestyle posts.</h2>
           </div>
-          <a href="notes/" style="color: var(--green); font-size: 0.84rem;">All 17 notes →</a>
+          <a href="notes/" style="color: var(--green); font-size: 0.84rem;">All 18 notes →</a>
         </div>
-        <p class="notes-hint">Showing 3 case studies and 3 field notes — every one of the 17 lives on <a href="notes/">/notes</a>.</p>
+        <p class="notes-hint">Showing 3 case studies and 3 field notes — every one of the 18 lives on <a href="notes/">/notes</a>.</p>
 
         <div class="notes-group">
           <p class="notes-sub">Case studies</p>
@@ -1764,7 +1762,7 @@
         'Quality Loop: 4 layers',
         'Code Status: Semi-Private / Architectural Archive',
         'Data Status: Proprietary data scrubbed',
-        'Archive: https://github.com/Ikalus1988/self-grow-wiki'
+        'Archive: private — name only, no link'
       ]
     };
 
