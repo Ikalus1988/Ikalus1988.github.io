@@ -67,6 +67,10 @@ Private repositories are published by name only: no links, no contents. Commit c
 11. Decompile-pcode (public) — 1 commit · KAREL p-code to compilable .kl behind four quality gates
 12. gas-bridge-docs (public) — 1 commit · compliance review snapshot
 
+## Activity
+
+Development timeline lives at https://ikalus1988.github.io/activity/ — 10 dated milestones and the monthly commit split across 12 repositories, as of 2026-12-01.
+
 ## Milestones
 
 - 2026-12-01 — MisakaNet v1.5.35; repository at 5,998 commits, 567 stars, 242 forks.

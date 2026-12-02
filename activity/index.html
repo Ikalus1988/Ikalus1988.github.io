@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ikalus1988 — development timeline: 10 dated milestones and the monthly commit split across 12 repositories, as of 2026-12-01.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Development timeline · Ikalus1988">
+  <meta property="og:description" content="10 dated milestones and the monthly commit split across 12 repositories, as of 2026-12-01.">
+  <meta property="og:url" content="https://ikalus1988.github.io/activity/">
+  <meta property="og:image" content="https://ikalus1988.github.io/og/activity.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://ikalus1988.github.io/activity/">
+  <title>Development timeline · Ikalus1988</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d1117; --surface:#161b22; --border:#30363d; --text:#c9d1d9; --muted:#8b949e; --green:#3fb950; --blue:#58a6ff; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin:0; color:var(--text); background:var(--bg); line-height:1.7;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    a { color: var(--blue); }
+    a:hover { color: var(--green); }
+    .page { width: min(860px, calc(100% - 40px)); margin:0 auto; padding:44px 0 88px; }
+    .back { display:inline-block; color:var(--muted); font-size:0.82rem; margin-bottom:26px; padding:6px 2px; }
+    h1 { font-size:1.5rem; margin:0 0 8px; letter-spacing:-0.03em; }
+    .sub { color:var(--muted); font-size:0.86rem; margin:0 0 32px; }
+    h2 { font-size:1.1rem; color:var(--green); margin:34px 0 14px; padding-bottom:6px; border-bottom:1px solid var(--border); }
+    ol.timeline { list-style:none; padding:0; display:grid; gap:2px; }
+    ol.timeline li { display:grid; grid-template-columns:104px minmax(0,1fr); gap:14px;
+      padding:8px 0 8px 18px; border-left:2px solid var(--border); margin-left:6px; position:relative; font-size:0.88rem; }
+    ol.timeline li::before { content:'◆'; position:absolute; left:-9px; top:10px; color:var(--green); font-size:0.68rem; }
+    ol.timeline time { color:var(--muted); font-size:0.78rem; font-variant-numeric:tabular-nums; }
+    ol.timeline p { margin:0; color:var(--muted); }
+    ol.timeline strong { color:var(--text); }
+    table { width:100%; border-collapse:collapse; font-size:0.82rem; margin-top:6px; }
+    th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; }
+    th { background:var(--surface); color:var(--text); font-size:0.74rem; letter-spacing:0.04em; text-transform:uppercase; }
+    td { color:var(--muted); }
+    td.num { color:var(--green); text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .foot { margin-top:14px; color:var(--muted); font-size:0.74rem; line-height:1.6; }
+    @media (max-width:600px) {
+      .page { padding:24px 0 64px; }
+      h1 { font-size:1.2rem; }
+      ol.timeline li { grid-template-columns:1fr; gap:2px; }
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { display:none; }
+      table { border:0; }
+      tr { border:1px solid var(--border); border-radius:10px; padding:8px 12px; margin-bottom:10px; }
+      td { border:0; padding:2px 0; }
+      td.num { text-align:left; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="/">← back to hub</a>
+  <h1>Development timeline</h1>
+  <p class="sub">Every dated milestone and the monthly commit split, kept in one place. Snapshot as of 2026-12-01.</p>
+
+  <h2>Milestones</h2>
+  <ol class="timeline">
+        <li><time datetime="2026-12-01">2026-12-01</time><p><strong>MisakaNet v1.5.35</strong> — the fifth plugin release that day. The repository now stands at <strong>5,998 commits</strong>, 567 stars and 242 forks.</p></li>
+        <li><time datetime="2026-12-01">2026-12-01</time><p><strong>roboguide-rust</strong> is 14 days old and already at <strong>247 commits</strong> — a Rust OLP kernel built to replace ROBOGUIDE one format layer at a time.</p></li>
+        <li><time datetime="2026-11-25">2026-11-25</time><p><strong>Robot backup checker v6.31.1</strong> released; the public repo carries the release artifacts and the Cloudflare telemetry receiver source, not the client code.</p></li>
+        <li><time datetime="2026-11-24">2026-11-24</time><p><strong>rgx v0.1.0-dev.20261124</strong> — first named dev snapshot of the roboguide-rust kernel.</p></li>
+        <li><time datetime="2026-11-09">2026-11-09</time><p><strong>roboguide-mcp</strong> started, reaching <strong>320 commits in 22 days</strong>; baseline v0.5 exposes 46 MCP tools across 4 channels.</p></li>
+        <li><time datetime="2026-11-01">2026-11-01</time><p><strong>Glama ranks MisakaNet #13 of 2,074</strong> (composite 51.2) — and publishes the arithmetic behind it.</p></li>
+        <li><time datetime="2026-10-30">2026-10-30</time><p><strong>Decompile-pcode v0.1</strong> — KAREL p-code rebuilt into compilable .kl behind four quality gates.</p></li>
+        <li><time datetime="2026-10-03">2026-10-03</time><p><strong>account-ops-workflow</strong> started: 154 commits in its first four weeks, and publishing stays manual by design.</p></li>
+        <li><time datetime="2026-07-02">2026-07-02</time><p><strong>Industrial RAG v1.0</strong> — RAG + SAG + OKF pipeline frozen as a knowledge baseline.</p></li>
+        <li><time datetime="2026-04-29">2026-04-29</time><p><strong>MisakaNet first commit</strong> — the repository that became the primary artifact.</p></li>
+  </ol>
+
+  <h2>Where the commits went (2026-09-02 → 2026-12-01)</h2>
+  <table>
+    <thead><tr><th>Repository</th><th>Monthly split</th><th>Commits</th></tr></thead>
+    <tbody>
+      <tr><td>MisakaNet</td><td>Sep: 1,016 · Oct: 766 · Nov: 609 · Dec: 25</td><td class="num">2,416</td></tr>
+      <tr><td>roboguide-mcp</td><td>Nov: 320</td><td class="num">320</td></tr>
+      <tr><td>roboguide-rust</td><td>Nov: 208 · Dec: 39</td><td class="num">247</td></tr>
+      <tr><td>account-ops-workflow</td><td>Oct: 154</td><td class="num">154</td></tr>
+      <tr><td>self-grow-wiki</td><td>Sep: 8 · Oct: 16</td><td class="num">24</td></tr>
+      <tr><td>Ikalus1988</td><td>Sep: 4 · Oct: 4 · Nov: 3</td><td class="num">11</td></tr>
+      <tr><td>robot-utilization</td><td>Sep: 10</td><td class="num">10</td></tr>
+      <tr><td>gas-bridge</td><td>Nov: 7</td><td class="num">7</td></tr>
+      <tr><td>ai-robot-backup-checker-feedback</td><td>Oct: 6</td><td class="num">6</td></tr>
+      <tr><td>Ikalus1988.github.io</td><td>Sep: 2 · Nov: 1</td><td class="num">3</td></tr>
+      <tr><td>Decompile-pcode</td><td>Oct: 1</td><td class="num">1</td></tr>
+      <tr><td>gas-bridge-docs</td><td>Nov: 1</td><td class="num">1</td></tr>
+    </tbody>
+  </table>
+  <p class="foot">Default-branch commits authored by this account, forks excluded. Private repositories appear by name only — no links, no contents.</p>
+
+  <p class="foot"><a href="/notes/">Notes</a> · <a href="/now/">/now</a> · <a href="/">hub</a></p>
+</div>
+</body>
+</html>

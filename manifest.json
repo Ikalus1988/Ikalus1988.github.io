@@ -3,6 +3,11 @@
   "developer": "Ikalus1988",
   "core_identity": "Auditable Knowledge Systems Builder",
   "last_updated": "2026-12-01",
+  "activity": {
+    "page": "https://ikalus1988.github.io/activity/",
+    "milestones": 10,
+    "snapshot": "2026-12-01"
+  },
   "focus": [
     "Swarm Intelligence",
     "Industrial RAG",
