@@ -1,0 +1,235 @@
+/* =====================================================================
+   assets/v2.css — 2026-12 求职向改版
+   - 首屏瘦身：ASCII 头像缩小，三套系统上移
+   - 系统指标取代 commit 计数：★ / lessons / chunks / tools / 排名
+   - 架构案例区（脱敏图 + trade-off + benchmark）
+   - 公开仓索引（只列可验证的公开仓）
+   - EN / 中文 轻量切换（默认 EN，不逐句堆叠）
+   ===================================================================== */
+
+/* ---------- 语言切换 ---------- */
+html[data-lang="en"] .lang-zh { display: none !important; }
+html[data-lang="zh"] .lang-en { display: none !important; }
+
+.lang-toggle {
+  border: 1px solid var(--border);
+  color: var(--muted);
+  background: transparent;
+  font: inherit;
+  cursor: pointer;
+  padding: 5px 10px;
+  border-radius: 999px;
+  letter-spacing: 0.02em;
+}
+.lang-toggle:hover,
+.lang-toggle:focus-visible {
+  color: var(--green);
+  border-color: var(--green-2);
+  outline: none;
+}
+
+/* ---------- 首屏 ---------- */
+.hero { padding: 36px 0 30px; }
+
+.profile-lockup {
+  grid-template-columns: minmax(180px, 260px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(16px, 3vw, 32px);
+}
+
+.profile-avatar {
+  font-size: clamp(0.30rem, 0.50vw, 0.38rem);
+  line-height: 1.02;
+  max-height: 220px;
+  max-width: 100%;
+  overflow: hidden;
+  transform: none;
+  opacity: 0.9;
+}
+
+.hero h1 {
+  font-size: clamp(2.4rem, 5vw, 3.8rem);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero .kicker { margin-bottom: 10px; }
+
+.identity {
+  margin-top: 10px;
+  color: var(--text);
+  font-size: clamp(1.02rem, 1.5vw, 1.18rem);
+  line-height: 1.5;
+  max-width: 46ch;
+}
+
+.hero .claim {
+  margin-top: 14px;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--muted);
+  max-width: 72ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 18px;
+  font-size: 0.82rem;
+}
+.hero-actions a { color: var(--green); }
+.hero-actions .contact-mail {
+  color: var(--text);
+  border-bottom: 1px solid var(--green-2);
+  padding-bottom: 1px;
+}
+.hero-actions .contact-note { color: var(--muted); }
+
+/* ---------- 三套系统（替代 roster + 聚合 proofline） ---------- */
+.systems {
+  list-style: none;
+  padding: 0;
+  margin: 26px 0 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.system-card {
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--item-bg);
+  padding: 16px 16px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  min-width: 0;
+}
+.system-card a { color: var(--text); font-weight: 700; font-size: 1rem; letter-spacing: -0.02em; }
+.system-card a:hover { color: var(--green); }
+.system-card p { margin: 0; color: var(--muted); font-size: 0.8rem; line-height: 1.55; }
+.system-metric {
+  margin-top: auto;
+  padding-top: 9px;
+  border-top: 1px dashed var(--border);
+  color: var(--green);
+  font-size: 0.72rem;
+  letter-spacing: 0.01em;
+  font-variant-numeric: tabular-nums;
+}
+.system-metric b { font-weight: 400; color: var(--text); }
+
+.proofline {
+  margin-top: 14px;
+  color: var(--muted);
+  font-size: 0.74rem;
+  letter-spacing: 0.02em;
+}
+.proofline b { color: var(--text); font-weight: 400; }
+
+/* ---------- 架构案例 ---------- */
+.arch-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.arch-card {
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--case-bg);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+.arch-card:hover { border-color: var(--green); }
+.arch-card h3 { margin: 0; font-size: 1.06rem; }
+.arch-card h3 a { color: var(--text); }
+.arch-card h3 a:hover { color: var(--green); }
+.arch-card .arch-tagline { margin: 0; color: var(--muted); font-size: 0.82rem; line-height: 1.6; }
+.arch-diagram {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface-2);
+  padding: 8px;
+}
+.arch-diagram svg { display: block; width: 100%; height: auto; color: var(--green); }
+.arch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 5px;
+  font-size: 0.76rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.arch-list li { padding-left: 14px; position: relative; }
+.arch-list li::before { content: "→"; position: absolute; left: 0; color: var(--green); }
+.arch-list b { color: var(--text); font-weight: 400; }
+.arch-foot { margin-top: auto; font-size: 0.76rem; }
+.arch-foot a { color: var(--green); }
+
+/* ---------- 公开仓索引 ---------- */
+.pub-index { margin-top: 22px; display: grid; gap: 8px; }
+.pub-row {
+  display: grid;
+  grid-template-columns: minmax(0, 220px) minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: baseline;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--item-bg);
+  padding: 11px 14px;
+}
+.pub-row:hover { border-color: var(--green-2); }
+.pub-name { font-weight: 700; font-size: 0.9rem; color: var(--text); }
+.pub-name:hover { color: var(--green); }
+.pub-desc { color: var(--muted); font-size: 0.79rem; line-height: 1.5; }
+.pub-metric {
+  color: var(--green);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.pub-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.65;
+}
+
+/* ---------- 联系入口 ---------- */
+.contact-strip {
+  margin-top: 26px;
+  border: 1px dashed var(--green-2);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px 20px;
+  background: var(--item-bg);
+}
+.contact-strip p { margin: 0; color: var(--muted); font-size: 0.8rem; }
+.contact-strip a { color: var(--green); }
+.contact-strip strong { color: var(--text); font-weight: 400; }
+
+/* ---------- 移动端 ---------- */
+@media (max-width: 900px) {
+  .systems, .arch-grid { grid-template-columns: 1fr; }
+  .pub-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .pub-desc { grid-column: 1 / -1; }
+}
+
+@media (max-width: 768px) {
+  .profile-avatar { display: none; }
+  .hero { padding: 26px 0 22px; }
+  .hero h1 { font-size: clamp(2.2rem, 12vw, 3rem); }
+  .systems { margin-top: 20px; }
+  .contact-strip { margin-top: 20px; }
+}

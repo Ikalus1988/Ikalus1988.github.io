@@ -3,25 +3,25 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="rgx (roboguide-rust): a FANUC OLP kernel in Rust that replaces ROBOGUIDE one format layer at a time — 247 commits in its first 14 days, and what that number does not prove.">
+  <meta name="description" content="rgx (roboguide-rust): a FANUC OLP kernel in Rust that replaces ROBOGUIDE one format layer at a time — and why the round-trip gate comes before the model layer.">
   <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="rgx: strangling ROBOGUIDE from the format layer up">
-  <meta property="og:description" content="A Rust OLP kernel replacing ROBOGUIDE one file format at a time. 247 commits in 14 days.">
+  <meta property="og:title" content="rgx: replacing a cell simulator from the format layer up">
+  <meta property="og:description" content="A Rust OLP kernel replacing ROBOGUIDE one file format at a time.">
   <meta property="og:url" content="https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html">
   <meta property="og:image" content="https://ikalus1988.github.io/og/cases-rgx-format-layer-strangler.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="rgx: strangling ROBOGUIDE from the format layer up">
+  <meta property="og:image:alt" content="rgx: replacing a cell simulator from the format layer up">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="rgx: strangling ROBOGUIDE from the format layer up">
-  <meta name="twitter:description" content="A Rust OLP kernel replacing ROBOGUIDE one file format at a time. 247 commits in 14 days.">
+  <meta name="twitter:title" content="rgx: replacing a cell simulator from the format layer up">
+  <meta name="twitter:description" content="A Rust OLP kernel replacing ROBOGUIDE one file format at a time.">
   <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-rgx-format-layer-strangler.png">
   <link rel="canonical" href="https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="rgx: strangling ROBOGUIDE from the format layer up · Ikalus1988">
-  <meta property="og:description" content="A Rust OLP kernel replacing a 20-year-old cell simulator one file format at a time. 247 commits in 14 days — and the honest reading of that number.">
-  <title>rgx: strangling ROBOGUIDE from the format layer up · Ikalus1988</title>
+  <meta property="og:title" content="rgx: replacing a cell simulator from the format layer up · Ikalus1988">
+  <meta property="og:description" content="A Rust OLP kernel replacing a 20-year-old cell simulator one file format at a time — and the honest reading of a fast build.">
+  <title>rgx: replacing a cell simulator from the format layer up · Ikalus1988</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; }
     * { box-sizing: border-box; }
@@ -96,20 +96,20 @@
 <div class="page">
   <a href="/" class="back">← back to hub</a>
   <span class="badge">✦ Project Note · Private Repository</span>
-  <h1>rgx: strangling ROBOGUIDE from the format layer up</h1>
-  <p class="meta">2026-12-01 · 4 min read · roboguide-rust (private) · <a href="/#repositories">commit ledger</a></p>
+  <h1>rgx: replacing a cell simulator from the format layer up</h1>
+  <p class="meta">2026-12-01 · 4 min read · roboguide-rust (private) · <a href="/#repositories">public code</a></p>
 
   <blockquote>
     <p>You do not replace a cell simulator that has been in production for decades by rewriting it. You replace its file formats, one at a time, and let the old tool keep reading the new files until it has nothing left to do.</p>
   </blockquote>
 
-  <p>On <strong>2026-11-17</strong> a new private repository appeared on my account: <code>roboguide-rust</code>, the home of <strong>rgx</strong> — a FANUC OLP kernel written in Rust, built to replace ROBOGUIDE starting from the format layer and working upward. Fourteen days later it was at <strong>247 commits</strong> (208 in November, 39 so far in December), with its first named dev snapshot, <code>v0.1.0-dev.20261124</code>, published on 2026-11-24.</p>
+  <p>On <strong>2026-11-17</strong> a new private repository appeared on my account: <code>roboguide-rust</code>, the home of <strong>rgx</strong> — a FANUC OLP kernel written in Rust, built to replace ROBOGUIDE starting from the format layer and working upward. Fourteen days later it published its first named dev snapshot, <code>v0.1.0-dev.20261124</code> (2026-11-24): a format layer and a kernel skeleton.</p>
 
   <h2>What it is</h2>
 
   <p>ROBOGUIDE is an offline programming environment: you model a cell, write programs, simulate them, and hand the result to a real robot. It is also a Windows program of a certain age, and the friction is not in the simulation — it is in everything around it: the project files it owns, the formats it insists on, the way every tool that wants to touch a cell has to go <em>through</em> it.</p>
 
-  <p>rgx takes the opposite side of that interface. It reads and writes those formats itself, in a kernel that has no UI and no dependency on the original application. The rule for building it is the strangler pattern, applied one layer at a time:</p>
+  <p>rgx takes the opposite side of that interface. It reads and writes those formats itself, in a kernel that has no UI and no dependency on the original application. The rule for building it is replace-one-layer-at-a-time:</p>
 
   <ul class="timeline">
     <li><strong>Format layer first</strong> <span>read a project, write a project, round-trip it byte-honestly</span><br>
@@ -120,9 +120,9 @@
       The end state: a build machine can produce and check a cell the way a compiler produces and checks code.</li>
   </ul>
 
-  <h2>What 247 commits in 14 days does and does not mean</h2>
+  <h2>What a fast build does and does not prove</h2>
 
-  <p>Commit counts are construction noise. I wrote a whole piece about this after auditing MisakaNet's history: <a href="/cases/what-3775-commits-actually-buy.html">What 3,775 Commits Actually Buy</a> — 40% of that history was machine bookkeeping, and the number that mattered was four deliverables a person could use. The same discipline applies here. 247 commits says a repository is being built fast; it says nothing about whether the format round-trip is correct.</p>
+  <p>Construction speed is not correctness. I wrote a whole piece about this after auditing MisakaNet's history: <a href="/cases/what-3775-commits-actually-buy.html">What a public build log actually buys</a> — most of the log was machine bookkeeping, and the number that mattered was four deliverables a person could use. The same discipline applies here. A repository being built fast says nothing about whether the format round-trip is correct.</p>
 
   <div class="verdict">
     <p><strong>What actually shipped in those 14 days:</strong> a first named snapshot (<code>v0.1.0-dev.20261124</code>) and a kernel skeleton that parses and writes the formats it targets. That is a foundation, not a replacement. The claim I am willing to make is the small one: the format layer exists, and it is versioned.</p>
@@ -130,9 +130,9 @@
 
   <h2>Why a private repository, on a site that lists it</h2>
 
-  <p>This site has a standing rule, written on the homepage: private repositories are listed by <em>name only</em> — no links, no contents. The reason is not secrecy theatre. A cell simulator's file formats are the kind of thing that lives on customer machines, and a Rust kernel aimed at them carries their assumptions in its tests. Publishing the commit count costs nothing; publishing the fixtures would.</p>
+  <p>This site has a standing rule, written on the homepage: private repositories are listed by <em>name only</em> — no links, no contents. The reason is not secrecy theatre. A cell simulator's file formats are the kind of thing that lives on customer machines, and a Rust kernel aimed at them carries their assumptions in its tests. Publishing the design costs nothing; publishing the fixtures would.</p>
 
-  <p>So what you get here is the part that is genuinely public: the repository exists, it started on a date, it has this many commits, it has this snapshot, and this is what it is trying to do. Everything below that line stays in the repository.</p>
+  <p>So what you get here is the part that is genuinely public: the repository exists, it started on a date, it has this snapshot, and this is what it is trying to do. Everything below that line stays in the repository.</p>
 
   <h2>What is next</h2>
 

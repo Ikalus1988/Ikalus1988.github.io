@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Ikalus1988 — tools for agents, robots, and the pipes between them. MisakaNet, rgx, roboguide-mcp, Industrial RAG.">
+  <meta name="description" content="Ikalus1988 — auditable AI-agent infrastructure and industrial systems: MisakaNet, Industrial RAG, and a format-first robot OLP kernel.">
   <meta name="theme-color" content="#0d1117">
   <meta name="llms" content="llms.txt">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Ikalus1988">
   <meta property="og:title" content="Ikalus1988 · AI Agent Infrastructure">
-  <meta property="og:description" content="Tools for agents, robots, and the pipes between them — built so every failure leaves an audit trail.">
+  <meta property="og:description" content="Auditable AI-agent infrastructure and industrial systems — failure memory, industrial retrieval, and a format-first robot kernel.">
   <meta property="og:url" content="https://ikalus1988.github.io/">
   <meta property="og:image" content="https://ikalus1988.github.io/og.png">
   <meta property="og:image:width" content="1200">
@@ -18,15 +18,17 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://ikalus1988.github.io/og.png">
   <meta name="twitter:title" content="Ikalus1988 · AI Agent Infrastructure">
-  <meta name="twitter:description" content="Tools for agents, robots, and the pipes between them — built so every failure leaves an audit trail.">
+  <meta name="twitter:description" content="Auditable AI-agent infrastructure and industrial systems — failure memory, industrial retrieval, and a format-first robot kernel.">
   <link rel="manifest" href="manifest.json">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Person",
     "name": "Ikalus1988",
-    "description": "I build auditable knowledge systems for AI agents",
+    "description": "I build auditable AI-agent infrastructure and industrial systems",
+    "email": "mailto:eric_jia2008@foxmail.com",
     "url": "https://ikalus1988.github.io",
+    "sameAs": ["https://github.com/Ikalus1988", "https://misakanet.org", "https://x.com/emeifeng1990"],
     "image": "https://ikalus1988.github.io/og.png",
     "knowsAbout": ["MCP Servers", "AI Agent Infrastructure", "Industrial RAG", "Failure Memory", "Automation-Resistant Engineering"],
     "mainEntityOfPage": {
@@ -36,7 +38,7 @@
     }
   }
   </script>
-  <title>Ikalus1988 · AI Agent Infrastructure</title>
+  <title>Ikalus1988 · AI Agent Infrastructure &amp; Industrial Systems</title>
   <style>
     :root {
       color-scheme: dark;
@@ -1260,6 +1262,7 @@
   <!-- tokens:stylesheet:start -->
   <link rel="stylesheet" href="assets/tokens.css">
   <!-- tokens:stylesheet:end -->
+  <link rel="stylesheet" href="assets/v2.css">
 </head>
 <body>
   <div class="page">
@@ -1268,10 +1271,13 @@
       <nav aria-label="Primary navigation">
         <a href="#profile">Profile</a>
         <a href="#projects">Work</a>
-        <a href="#repositories">Evidence</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#repositories">Public code</a>
         <a href="#cases">Notes</a>
         <a href="activity/">Timeline</a>
         <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">GitHub</a>
+        <a href="mailto:eric_jia2008@foxmail.com">Contact</a>
+        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">中文</button>
         <button class="terminal-toggle" type="button" data-open-terminal>Terminal</button>
         <button class="terminal-toggle" type="button" id="theme-toggle" aria-label="Toggle light/dark mode">◐</button>
       </nav>
@@ -1280,7 +1286,7 @@
     <main>
       <section id="profile" class="hero" aria-labelledby="profile-title">
         <div class="profile-lockup">
-          <pre class="profile-avatar" aria-label="ASCII avatar: black pointed hat, monocle, thin face, robe, mysterious smile"> .                =%%*******##%@@+.               
+          <pre class="profile-avatar" aria-label="ASCII avatar" aria-hidden="true"> .                =%%*******##%@@+.               
            :%*++#*+%%%##%%*+::  .*@%%=            
         +#%*%#*#%%%##+#**#%%%%#+%%- #*%+          
       =%*%%*#%%********%**%%%%%%#+###:#**.        
@@ -1300,10 +1306,10 @@
 +:: +-*##%*%%%%%%%%@%%%%%%%%%%*++*- .=*:#:-.:.*.*+
 -----.-*+-##+=##%%%%%%%%%%%%%#:= :.=----=:-+*  *. 
 =-+---.-:*=#-:=%%%%%%%%%%%%%%-     .---+-   -.  - 
-:=*+==-  :**+#*#%%%%%%%%%%%.   + .:::=-#     =    
-: =----..:- : .-*%%%%%%#+ ..-:.-=.-:-.+           
-    #+--- :+:-:-+++**+++## :  +    := .           
-               :*#++++*#*#         .              
+:=*+==-  :**+#*#%%%%%%%%%%%.   + .:::=-#     =     
+: =----..:- : .-*%%%%%%#+ ..-:.-=.-:-.+            
+    #+--- :+:-:-+++**+++## :  +    := .            
+               :*#++++*#*#         .               
                :**#%+*##**:                       
              .-#**##:=##**##..                    
           .::.#%%%%%. *#%###-....-:               
@@ -1314,47 +1320,51 @@
         .       :@#.  ..%@:     .                 
                  ##      :                        
                   .                               </pre>
-          <div>
-            <p class="kicker">AI Agent Infrastructure</p>
+          <div class="profile-copy">
+            <p class="kicker">AI Agent Infrastructure · Industrial Systems</p>
             <h1 id="profile-title">Ikalus1988</h1>
-            <p class="identity">I build auditable knowledge systems for AI agents.</p>
+            <p class="identity lang-en">I build auditable systems for AI agents, robots, and the pipelines between them.</p>
+            <p class="identity lang-zh">给 Agent、机器人和它们之间的管道，构建可审计的系统。</p>
+            <p class="claim lang-en">Failure memory that agents can search, retrieval over industrial manuals, and a format-first kernel for a robot cell simulator. Every answer, action and claim carries evidence — or it does not ship.</p>
+            <p class="claim lang-zh">可检索的失败记忆、工业手册的检索层，以及从文件格式层重建的机器人离线编程内核。每个答案、每个动作、每条结论都带证据，否则不发布。</p>
+            <div class="hero-actions">
+              <span class="contact-note">Open to Staff / AI-Infrastructure roles</span>
+              <a class="contact-mail" href="mailto:eric_jia2008@foxmail.com">eric_jia2008@foxmail.com</a>
+              <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">GitHub</a>
+              <a href="https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/" target="_blank" rel="noreferrer">LinkedIn</a>
+            </div>
           </div>
         </div>
-        <p class="claim">Tools for agents, robots, and the pipes between them — built so every failure leaves an audit trail.</p>
-        <p class="claim-cn">给 Agent、机器人和它们之间的管道做工具——每一次失败都留下可审计的痕迹。</p>
 
-        <ul class="roster" aria-label="What I build">
-          <li>
+        <ul class="systems" aria-label="Three core systems">
+          <li class="system-card">
             <a href="https://misakanet.org" target="_blank" rel="noreferrer">MisakaNet</a>
-            <span class="roster-what">Failure-memory MCP server for coding agents — 1,200 lessons, 567 stars, 13 assistants <b>5,998 commits</b></span>
+            <p>Failure-memory MCP server for coding agents: Git-backed lessons, a provenance gate in CI, and an open benchmark corpus.</p>
+            <p class="system-metric"><b>568★</b> · 1,200 verified lessons · <b>#13</b> / 2,074 on Glama</p>
           </li>
-          <li>
+          <li class="system-card">
             <a href="rag-journey/">Industrial RAG</a>
-            <span class="roster-what">FANUC manuals to hybrid retrieval — 190+ PDFs, 230k chunks, Feishu-native <b>120–360x</b></span>
+            <p>Feishu-native retrieval over FANUC manuals: hybrid BM25 + vector, entity indexes, RRF fusion, and a four-layer quality loop.</p>
+            <p class="system-metric"><b>230k+</b> chunks · 190+ manuals · <b>120–360×</b> faster lookup</p>
           </li>
-          <li>
-            <a href="cases/roboguide-mcp-46-tools.html">ROBOGUIDE stack</a>
-            <span class="roster-what">46 MCP tools over a real cell simulator, plus a Rust OLP kernel replacing its formats <b>567 commits</b> · <a class="roster-inline" href="cases/rgx-format-layer-strangler.html">rgx note →</a></span>
-          </li>
-          <li>
-            <a href="cases/one-draft-four-platforms.html">account-ops-workflow</a>
-            <span class="roster-what">One markdown draft to four platform drafts; publishing stays human <b>154 commits</b></span>
+          <li class="system-card">
+            <a href="architecture/#rgx">ROBOGUIDE stack</a>
+            <p>A format-first Rust OLP kernel plus MCP control for a real cell simulator. Writes to a real cell keep a human at the decision point.</p>
+            <p class="system-metric"><b>46</b> MCP tools · 4 channels · byte-honest round-trip gate</p>
           </li>
         </ul>
-        <p class="proofline">3,200 commits / 90 days · 12 repositories, 6 of them private · snapshot as of 2026-12-01</p>
-        <p class="roster-more">Also shipping: <a href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode</a> · gas-bridge · robot-utilization · <a href="activity/">the full timeline</a></p>
-        <div class="links" aria-label="Core links">
-          <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer"><span class="url">github.com/Ikalus1988</span><span class="meta">63 repos · 12 private</span><span class="mobile-label">GitHub</span></a>
-          <a href="https://misakanet.org" target="_blank" rel="noreferrer"><span class="url">misakanet.org</span><span class="meta">1,200 lessons</span><span class="mobile-label">MisakaNet</span></a>
-          <a href="https://misakanet.org/journey/" target="_blank" rel="noreferrer"><span class="url">journey</span><span class="meta">build log · machine spec</span><span class="mobile-label">Journey</span></a>
+
+        <p class="proofline">Three shipped systems · <b>1,200</b> verified lessons · <b>230k+</b> indexed chunks · <b>568★</b> · <b>#13</b> of 2,074 MCP servers</p>
+
+        <div class="contact-strip">
+          <p><strong>Open to technical discussions and Staff / AI-Infrastructure roles.</strong></p>
+          <p><a href="mailto:eric_jia2008@foxmail.com">eric_jia2008@foxmail.com</a> · <a href="https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">github.com/Ikalus1988</a> · <a href="notes/">writing</a></p>
         </div>
+
         <details class="pollution">
-          <summary>automation pollution / 抗自动化污染</summary>
+          <summary>automation pollution / why evidence beats rate limits</summary>
           <p>Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used. Each entry looks like knowledge; none of it is evidence.</p>
-          <p>自动化污染指的是知识退化的速度快于审计速度：机器人、爬虫与 LLM 输出回写重复条目、编造的引用、以及没人真正用成功过的修法——看起来都像知识，但没有一条是证据。</p>
-          <p>The answer here is not rate limiting but evidence: every lesson carries the session it came from, the command that was verified, and the conditions it held under. When nothing matches, MisakaNet returns <code>no_match</code> instead of inventing a lesson.</p>
-          <p>这里的做法不是限流，而是让每条知识自带证据：来源会话、验证过的命令、生效条件。查不到时返回 <code>no_match</code>，而不是编一条课程。</p>
-          <p>Applied in: MisakaNet intake audit · Industrial RAG brand-pollution filter · the shared pattern behind both is <em>resist pollution, preserve evidence, keep knowledge auditable</em>.</p>
+          <p>The answer here is not rate limiting but provenance: every lesson carries the session it came from, the command that was verified, and the conditions it held under. When nothing matches, MisakaNet returns <code>no_match</code> instead of inventing a lesson.</p>
         </details>
       </section>
 
@@ -1366,294 +1376,247 @@
           </div>
         </div>
         <div class="project-list">
-<a href="https://misakanet.org" target="_blank" rel="noreferrer" class="project-item is-misaka">
+          <a href="https://misakanet.org" target="_blank" rel="noreferrer" class="project-item is-misaka">
             <span class="project-index">01</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" opacity="0.72" fill="none">
-                  <path d="M34 30 L62 44 M62 44 L46 68 M62 44 L96 32 M96 32 L116 56 M46 68 L84 72 M84 72 L116 56"/>
-                </g>
-                <g fill="currentColor" opacity="0.75">
-                  <circle cx="34" cy="30" r="2.8"/>
-                  <circle cx="46" cy="68" r="2.8"/>
-                  <circle cx="96" cy="32" r="2.8"/>
-                  <circle cx="84" cy="72" r="2.8"/>
-                  <circle cx="116" cy="56" r="2.8"/>
-                </g>
-                <circle cx="62" cy="44" r="10" fill="currentColor" opacity="0.2"/>
-                <circle cx="62" cy="44" r="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
-                <circle cx="62" cy="44" r="1.8" fill="currentColor"/>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="24" cy="24" r="6"/><path d="M24 6v6M24 36v6M6 24h6M36 24h6M11 11l4 4M33 33l4 4M37 11l-4 4M15 33l-4 4"/></g></svg>
             </span>
             <div class="project-body">
               <strong>MisakaNet</strong>
-              <span>Failure-memory MCP server for AI coding agents. 1,200 indexed lessons.</span>
-              <span class="project-tags"><i>MCP</i><i>Python</i><i>Git-backed</i></span>
+              <span>Failure-memory MCP server for AI coding agents: 1,200 verified lessons across 13 clients, with a provenance gate in CI.</span>
+              <span class="project-tags"><i>MCP</i><i>Python</i><i>568★</i><i>Glama #13/2,074</i></span>
             </div>
             <span class="project-link">misakanet.org →</span>
           </a>
-<a href="rag-journey/" class="project-item is-rag">
+          <a href="rag-journey/" class="project-item is-rag">
             <span class="project-index">02</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
-                  <rect x="14" y="18" width="24" height="30" rx="3"/>
-                  <rect x="14" y="54" width="24" height="24" rx="3"/>
-                  <path d="M19 26 H33 M19 32 H33 M19 38 H28 M19 60 H33 M19 66 H30"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.3" fill="none" opacity="0.62">
-                  <path d="M42 33 C52 33 52 44 60 46 M42 66 C52 66 52 52 60 50"/>
-                </g>
-                <g fill="currentColor">
-                  <rect x="64" y="24" width="72" height="6" rx="3" opacity="0.92"/>
-                  <rect x="64" y="38" width="54" height="6" rx="3" opacity="0.74"/>
-                  <rect x="64" y="52" width="38" height="6" rx="3" opacity="0.58"/>
-                  <rect x="64" y="66" width="24" height="6" rx="3" opacity="0.42"/>
-                </g>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8h24v32H12z"/><path d="M18 16h12M18 23h12M18 30h8"/></g></svg>
             </span>
             <div class="project-body">
               <strong>Industrial RAG</strong>
-              <span>Hybrid retrieval for FANUC robot manuals. 190+ PDFs, 230k+ chunks.</span>
-              <span class="project-tags"><i>Python</i><i>Hybrid retrieval</i><i>Feishu</i></span>
+              <span>Hybrid retrieval for FANUC robot manuals: 190+ PDFs and 230k+ chunks, 120–360× faster than the manual workflow.</span>
+              <span class="project-tags"><i>Python</i><i>Hybrid retrieval</i><i>Feishu</i><i>230k+ chunks</i></span>
             </div>
             <span class="project-link">journey →</span>
           </a>
-<a href="cases/rgx-format-layer-strangler.html" class="project-item is-rgx">
+          <a href="architecture/#rgx" class="project-item is-rgx">
             <span class="project-index">03</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
-                  <rect x="12" y="16" width="44" height="12" rx="3"/>
-                  <rect x="12" y="34" width="44" height="12" rx="3"/>
-                  <rect x="12" y="52" width="44" height="12" rx="3"/>
-                  <path d="M18 22 H46 M18 40 H40 M18 58 H42"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.5" fill="none" opacity="0.9">
-                  <path d="M64 42 H78"/>
-                  <path d="M73 37 L79 42 L73 47"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.85">
-                  <path d="M92 26 H112 L120 42 L112 58 H92 Z"/>
-                  <path d="M100 38 H106 M100 46 H108"/>
-                </g>
-                <g fill="currentColor" opacity="0.7">
-                  <circle cx="128" cy="34" r="2.6"/>
-                  <circle cx="128" cy="48" r="2.6"/>
-                  <circle cx="128" cy="62" r="2.6"/>
-                </g>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 10h14v10H8zM8 26h14v12H8z"/><path d="M30 12h10v24H30z"/><path d="M22 15h8M22 32h8"/></g></svg>
             </span>
             <div class="project-body">
               <strong>rgx</strong>
-              <span>A FANUC OLP kernel in Rust, replacing ROBOGUIDE one file format at a time. 247 commits in 14 days.</span>
-              <span class="project-tags"><i>Rust</i><i>format layer</i><i>private</i></span>
+              <span>A format-first Rust OLP kernel for ROBOGUIDE cells. Byte-identical round-trip is the gate before the model layer.</span>
+              <span class="project-tags"><i>Rust</i><i>format layer</i><i>round-trip gate</i><i>private</i></span>
             </div>
-            <span class="project-link">note →</span>
+            <span class="project-link">architecture →</span>
           </a>
-<a href="cases/roboguide-mcp-46-tools.html" class="project-item is-mcp">
+          <a href="architecture/#roboguide" class="project-item is-mcp">
             <span class="project-index">04</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
-                  <rect x="10" y="20" width="52" height="56" rx="4"/>
-                  <path d="M22 68 H38 M30 68 V56"/>
-                  <path d="M30 56 L40 44 L52 50"/>
-                </g>
-                <g fill="currentColor" opacity="0.7">
-                  <circle cx="30" cy="68" r="3"/>
-                  <circle cx="52" cy="50" r="2.4"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.2" fill="none" opacity="0.55">
-                  <path d="M70 34 C80 34 80 28 88 28 M70 48 C80 48 80 40 88 40 M70 62 C80 62 80 52 88 52"/>
-                </g>
-                <g fill="currentColor" opacity="0.85">
-                  <circle cx="92" cy="28" r="3"/>
-                  <circle cx="92" cy="40" r="3"/>
-                  <circle cx="92" cy="52" r="3"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1" fill="none" opacity="0.35">
-                  <path d="M96 22 H126 M96 34 H122 M96 46 H126"/>
-                </g>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M10 34h8v6h-8zM30 34h8v6h-8zM22 14h4v12h-4z"/><path d="M24 14V8M14 34V22h20v12"/></g></svg>
             </span>
             <div class="project-body">
               <strong>roboguide-mcp</strong>
-              <span>46 MCP tools over a real cell simulator: backup → workcell in 22 days, 320 commits.</span>
-              <span class="project-tags"><i>MCP</i><i>46 tools</i><i>private</i></span>
+              <span>MCP remote control for a real cell simulator: 46 tools across 4 channels, backup → workcell in 22 days, writes gated by a human.</span>
+              <span class="project-tags"><i>MCP</i><i>46 tools</i><i>4 channels</i><i>private</i></span>
             </div>
-            <span class="project-link">note →</span>
+            <span class="project-link">architecture →</span>
           </a>
-<a href="https://github.com/Ikalus1988/MisakaNet/tree/main/packages/fatal-guard" target="_blank" rel="noreferrer" class="project-item is-guard">
+          <a href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer" class="project-item is-decomp">
             <span class="project-index">05</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
-                  <rect x="16" y="20" width="66" height="11" rx="3"/>
-                  <rect x="16" y="37" width="54" height="11" rx="3"/>
-                  <rect x="16" y="54" width="60" height="11" rx="3"/>
-                  <rect x="16" y="71" width="38" height="11" rx="3"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.6" fill="none" opacity="0.95">
-                  <path d="M90 48 H104"/>
-                  <path d="M99 43 L105 48 L99 53"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.5" fill="none">
-                  <circle cx="124" cy="48" r="13" opacity="0.6"/>
-                  <path d="M118 48 L122.5 53 L131 42"/>
-                </g>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10l-8 14 8 14M30 10l8 14-8 14"/><path d="M26 14l-4 20"/></g></svg>
             </span>
             <div class="project-body">
-              <strong>fatal-guard</strong>
-              <span>Non-invasive crash capture for Node.js. Zero dependencies.</span>
-              <span class="project-tags"><i>Node.js</i><i>zero-dep</i><i>npm</i></span>
+              <strong>Decompile-pcode</strong>
+              <span>FANUC KAREL p-code → recompilable .kl. The gate is KTRANS recompilation plus a semantic fingerprint — “looks right” never counts.</span>
+              <span class="project-tags"><i>Python</i><i>KAREL</i><i>public</i><i>4 quality gates</i></span>
             </div>
-            <span class="project-link">npm →</span>
+            <span class="project-link">github →</span>
           </a>
-<a href="cases/one-draft-four-platforms.html" class="project-item is-ops">
+          <a href="https://github.com/Ikalus1988/pre-commit-dco" target="_blank" rel="noreferrer" class="project-item is-dco">
             <span class="project-index">06</span>
             <span class="project-thumb" aria-hidden="true">
-              <svg viewBox="0 0 150 96" role="presentation">
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.82">
-                  <rect x="12" y="20" width="34" height="52" rx="3"/>
-                  <path d="M18 30 H40 M18 38 H34 M18 46 H40 M18 54 H28"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.2" fill="none" opacity="0.55">
-                  <path d="M52 44 C62 44 62 28 72 28 M52 48 C62 48 62 44 72 44 M52 52 C62 52 62 58 72 58 M52 56 C62 56 62 72 72 72"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.4" fill="none" opacity="0.85">
-                  <rect x="78" y="20" width="26" height="18" rx="3"/>
-                  <rect x="78" y="42" width="26" height="18" rx="3"/>
-                  <rect x="112" y="20" width="26" height="18" rx="3"/>
-                  <rect x="112" y="42" width="26" height="18" rx="3"/>
-                </g>
-                <g fill="currentColor" opacity="0.5">
-                  <rect x="82" y="27" width="16" height="3" rx="1.5"/>
-                  <rect x="82" y="49" width="14" height="3" rx="1.5"/>
-                  <rect x="116" y="27" width="16" height="3" rx="1.5"/>
-                  <rect x="116" y="49" width="12" height="3" rx="1.5"/>
-                </g>
-                <g stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="1.2" fill="none" opacity="0.5">
-                  <rect x="78" y="66" width="26" height="16" rx="3"/>
-                  <rect x="112" y="66" width="26" height="16" rx="3"/>
-                </g>
-              </svg>
+              <svg viewBox="0 0 48 48"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M24 6l14 6v11c0 9-6 16-14 19-8-3-14-10-14-19V12z"/><path d="M17 24l5 5 10-11"/></g></svg>
             </span>
             <div class="project-body">
-              <strong>account-ops-workflow</strong>
-              <span>One markdown draft becomes four Chinese platform drafts. 154 commits; publishing stays human.</span>
-              <span class="project-tags"><i>CDP</i><i>zero-dep</i><i>private</i></span>
+              <strong>pre-commit-dco</strong>
+              <span>A 43-line, zero-dependency DCO sign-off hook with 16 edge-case tests — built for supply-chain autonomy and reliability.</span>
+              <span class="project-tags"><i>Python</i><i>zero-dep</i><i>OSS</i><i>16 tests</i></span>
             </div>
-            <span class="project-link">note →</span>
+            <span class="project-link">github →</span>
           </a>
         </div>
       </section>
 
-      <!-- Snapshot 2026-12-01. Counts = default-branch commits authored under this account's commit
-           identities (Ikalus1988 / zsxh1990) between 2026-09-02 and 2026-12-01; forks excluded.
-           Refresh with: gh api "repos/Ikalus1988/<repo>/commits?since=2026-09-02T00:00:00Z&per_page=100&page=N"
-           and count .author.login values. Private repos are listed by name only on purpose. -->
+      <section id="architecture" aria-labelledby="architecture-title">
+        <div class="section-head">
+          <div>
+            <p class="section-label">03 / Architecture</p>
+            <h2 id="architecture-title">How the private systems are built.</h2>
+          </div>
+        </div>
+        <p class="repo-note">Private code stays private. What can be shown is the part that survives scrutiny: a desensitized architecture, the trade-off behind it, and a number that was actually measured.</p>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <h3><a href="architecture/#rgx">rgx — format-first kernel</a></h3>
+            <p class="arch-tagline">A Rust OLP kernel that replaces a cell simulator from the file layer up, without the original application.</p>
+            <div class="arch-diagram" aria-hidden="true">
+              <svg viewBox="0 0 240 104">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="6" y="14" width="58" height="26" rx="4"/>
+                  <rect x="88" y="14" width="62" height="26" rx="4"/>
+                  <rect x="174" y="14" width="58" height="26" rx="4"/>
+                  <rect x="88" y="62" width="62" height="26" rx="4"/>
+                  <path d="M64 27h24M150 27h24M119 40v22"/>
+                </g>
+                <g fill="currentColor" font-size="8.5" font-family="monospace" text-anchor="middle">
+                  <text x="35" y="31">project file</text>
+                  <text x="119" y="31">format layer</text>
+                  <text x="203" y="31">kernel</text>
+                  <text x="119" y="78">model layer</text>
+                </g>
+                <g fill="currentColor" font-size="7.5" font-family="monospace" text-anchor="middle" opacity="0.75">
+                  <text x="119" y="52">round-trip = byte-identical</text>
+                </g>
+              </svg>
+            </div>
+            <ul class="arch-list">
+              <li><b>Trade-off:</b> prove the boring layer first; no model features until round-trip is 100%.</li>
+              <li><b>Boundary:</b> customer fixtures stay private; only the design and the gate are public.</li>
+              <li><b>Benchmark:</b> format-layer gate, first dev snapshot v0.1.0-dev.20261124.</li>
+            </ul>
+            <p class="arch-foot"><a href="architecture/#rgx">Read the case study →</a></p>
+          </article>
+
+          <article class="arch-card">
+            <h3><a href="architecture/#roboguide">roboguide-mcp — 46 tools, 4 channels</a></h3>
+            <p class="arch-tagline">MCP control for a real cell simulator: the cell becomes addressable, but not autonomous on writes.</p>
+            <div class="arch-diagram" aria-hidden="true">
+              <svg viewBox="0 0 240 104">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="6" y="38" width="44" height="24" rx="4"/>
+                  <rect x="68" y="20" width="54" height="60" rx="4"/>
+                  <rect x="140" y="20" width="44" height="60" rx="4"/>
+                  <rect x="200" y="38" width="34" height="24" rx="4"/>
+                  <path d="M50 50h18M122 50h18M184 50h16"/>
+                </g>
+                <g fill="currentColor" font-size="8" font-family="monospace" text-anchor="middle">
+                  <text x="28" y="53">agent</text>
+                  <text x="95" y="40">MCP</text>
+                  <text x="95" y="51">46 tools</text>
+                  <text x="95" y="62">4 channels</text>
+                  <text x="162" y="46">ROBO</text>
+                  <text x="162" y="57">GUIDE</text>
+                  <text x="217" y="53">cell</text>
+                </g>
+                <g fill="currentColor" font-size="7" font-family="monospace" text-anchor="middle" opacity="0.75">
+                  <text x="192" y="32">human</text>
+                  <text x="192" y="41">gate</text>
+                </g>
+              </svg>
+            </div>
+            <ul class="arch-list">
+              <li><b>Trade-off:</b> 46 tools grouped into 4 channels; naming is treated as a design problem.</li>
+              <li><b>Safety:</b> anything that writes to a real cell keeps a human at the decision point.</li>
+              <li><b>Benchmark:</b> backup → workcell in 22 days; baseline v0.5.</li>
+            </ul>
+            <p class="arch-foot"><a href="architecture/#roboguide">Read the case study →</a></p>
+          </article>
+
+          <article class="arch-card">
+            <h3><a href="architecture/#rag">Industrial RAG — four-layer loop</a></h3>
+            <p class="arch-tagline">From 190+ FANUC manuals to a Feishu-native retrieval loop that can be measured and re-run.</p>
+            <div class="arch-diagram" aria-hidden="true">
+              <svg viewBox="0 0 240 104">
+                <g fill="none" stroke="currentColor" stroke-width="1.3">
+                  <rect x="4" y="16" width="48" height="24" rx="4"/>
+                  <rect x="64" y="16" width="52" height="24" rx="4"/>
+                  <rect x="128" y="16" width="48" height="24" rx="4"/>
+                  <rect x="188" y="16" width="46" height="24" rx="4"/>
+                  <path d="M52 28h12M116 28h12M176 28h12"/>
+                </g>
+                <g fill="currentColor" font-size="7.6" font-family="monospace" text-anchor="middle">
+                  <text x="28" y="31">190+ PDFs</text>
+                  <text x="90" y="27">chunk +</text>
+                  <text x="90" y="37">entity index</text>
+                  <text x="152" y="27">BM25 ∥</text>
+                  <text x="152" y="37">vector + RRF</text>
+                  <text x="211" y="31">Feishu</text>
+                </g>
+                <g fill="none" stroke="currentColor" stroke-width="1.2" opacity="0.8">
+                  <path d="M90 40v18h96V40"/>
+                  <rect x="90" y="58" width="96" height="22" rx="4"/>
+                </g>
+                <text x="138" y="72" fill="currentColor" font-size="8" font-family="monospace" text-anchor="middle">4-layer quality loop</text>
+              </svg>
+            </div>
+            <ul class="arch-list">
+              <li><b>Trade-off:</b> hybrid retrieval + RRF over a single vector index, so ranking can be inspected.</li>
+              <li><b>Filter:</b> brand pollution is removed before indexing, not after generation.</li>
+              <li><b>Benchmark:</b> 230k+ chunks · 120–360× faster lookup · four-layer loop.</li>
+            </ul>
+            <p class="arch-foot"><a href="architecture/#rag">Read the case study →</a></p>
+          </article>
+        </div>
+      </section>
+
       <section id="repositories" aria-labelledby="evidence-title">
         <div class="section-head">
           <div>
-            <p class="section-label">03 / Projects &amp; evidence</p>
-            <h2 id="evidence-title">What exists, and what it took.</h2>
+            <p class="section-label">04 / Public code</p>
+            <h2 id="evidence-title">Public code, verifiable in one click.</h2>
           </div>
-          <span class="muted">2026-09-02 → 2026-12-01 · 3,200 commits · 12 repos</span>
         </div>
-        <p class="repo-note">
-          Last 90 days of this personal account, private workspaces included: <strong>6 of the 12</strong> are private. Private repositories are listed by name only — no links, no contents.
-          <span class="cn muted">统计口径：默认分支提交，按本账号的提交身份合计，fork 不计；私有仓库只出现名字，不给链接、不露内容。</span>
-        </p>
+        <p class="repo-note">Only repositories you can open, clone and audit. Private systems are written up as architecture case studies — never listed as empty index rows.</p>
 
-
-        <div class="evidence-index">
-          <div class="ledger-head">
-            <p class="section-label">Repository index</p>
-            <span class="muted">Default-branch commits by this account · counted as of 2026-12-01</span>
+        <div class="pub-index">
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/MisakaNet" target="_blank" rel="noreferrer">MisakaNet</a>
+            <p class="pub-desc">Failure-memory MCP server; Git-backed lessons, provenance gate, open benchmark corpus.</p>
+            <p class="pub-metric">568★ · 1,200 lessons</p>
           </div>
-          <ol class="repo-list">
-          <li class="repo-row featured">
-            <a class="repo-name" href="https://misakanet.org" target="_blank" rel="noreferrer">MisakaNet<span class="badge badge-public">primary</span></a>
-            <p class="repo-desc">Primary artifact: a Git-backed swarm knowledge system for verified lessons, autonomous nodes, audit loops and public construction.</p>
-            <p class="repo-count"><strong>2,416</strong><span>commits</span></p>
-            <p class="repo-meta"><span class="chip">Active sandbox</span><span class="chip">567 ★</span><span class="chip">1,200 lessons</span><span class="chip">Git-backed</span><a href="https://misakanet.org" target="_blank" rel="noreferrer">misakanet.org →</a><a href="https://misakanet.org/journey/" target="_blank" rel="noreferrer">journey →</a></p>
-          </li>
-          <li class="repo-row featured">
-            <span class="repo-name">Industrial RAG<span class="badge badge-private">private · archive</span></span>
-            <p class="repo-desc">Feishu-native RAG for FANUC manuals: hybrid retrieval, entity indexes, RRF fusion, brand-pollution filtering, four-layer quality loop.</p>
-            <p class="repo-count"><strong>24</strong><span>commits</span></p>
-            <p class="repo-meta"><span class="chip">190+ PDFs</span><span class="chip">230k+ chunks</span><span class="chip">120–360x</span><span class="chip">4 layers</span><a href="rag-journey/">rag journey →</a><button type="button" data-terminal-command="rag">terminal →</button></p>
-          </li>
-          <li class="repo-row compact">
-            <span class="repo-name">roboguide-mcp<span class="badge badge-private">private</span></span>
-            <p class="repo-desc">MCP remote control for FANUC ROBOGUIDE cells: 46 tools, 4 channels, backup → workcell pipeline.</p>
-            <p class="repo-count"><strong>320</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <span class="repo-name">roboguide-rust<span class="badge badge-private">private</span></span>
-            <p class="repo-desc">rgx: a modern FANUC OLP kernel in Rust, strangling ROBOGUIDE from the format layer up.</p>
-            <p class="repo-count"><strong>247</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <span class="repo-name">account-ops-workflow<span class="badge badge-private">private</span></span>
-            <p class="repo-desc">Zero-dependency CDP pipeline that turns one markdown draft into four Chinese platform drafts.</p>
-            <p class="repo-count"><strong>154</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <a class="repo-name" href="https://github.com/Ikalus1988/Ikalus1988" target="_blank" rel="noreferrer">Ikalus1988<span class="badge badge-profile">profile</span></a>
-            <p class="repo-desc">Profile README — architecture engineering logs.</p>
-            <p class="repo-count"><strong>11</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <span class="repo-name">robot-utilization<span class="badge badge-private">private</span></span>
-            <p class="repo-desc">Utilization and line-balance analysis over 1.36M events, 668 robots and 305 stations.</p>
-            <p class="repo-count"><strong>10</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <span class="repo-name">gas-bridge<span class="badge badge-private">private</span></span>
-            <p class="repo-desc">Cindy plugin: pack a repo into web-LLM context, harvest the reply as a verified patch.</p>
-            <p class="repo-count"><strong>7</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <a class="repo-name" href="https://github.com/Ikalus1988/ai-robot-backup-checker-feedback" target="_blank" rel="noreferrer">ai-robot-backup-checker-feedback<span class="badge badge-public">public</span></a>
-            <p class="repo-desc">Release artifacts for the robot backup checker; v6.31.1 ships the telemetry receiver source.</p>
-            <p class="repo-count"><strong>6</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <a class="repo-name" href="https://github.com/Ikalus1988/Ikalus1988.github.io" target="_blank" rel="noreferrer">Ikalus1988.github.io<span class="badge badge-public">public</span></a>
-            <p class="repo-desc">This site: zero-dependency static harbor, no build step.</p>
-            <p class="repo-count"><strong>3</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <a class="repo-name" href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode<span class="badge badge-public">public</span></a>
-            <p class="repo-desc">FANUC KAREL p-code → compilable .kl, gated by four quality checks.</p>
-            <p class="repo-count"><strong>1</strong><span>commits</span></p>
-          </li>
-          <li class="repo-row compact">
-            <a class="repo-name" href="https://github.com/Ikalus1988/gas-bridge-docs" target="_blank" rel="noreferrer">gas-bridge-docs<span class="badge badge-public">public</span></a>
-            <p class="repo-desc">Compliance review snapshot for Gas Bridge.</p>
-            <p class="repo-count"><strong>1</strong><span>commits</span></p>
-          </li>
-          </ol>
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/misakanet-core" target="_blank" rel="noreferrer">misakanet-core</a>
+            <p class="pub-desc">Zero-dependency BM25 + RRF search engine for failure lessons. <code>pip install misakanet-core</code>.</p>
+            <p class="pub-metric">5★ · PyPI</p>
+          </div>
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/pensieve" target="_blank" rel="noreferrer">pensieve</a>
+            <p class="pub-desc">Procedural memory for agents: validated routine cards over SQLite FTS5, injected as a path + anchor.</p>
+            <p class="pub-metric">4★</p>
+          </div>
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/pre-commit-dco" target="_blank" rel="noreferrer">pre-commit-dco</a>
+            <p class="pub-desc">43-line zero-dependency DCO sign-off hook with 16 edge-case tests.</p>
+            <p class="pub-metric">5★ · 16 tests</p>
+          </div>
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/Decompile-pcode" target="_blank" rel="noreferrer">Decompile-pcode</a>
+            <p class="pub-desc">FANUC KAREL p-code → recompilable .kl, gated by KTRANS + semantic fingerprint.</p>
+            <p class="pub-metric">4 gates</p>
+          </div>
+          <div class="pub-row">
+            <a class="pub-name" href="https://github.com/Ikalus1988/Ikalus1988.github.io" target="_blank" rel="noreferrer">Ikalus1988.github.io</a>
+            <p class="pub-desc">This site: zero-dependency static, no build step, no backend.</p>
+            <p class="pub-metric">0 deps</p>
+          </div>
+        </div>
 
-        <div class="evidence-foot" data-snapshot-date="2026-07-29">
-          <p><strong>Fingerprint as of 2026-12-01:</strong> github.com/Ikalus1988/MisakaNet · 5,998 commits · v1.5.35 · Glama #13 of 2,074</p>
-          <p><strong>Fingerprint as of 2026-07-29:</strong> self-grow-wiki (private) · pipeline frozen 2026-07-02 (RAG + SAG + OKF) · not re-measured since</p>
-          <p class="stale-warning" data-stale-warning></p>
-        </div>
-        </div>
+        <p class="pub-note"><strong>Fingerprint as of 2026-12:</strong> github.com/Ikalus1988/MisakaNet · 568★ · v1.5.35 · Glama #13 of 2,074 · 1,200 verified lessons. Stars are the only public activity number here; commit totals are intentionally not used as a quality signal.</p>
 
         <p class="section-more">
-          <a href="activity/">Development timeline — all 10 milestones and the monthly commit split →</a>
+          <a href="activity/">Development timeline — dated milestones and build windows →</a>
         </p>
       </section>
 
       <section id="cases" aria-labelledby="notes-title">
         <div class="section-head">
           <div>
-            <p class="section-label">04 / Notes</p>
+            <p class="section-label">05 / Notes</p>
             <h2 id="notes-title">Engineering notes, not lifestyle posts.</h2>
           </div>
           <a href="notes/" style="color: var(--green); font-size: 0.84rem;">All 18 notes →</a>
@@ -1663,56 +1626,59 @@
         <div class="notes-group">
           <p class="notes-sub">Case studies</p>
           <div class="case-grid">
-<a href="cases/rgx-format-layer-strangler.html" style="display: contents; color: inherit;">
-<article class="case-card featured">
-            <span class="tag tag-featured">✦ Project note · 2026-12-01</span>
-            <h3 style="color: var(--green);">rgx: strangling ROBOGUIDE from the format layer up</h3>
-            <p>A FANUC OLP kernel in Rust replacing a decades-old cell simulator one file format at a time — 247 commits in its first 14 days, and the honest reading of that number.</p>
-          </article>
-          </a>
-<a href="cases/ranked-13th-of-2074.html" style="display: contents; color: inherit;">
-<article class="case-card featured">
-            <span class="tag tag-featured">✦ 2026-11-01</span>
-            <h3 style="color: var(--green);">Ranked 13th of 2,074</h3>
-            <p>Glama's list puts MisakaNet at #13 with composite 51.2 — and publishes the arithmetic. The quality terms average 85.3; what costs six places is a relevance multiplier of 0.60. What actually moved the tool-quality score today, and what did not.</p>
-          </article>
-          </a>
-<a href="cases/check-dco-pre-commit-battle.html" style="display: contents; color: inherit;">
-<article class="case-card featured">
-            <span class="tag tag-featured">✦ Featured</span>
-            <h3 style="color: var(--green);">The 43-Line Python Hook That Beat pre-commit's Core Team</h3>
-            <p>How we rejected pygrep, built a standalone check-dco in 43 lines, survived upstream rejection, and achieved full supply chain autonomy.</p>
-          </article>
-          </a>
+            <a href="cases/rgx-format-layer-strangler.html" style="display: contents; color: inherit;">
+              <article class="case-card featured">
+                <span class="tag tag-featured">✦ Project note · 2026-12-01</span>
+                <h3 style="color: var(--green);">rgx: replacing a cell simulator from the format layer up</h3>
+                <p>A Rust OLP kernel built format-first — round-trip proof before the model layer, and the honest reading of a fast build.</p>
+              </article>
+            </a>
+            <a href="cases/ranked-13th-of-2074.html" style="display: contents; color: inherit;">
+              <article class="case-card featured">
+                <span class="tag tag-featured">✦ 2026-11-01</span>
+                <h3 style="color: var(--green);">Ranked 13th of 2,074</h3>
+                <p>Glama's list puts MisakaNet at #13 with composite 51.2 — and publishes the arithmetic. The quality terms average 85.3; what costs six places is a relevance multiplier of 0.60.</p>
+              </article>
+            </a>
+            <a href="cases/check-dco-pre-commit-battle.html" style="display: contents; color: inherit;">
+              <article class="case-card featured">
+                <span class="tag tag-featured">✦ Case study</span>
+                <h3 style="color: var(--green);">43 lines, zero dependencies: a DCO hook built for autonomy</h3>
+                <p>Why a 43-line hook with 16 edge-case tests was the right trade-off over a one-line regex — and what supply-chain autonomy actually buys.</p>
+              </article>
+            </a>
           </div>
         </div>
 
         <div class="notes-group" id="field-notes">
           <p class="notes-sub">Field notes</p>
           <div class="case-grid">
-<article class="case-card featured">
-            <span class="tag tag-featured">✦ Featured</span>
-            <h3 style="color: var(--cyan);">From a Colleague's Claude Memory Dump to a Reusable FANUC Lesson</h3>
-            <p>A colleague didn't know what a "skill" was. They just dumped all of Claude's memory. From that chaos, we distilled kcantrans VR-variable access — a fix that was already working before it became a lesson. <em>MisakaNet turns messy agent memory dumps into reusable failure lessons.</em></p>
-          </article>
-<article class="case-card featured">
-            <span class="tag tag-featured">✦ Featured</span>
-            <h3 style="color: var(--danger);">6,074 Clones, Zero Proof of Use</h3>
-            <p>14 days: 6,074 clones, 738 unique cloners. Helpful votes: zero. The API worked. Nobody clicked. This revealed that GitHub traffic ≠ lesson consumption — and launched the Usefulness Proof Sprint.</p>
-          </article>
-<article class="case-card">
-            <span class="tag">Insight</span>
-            <h3>Lesson Is Not Skill</h3>
-            <p>Skills teach agents how to do things. Lessons teach agents what went wrong before and how not to fail again. MisakaNet is not another skill marketplace — it is a shared failure-memory layer.</p>
-          </article>
+            <article class="case-card featured">
+              <span class="tag tag-featured">✦ Field note</span>
+              <h3 style="color: var(--cyan);">From a Colleague's Claude Memory Dump to a Reusable FANUC Lesson</h3>
+              <p>A colleague didn't know what a "skill" was. They just dumped all of Claude's memory. From that chaos, we distilled kcantrans VR-variable access — a fix that was already working before it became a lesson.</p>
+            </article>
+            <article class="case-card featured">
+              <span class="tag tag-featured">✦ Field note</span>
+              <h3 style="color: var(--danger);">6,074 Clones, Zero Proof of Use</h3>
+              <p>14 days: 6,074 clones, 738 unique cloners. Helpful votes: zero. The API worked. Nobody clicked. GitHub traffic is not lesson consumption.</p>
+            </article>
+            <article class="case-card">
+              <span class="tag">Insight</span>
+              <h3>Lesson Is Not Skill</h3>
+              <p>Skills teach agents how to do things. Lessons teach agents what went wrong before and how not to fail again. MisakaNet is a shared failure-memory layer, not another skill marketplace.</p>
+            </article>
           </div>
         </div>
       </section>
 
-<footer>
-      <p>Machine surfaces: <a href="manifest.json">manifest.json</a> · <a href="llms.txt">llms.txt</a> · <a href="notes/">Notes</a> · <a href="now/">Now</a></p>
-      <p>Zero-Dep static page. No framework, no build step, no backend.</p>
-    </footer>
+      <footer>
+        <p><strong>Contact:</strong> <a href="mailto:eric_jia2008@foxmail.com">eric_jia2008@foxmail.com</a> · <a href="https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/" target="_blank" rel="noreferrer">LinkedIn</a> · <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">GitHub</a> · <a href="https://x.com/emeifeng1990" target="_blank" rel="noreferrer">X</a></p>
+        <p>Machine surfaces: <a href="manifest.json">manifest.json</a> · <a href="llms.txt">llms.txt</a> · <a href="notes/">Notes</a> · <a href="now/">Now</a> · <a href="architecture/">Architecture</a></p>
+        <p>Zero-Dep static page. No framework, no build step, no backend.</p>
+      </footer>
+
+    </main>
   </div>
 
   <aside class="terminal-panel" id="terminal" aria-hidden="true" aria-label="Pseudo terminal">
@@ -1746,14 +1712,16 @@
 
     const data = {
       contact: [
+        'Email:     eric_jia2008@foxmail.com',
         'GitHub:    https://github.com/Ikalus1988',
+        'Portfolio: https://ikalus1988.github.io',
         'MisakaNet: https://misakanet.org'
       ],
       misaka: [
         'Project: MisakaNet',
         'Type: Decentralized Swarm Knowledge Base',
         'Status: Active Sandbox',
-        'Stars: 567 GitHub Stars',
+        'Stars: 568 GitHub Stars',
         'Lessons: 1,200 Indexed Lessons',
         'Snapshot: 2026-12-01',
         'Link: https://misakanet.org',
@@ -1829,7 +1797,7 @@
           '  about     identity summary',
           '  misaka    MisakaNet summary',
           '  rag       Industrial RAG summary',
-          '  repos     recent commits by repository',
+          '  repos     public repositories',
           '  logs      case study list',
           '  contact   public contact routes',
           '  neofetch  environment fingerprint',
@@ -1843,8 +1811,7 @@
           'Ikalus1988 — AI Agent Infrastructure Builder',
           '',
           'One agent\'s failure shouldn\'t be another agent\'s lesson.',
-          '一个 Agent 踩过的坑，不该让其他 Agent 再踩一次。',
-          '',
+            '',
           'MisakaNet: failure-memory MCP server for coding agents.',
           'fatal-guard: non-invasive crash capture for Node.js.',
           'Industrial RAG: hybrid retrieval for FANUC robot manuals.'
@@ -1854,40 +1821,43 @@
       rag() { return data.rag.join('\n'); },
       repos() {
         return [
-          'Repositories · 2026-09-02 → 2026-12-01 · 3,200 commits · 12 repos',
+          'Public repositories (every one is openable, clonable, auditable)',
           '',
-          '  2,416  MisakaNet (public)                Sep 1,016 · Oct 766 · Nov 609 · Dec 25',
-          '    320  roboguide-mcp (private)           Nov 320',
-          '    247  roboguide-rust (private)          Nov 208 · Dec 39',
-          '    154  account-ops-workflow (private)    Oct 154',
-          '     24  self-grow-wiki (private)          Sep 8 · Oct 16',
-          '     11  Ikalus1988 (profile)              Sep 4 · Oct 4 · Nov 3',
-          '     10  robot-utilization (private)       Sep 10',
-          '      7  gas-bridge (private)              Nov 7',
-          '      6  ai-robot-backup-checker-feedback  Oct 6',
-          '      3  Ikalus1988.github.io             Sep 2 · Nov 1',
-          '      1  Decompile-pcode                   Oct 1',
-          '      1  gas-bridge-docs                  Nov 1',
+          '  MisakaNet          failure-memory MCP server · 568 stars · 1,200 lessons',
+          '  misakanet-core     zero-dep BM25 + RRF search engine · PyPI',
+          '  pensieve           procedural memory for agents · SQLite FTS5',
+          '  pre-commit-dco     43-line zero-dep DCO hook · 16 tests',
+          '  Decompile-pcode    KAREL p-code -> recompilable .kl · 4 gates',
+          '  Ikalus1988.github.io  this site · zero dependencies',
+          '',
+          'Private systems are documented as architecture case studies:',
+          '  rgx                format-first Rust OLP kernel',
+          '  roboguide-mcp      46 MCP tools across 4 channels',
+          '  Industrial RAG     230k+ chunks · 120-360x lookup',
           '',
           'Milestones:',
-          '  2026-12-01  MisakaNet v1.5.35 · 5,998 commits · 567 stars',
-          '  2026-12-01  roboguide-rust · 247 commits in 14 days',
+          '  2026-12-01  MisakaNet v1.5.35 · 568 stars · 1,200 lessons',
           '  2026-11-25  robot backup checker v6.31.1',
-          '  2026-11-24  rgx v0.1.0-dev.20261124',
-          '  2026-11-09  roboguide-mcp · 320 commits in 22 days',
+          '  2026-11-24  rgx first named dev snapshot',
+          '  2026-11-09  roboguide-mcp baseline v0.5 · 46 tools / 4 channels',
           '  2026-11-01  Glama: MisakaNet #13 of 2,074',
           '  2026-10-30  Decompile-pcode v0.1',
-          '  2026-10-03  account-ops-workflow started',
-          '  2026-07-02  Industrial RAG v1.0',
-          '  2026-04-29  MisakaNet first commit'
+          '  2026-07-02  Industrial RAG v1.0'
         ].join('\n');
       },
       logs() {
         return [
           'Case Studies:',
-          '  [Available] MisakaNet: Git as a Distributed Knowledge State Machine',
-          '  [Draft / Coming in Q3] Industrial RAG: From Robot Manuals to Self-Evolving Knowledge Base',
-          '  [Draft / Coming in Q3] Audit Loops Against Low-Quality Automation'
+          '  [Available] Five Failures That Passed Every Check',
+          '  [Available] Ranked 13th of 2,074',
+          '  [Available] 43 lines, zero dependencies: a DCO hook built for autonomy',
+          '  [Available] rgx: replacing a cell simulator from the format layer up',
+          '  [Available] Industrial RAG: from 190 manuals to a retrieval loop',
+          '',
+          'Architecture cases:',
+          '  ./architecture/#rgx        format-first Rust OLP kernel',
+          '  ./architecture/#roboguide  46 tools / 4 channels, human gate on writes',
+          '  ./architecture/#rag        230k+ chunks, four-layer quality loop'
         ].join('\n');
       },
       contact() { return data.contact.join('\n'); },
@@ -1994,20 +1964,23 @@
       if (event.key === 'Escape' && terminal.classList.contains('is-open')) closeTerminal();
     });
 
-    function updateSnapshotWarnings() {
-      const now = new Date();
-      document.querySelectorAll('[data-snapshot-date]').forEach((card) => {
-        const date = new Date(card.dataset.snapshotDate + 'T00:00:00Z');
-        const days = Math.floor((now - date) / 86400000);
-        const warning = card.querySelector('[data-stale-warning]');
-        if (warning && days > 90) {
-          warning.style.display = 'block';
-          warning.textContent = `⚠ Snapshot as of ${card.dataset.snapshotDate} — un-synced for ${days} days; check project links for current status.`;
-        }
-      });
-    }
 
-    updateSnapshotWarnings();
+
+    // Language toggle (EN default; one lightweight switch, no line-by-line bilingual stacking)
+    const langToggle = document.getElementById('lang-toggle');
+    const SITE_LANG_KEY = 'site-lang';
+    function applyLang(lang) {
+      document.documentElement.dataset.lang = lang;
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+      langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
+      langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
+    }
+    applyLang(localStorage.getItem(SITE_LANG_KEY) === 'zh' ? 'zh' : 'en');
+    langToggle.addEventListener('click', () => {
+      const next = document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh';
+      applyLang(next);
+      localStorage.setItem(SITE_LANG_KEY, next);
+    });
 
     // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');

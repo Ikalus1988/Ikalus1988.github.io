@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="The 43-Line Python Hook That Beat pre-commit's Core Team — A case study in supply chain autonomy and engineering conviction.">
+  <meta name="description" content="A 43-line, zero-dependency DCO hook — a case study in supply-chain autonomy and edge-case reliability.">
   <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="The 43-Line Hook That Beat pre-commit's Core Team">
+  <meta property="og:title" content="43 lines, zero dependencies: a DCO hook built for autonomy">
   <meta property="og:description" content="43 lines, one gate, and a rejected upstream pull request: full supply-chain autonomy for a DCO check.">
   <meta property="og:url" content="https://ikalus1988.github.io/cases/check-dco-pre-commit-battle.html">
   <meta property="og:image" content="https://ikalus1988.github.io/og/cases-check-dco-pre-commit-battle.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="The 43-Line Hook That Beat pre-commit's Core Team">
+  <meta property="og:image:alt" content="43 lines, zero dependencies: a DCO hook built for autonomy">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The 43-Line Hook That Beat pre-commit's Core Team">
+  <meta name="twitter:title" content="43 lines, zero dependencies: a DCO hook built for autonomy">
   <meta name="twitter:description" content="43 lines, one gate, and a rejected upstream pull request: full supply-chain autonomy for a DCO check.">
   <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-check-dco-pre-commit-battle.png">
   <link rel="canonical" href="https://ikalus1988.github.io/cases/check-dco-pre-commit-battle.html">
-  <title>The 43-Line Hook That Beat pre-commit's Core Team · Ikalus1988</title>
+  <title>43 lines, zero dependencies: a DCO hook built for autonomy · Ikalus1988</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; --shadow: rgba(1,4,9,0.78); }
     * { box-sizing: border-box; }
@@ -97,11 +97,11 @@
 <div class="page">
   <a href="/" class="back">← back to hub</a>
   <span class="badge">✦ Case Study · Engineering</span>
-  <h1>The 43-Line Python Hook That Beat pre-commit's Core Team</h1>
+  <h1>43 lines, zero dependencies: a DCO hook built for autonomy</h1>
   <p class="meta">2026-06-13 · 6 min read · <a href="https://github.com/Ikalus1988/MisakaNet">MisakaNet</a> · <a href="https://github.com/pre-commit/pre-commit-hooks/pull/1262">PR #1262</a></p>
 
   <blockquote>
-    <p>We wrote 43 lines of Python. We passed 16 tests, flake8, mypy, and GitHub Actions on 3 OSes. The core team closed our PR with "use pygrep instead." So we forked the protocol and made it our own.</p>
+    <p>We wrote 43 lines of Python. We passed 16 tests, flake8, mypy, and GitHub Actions on 3 OSes. The core team closed our PR with "use pygrep instead." We kept the hook and made the trade-off explicit.</p>
   </blockquote>
 
   <h2>The Target</h2>
@@ -117,13 +117,13 @@
   <p>Plus 16 pytest cases covering every edge case — standard sign-offs, co-authored-by, body-middle placement, full names, plus addresses, empty messages, malformed formats, case sensitivity, missing colons.</p>
   <p>CI was configured. <code>pre-commit.ci</code> was green. GitHub Actions ran tox across py310–py313 on Linux and Windows. All green. Every check passed.</p>
 
-  <h2>The Rejection</h2>
+  <h2>The upstream decision</h2>
   <p>The PR was assigned to <strong>asottile</strong>, the core maintainer of <code>pre-commit</code>. His response was brief and definitive:</p>
   <blockquote><p>"You can achieve this with the built-in <code>pygrep</code> hook. A regex in the YAML config is enough."</p></blockquote>
-  <p>The PR was closed. Not merged. Not deferred. <strong>Closed.</strong></p>
-  <p>On one level, he was right — pygrep <em>can</em> match a Signed-off-by line with a single regex. But on every other level, the recommendation missed the point entirely.</p>
+  <p>The PR was closed. Not merged, not deferred.</p>
+  <p>He was right that pygrep <em>can</em> match a sign-off line with a single regex. The trade-off is what happens when that one line has to carry error messages, multi-sign-off handling, and tests.</p>
 
-  <h2>Why We Said No to pygrep</h2>
+  <h2>Why the one-line regex trade-off was rejected</h2>
 
   <table>
     <tr><th>Dimension</th><th>Our 43-Line Hook</th><th>pygrep (Official Suggestion)</th></tr>
@@ -149,11 +149,11 @@
     </tr>
   </table>
 
-  <p>This wasn't about being stubborn. It's about what happens when your AI agents depend on a hook that <em>has</em> to work. If pygrep's regex silently breaks after an upstream update, every agent in the swarm gets blocked simultaneously. With a Python hook under our control, we test it, we pin it, we own it.</p>
+  <p>The decision was not about winning an argument. It was about what happens when agents depend on a hook that <em>has</em> to work. If pygrep's regex silently breaks after an upstream update, every agent in the swarm gets blocked simultaneously. With a Python hook under our control, we test it, we pin it, we own it.</p>
 
-  <h2>Plan B: Lightning Deployment</h2>
+  <h2>Plan B: same-day deployment</h2>
 
-  <p>The same day the PR was closed, we executed Plan B:</p>
+  <p>The same day the PR was closed, we executed the alternative:</p>
 
   <ul class="timeline">
     <li class="done">Extract 5 files into <code>Ikalus1988/pre-commit-dco</code><span> — 3 hours</span></li>
@@ -165,13 +165,13 @@
   </ul>
 
   <div class="verdict">
-    <p><strong>Total time from rejection to full autonomy: ~4 hours.</strong></p>
+    <p><strong>Total time from upstream decision to full autonomy: ~4 hours.</strong></p>
     <p>The upstream's decision became irrelevant. Our agents didn't notice. Our CI didn't break. The network kept running.</p>
   </div>
 
   <h2>The Deeper Lesson</h2>
 
-  <p>This isn't a story about being "right" and upstream being "wrong." It's about <strong>supply chain philosophy</strong>.</p>
+  <p>This is not a story about being right and upstream being wrong. It is about <strong>supply-chain philosophy</strong>.</p>
 
   <p>The pre-commit ecosystem is built on trust in a single maintainer (asottile). He's brilliant, but his priorities are not our priorities. His repo serves millions of users; ours serves a specific swarm network with specific needs. Relying on his review cycle for our core compliance gate was a mistake — and we knew it before the rejection came.</p>
 

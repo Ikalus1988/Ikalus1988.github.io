@@ -1,94 +1,69 @@
-This file provides a highly condensed overview of the developer's architectural decisions and project index, optimized for LLM understanding and quick indexing.
+This file is a condensed, machine-readable overview of Ikalus1988's systems and the public evidence behind them.
 
 # Ikalus1988
 
-Core identity: Auditable Knowledge Systems Builder.
+Core identity: auditable AI-agent infrastructure and industrial systems.
 
-Primary claim: I build small, auditable, long-running knowledge systems for swarm intelligence, industrial RAG, decentralized knowledge, and automation-resistant engineering.
+Positioning: I build systems for AI agents, robots, and the pipelines between them — failure memory, industrial retrieval, and a format-first robot OLP kernel. Every answer, action and claim carries evidence, or it does not ship.
 
-Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used — each entry looks like knowledge, none of it is evidence. The practice here is evidentiary rather than rate-limiting: every lesson carries the session it came from, the command that was verified, and the conditions it held under; when nothing matches, MisakaNet returns no_match instead of inventing a lesson.
+Contact: eric_jia2008@foxmail.com · https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/ · https://github.com/Ikalus1988 · https://ikalus1988.github.io · https://x.com/emeifeng1990
 
-## Primary Project
+## Core systems
 
-MisakaNet is a decentralized swarm knowledge base focused on autonomous nodes, verified lessons, Git-backed knowledge state, audit loops, and public construction.
-
+MisakaNet — failure-memory MCP server for coding agents. Git-backed verified lessons, a provenance gate in CI (a cited source must resolve), four required checks on main, and an open corpus plus benchmark query sets with per-file SHA-256.
 - Site: https://misakanet.org
-- Journey: https://misakanet.org/journey/
-- Snapshot as of 2026-12-01 (stars, lessons, commits and ranking below are as of this date)
-- Metrics: 1,200 indexed lessons, 8 hosted MCP tools (11 in the local stdio server), one-command setup for every supported client
+- Repository: https://github.com/Ikalus1988/MisakaNet
+- Metrics: 1,200 verified lessons · 568 stars · 13 hosted clients · Glama #13 of 2,074 · v1.5.35
 
-## Secondary Project
+Industrial RAG — Feishu-native hybrid retrieval over FANUC robot manuals.
+- Architecture case study: https://ikalus1988.github.io/architecture/#rag
+- Build journal: https://ikalus1988.github.io/rag-journey/
+- Metrics: 190+ PDFs · 230k+ chunks · 120–360× lookup speedup · four-layer quality loop · baseline measured 2026-07-02
+- Boundary: corpus private; design and baseline public
 
-Industrial RAG Knowledge Base is a Feishu-native RAG system for FANUC industrial robot manuals. It uses hybrid retrieval, entity indexes, RRF fusion, brand-pollution filtering, and a four-layer quality loop.
+rgx / roboguide-rust — a format-first FANUC OLP kernel in Rust.
+- Architecture case study: https://ikalus1988.github.io/architecture/#rgx
+- Started 2026-11-17 · first dev snapshot v0.1.0-dev.20261124
+- Gate: byte-identical round-trip before any model layer
+- Boundary: design public; fixtures and customer formats private
 
-- Repository: private / architectural archive — named only, no link (private repositories get no links)
-- Code Status: Semi-Private / Architectural Archive
-- Data Status: Proprietary data scrubbed
-- Metrics: 190+ PDFs, 230k+ chunks, 120-360x lookup speedup, 4-layer quality loop
-- Snapshot as of 2026-07-29 (not re-measured since; pipeline frozen 2026-07-02)
+roboguide-mcp — MCP remote control for FANUC ROBOGUIDE cells.
+- Architecture case study: https://ikalus1988.github.io/architecture/#roboguide
+- Baseline v0.5 · 46 MCP tools across 4 channels · pipeline backup → workcell
+- Safety: writes to a real cell keep a human at the decision point
+- Boundary: name, dates and design public; contents private
 
-## Other Artifacts (fingerprinted)
+## Public repositories (openable, clonable, auditable)
 
-Private repositories are published by name only: no links, no contents. Commit counts are default-branch commits by this account in 2026-09-02 → 2026-12-01.
+- MisakaNet — failure-memory MCP server · 568 stars · https://github.com/Ikalus1988/MisakaNet
+- misakanet-core — zero-dependency BM25 + RRF search engine · pip install misakanet-core · https://github.com/Ikalus1988/misakanet-core
+- pensieve — procedural memory for agents over SQLite FTS5 · https://github.com/Ikalus1988/pensieve
+- pre-commit-dco — 43-line zero-dependency DCO hook with 16 edge-case tests · https://github.com/Ikalus1988/pre-commit-dco
+- Decompile-pcode — KAREL p-code to recompilable .kl behind four quality gates · https://github.com/Ikalus1988/Decompile-pcode
+- Ikalus1988.github.io — this zero-dependency static site · https://github.com/Ikalus1988/Ikalus1988.github.io
 
-- roboguide-rust / rgx (private) — FANUC OLP kernel in Rust, replacing ROBOGUIDE from the format layer up. Started 2026-11-17; 247 commits in 14 days; first named snapshot v0.1.0-dev.20261124. Note: /cases/rgx-format-layer-strangler.html
-- roboguide-mcp (private) — MCP remote control for ROBOGUIDE cells (backup → workcell). Started 2026-11-09; baseline v0.5 with 46 MCP tools across 4 channels; 320 commits. Note: /cases/roboguide-mcp-46-tools.html
-- account-ops-workflow (private) — Zero-dependency CDP pipeline, one markdown draft to four Chinese platform drafts; publishing manual by design. Started 2026-10-03; 154 commits in four weeks. Note: /cases/one-draft-four-platforms.html
-- Decompile-pcode (public) — FANUC KAREL p-code to compilable .kl behind four quality gates; v0.1 on 2026-10-30. https://github.com/Ikalus1988/Decompile-pcode
-- gas-bridge (private) — Cindy plugin that packs a repository into web-LLM context and harvests the reply as a verified patch. Started 2026-11-29.
-- robot-utilization (private) — Utilization and line-balance analysis over 1.36M events, 668 robots, 305 stations.
+## Case studies and notes
 
-## Case Studies
-
-1. rgx: strangling ROBOGUIDE from the format layer up — available at /cases/rgx-format-layer-strangler.html (2026-12-01; a Rust FANUC OLP kernel replacing ROBOGUIDE one file format at a time, 247 commits in its first 14 days).
-2. 46 MCP tools for a robot cell simulator, in 22 days — available at /cases/roboguide-mcp-46-tools.html (2026-12-01; MCP remote control for ROBOGUIDE cells, backup → workcell, 320 commits in 22 days).
-3. One draft, four platform drafts — and the button stays human — available at /cases/one-draft-four-platforms.html (2026-12-01; zero-dependency CDP pipeline, one markdown draft → four Chinese platform drafts, publishing stays manual by design).
-4. Ranked 13th of 2,074 — available at /cases/ranked-13th-of-2074.html (2026-11-01; Glama's composite 51.2 and the relevance multiplier behind it).
-5. What 3,775 Commits Actually Buy — available at /cases/what-3775-commits-actually-buy.html (composition analysis: 40% machine bookkeeping, 26% feat/fix, and the four deliverables that matter to a non-technical user).
-6. Five Failures That Passed Every Check — available at /cases/five-failures-that-passed-every-check.html (green checks hiding a 404 source, a CJK-dropping tokenizer, a 112-commit drift, and SSRF holes in our own gate).
-7. MisakaNet: Git as a Distributed Knowledge State Machine — available.
-8. Industrial RAG: From Robot Manuals to Self-Evolving Knowledge Base — available at /rag-journey/.
-9. Audit Loops Against Low-Quality Automation — draft.
-
-## Recent Repositories (2026-09-02 → 2026-12-01)
-
-3,200 commits across 12 repositories on the personal account, private workspaces included (6 of 12 private). Private repositories are named only; no links or contents are published.
-
-1. MisakaNet (public) — 2,416 commits · Sep 1,016 / Oct 766 / Nov 609 / Dec 25 · 567 stars · https://github.com/Ikalus1988/MisakaNet
-2. roboguide-mcp (private) — 320 commits · Nov 320 · MCP remote control for FANUC ROBOGUIDE cells, 46 tools across 4 channels
-3. roboguide-rust (private) — 247 commits · Nov 208 / Dec 39 · rgx, a Rust OLP kernel replacing ROBOGUIDE from the format layer up
-4. account-ops-workflow (private) — 154 commits · Oct 154 · zero-dependency CDP pipeline turning one markdown draft into four Chinese platform drafts
-5. self-grow-wiki (private) — 24 commits · Sep 8 / Oct 16 · FANUC RAG knowledge baseline, 190+ PDFs, 230k chunks
-6. Ikalus1988 (public) — 11 commits · profile README, architecture engineering logs
-7. robot-utilization (private) — 10 commits · utilization and line-balance analysis over 1.36M events, 668 robots, 305 stations
-8. gas-bridge (private) — 7 commits · Cindy plugin that packs a repo into web-LLM context and harvests a verified patch
-9. ai-robot-backup-checker-feedback (public) — 6 commits · release artifacts for the robot backup checker, v6.31.1
-10. Ikalus1988.github.io (public) — 3 commits · this zero-dependency static site
-11. Decompile-pcode (public) — 1 commit · KAREL p-code to compilable .kl behind four quality gates
-12. gas-bridge-docs (public) — 1 commit · compliance review snapshot
-
-## Activity
-
-Development timeline lives at https://ikalus1988.github.io/activity/ — 10 dated milestones and the monthly commit split across 12 repositories, as of 2026-12-01.
+1. Five Failures That Passed Every Check — /cases/five-failures-that-passed-every-check.html
+2. Ranked 13th of 2,074 — /cases/ranked-13th-of-2074.html
+3. 43 lines, zero dependencies: a DCO hook built for autonomy — /cases/check-dco-pre-commit-battle.html
+4. rgx: replacing a cell simulator from the format layer up — /cases/rgx-format-layer-strangler.html
+5. 46 MCP tools for a robot cell simulator — /cases/roboguide-mcp-46-tools.html
+6. One draft, four platform drafts — /cases/one-draft-four-platforms.html
+7. What a public build log actually buys — /cases/what-3775-commits-actually-buy.html
+8. The 30-Line Hook That Got Gold Shrimp — /cases/openclaw-error-handler-pr-battle.html
+9. Industrial RAG: from robot manuals to a retrieval loop — /rag-journey/
 
 ## Milestones
 
-- 2026-12-01 — MisakaNet v1.5.35; repository at 5,998 commits, 567 stars, 242 forks.
-- 2026-12-01 — roboguide-rust reaches 247 commits in its first 14 days.
+- 2026-12-01 — MisakaNet v1.5.35; 568 stars, 1,200 verified lessons, Glama #13 of 2,074.
+- 2026-12-01 — rgx publishes its first named dev snapshot.
 - 2026-11-25 — Robot backup checker v6.31.1 released.
-- 2026-11-24 — rgx v0.1.0-dev.20261124, first named dev snapshot.
-- 2026-11-09 — roboguide-mcp started; baseline v0.5 exposes 46 MCP tools across 4 channels.
+- 2026-11-09 — roboguide-mcp baseline v0.5: 46 MCP tools across 4 channels.
 - 2026-11-01 — Glama ranks MisakaNet #13 of 2,074 (composite 51.2).
 - 2026-10-30 — Decompile-pcode v0.1.
-- 2026-10-03 — account-ops-workflow started; 154 commits in its first four weeks.
-- 2026-07-02 — Industrial RAG v1.0.
-- 2026-04-29 — MisakaNet first commit.
+- 2026-07-02 — Industrial RAG v1.0 measured baseline.
 
-## Machine-Readable Index
+## Machine-readable index
 
-See `manifest.json` for structured metadata, project metrics, snapshot fingerprints, and contact preferences.
-
-## Contact Preference
-
-- GitHub: https://github.com/Ikalus1988
-- MisakaNet: https://misakanet.org
+See manifest.json for structured metadata. Private repositories are named by design only: no links, no contents, no customer fixtures. Activity volume (commit totals) is intentionally not used as a quality signal; shipped systems and measured results are.

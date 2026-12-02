@@ -1,214 +1,106 @@
 {
-  "schema_version": "misaka-manifest-v2",
+  "schema_version": "misaka-manifest-v3",
   "developer": "Ikalus1988",
-  "core_identity": "Auditable Knowledge Systems Builder",
-  "last_updated": "2026-12-01",
-  "activity": {
-    "page": "https://ikalus1988.github.io/activity/",
-    "milestones": 10,
-    "snapshot": "2026-12-01"
+  "core_identity": "Auditable AI-agent infrastructure and industrial systems",
+  "last_updated": "2026-12",
+  "contact": {
+    "email": "mailto:eric_jia2008@foxmail.com",
+    "github": "https://github.com/Ikalus1988",
+    "x": "https://x.com/emeifeng1990",
+    "linkedin": "https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/",
+    "portfolio": "https://ikalus1988.github.io"
   },
+  "positioning": "I build auditable systems for AI agents, robots, and the pipelines between them. Failure memory, industrial retrieval, and a format-first robot OLP kernel — every answer, action and claim carries evidence, or it does not ship.",
   "focus": [
-    "Swarm Intelligence",
+    "AI agent infrastructure",
+    "Failure memory",
     "Industrial RAG",
-    "Decentralized Knowledge Base",
-    "Automation-Resistant Engineering",
-    "Long-Running Knowledge Systems"
+    "Industrial robot tooling",
+    "Evidence-gated engineering"
   ],
-  "profile": {
-    "claim_en": "I build small, auditable, long-running knowledge systems for swarm intelligence, industrial RAG, decentralized knowledge, and automation-resistant engineering.",
-    "claim_zh": "我构建小型、可审计、可长期运行的知识系统，关注群体智能、工业 RAG、去中心化知识库与抗自动化污染的工程实践。",
-    "automation_pollution_definition": "Automation pollution is knowledge degrading faster than anyone can audit it: bots, scrapers and LLM output writing back duplicates, invented citations and fixes nobody actually used. Each entry looks like knowledge; none of it is evidence. Enforced by evidence rather than rate limits: every lesson carries its source session, the verified command, and the conditions it held under; no match returns no_match instead of an invented lesson."
-  },
-  "primary_project": {
-    "name": "MisakaNet",
-    "role": "Founder / Core Architect",
-    "type": "Decentralized Swarm Knowledge Base",
-    "endpoint": "https://misakanet.org",
-    "journey": "https://misakanet.org/journey/",
-    "machine_spec": "https://misakanet.org/journey/scenario_191.json",
-    "metrics": {
-      "nodes": "235+ Registered Nodes",
-      "lessons": "1200 Indexed Lessons",
-      "status": "Active Sandbox"
-    },
-    "fingerprint": {
-      "repository": "https://github.com/Ikalus1988/MisakaNet",
-      "commits": 5998,
-      "version": "v1.5.35",
-      "ranking": "Glama #13 of 2,074 (composite 51.2, 2026-11-01)"
-    },
-    "snapshot": {
-      "updated": "2026-12-01"
-    }
-  },
-  "secondary_projects": [
+  "systems": [
     {
-      "name": "Industrial RAG Knowledge Base",
+      "name": "MisakaNet",
+      "role": "Founder / Core Architect",
+      "type": "failure-memory MCP server for coding agents",
+      "url": "https://misakanet.org",
+      "repository": "https://github.com/Ikalus1988/MisakaNet",
+      "metrics": {
+        "stars": 568,
+        "lessons": "1,200 verified",
+        "clients": 13,
+        "ranking": "Glama #13 of 2,074 (composite 51.2)",
+        "version": "v1.5.35"
+      },
+      "evidence": [
+        "Provenance gate in CI: a cited source must resolve",
+        "Four required checks on main",
+        "Open corpus and benchmark query sets with per-file SHA-256"
+      ]
+    },
+    {
+      "name": "Industrial RAG",
       "role": "Architect / Builder",
-      "type": "Feishu-native RAG system for industrial robot manuals",
-      "repository": null,
-      "repository_note": "private; name only, no link",
-      "code_status": "Semi-Private / Architectural Archive",
-      "data_status": "Proprietary data scrubbed",
+      "type": "Feishu-native hybrid retrieval over FANUC robot manuals",
       "metrics": {
         "documents": "190+ PDFs",
         "chunks": "230k+",
         "lookup_speedup": "120-360x",
         "quality_loop": "4 layers",
-        "entry": "Feishu Bot / Web / HTTP API"
+        "baseline_measured": "2026-07-02"
       },
-      "snapshot": {
-        "updated": "2026-07-29",
-        "note": "not re-measured since; pipeline frozen 2026-07-02"
-      }
+      "case_study": "https://ikalus1988.github.io/architecture/#rag",
+      "journal": "https://ikalus1988.github.io/rag-journey/"
     },
     {
-      "name": "roboguide-rust / rgx",
+      "name": "rgx / roboguide-rust",
       "role": "Architect / Builder",
-      "type": "FANUC OLP kernel in Rust, replacing ROBOGUIDE from the format layer up",
+      "type": "format-first FANUC OLP kernel in Rust",
       "visibility": "private",
       "started": "2026-11-17",
       "metrics": {
-        "commits_first_14_days": 247,
-        "first_named_snapshot": "v0.1.0-dev.20261124"
+        "first_snapshot": "v0.1.0-dev.20261124",
+        "gate": "byte-identical format round-trip",
+        "surface": "no UI; build-machine kernel"
       },
-      "note_article": "https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html",
-      "published_boundary": "name, dates and commit counts only; no links, no contents"
+      "case_study": "https://ikalus1988.github.io/architecture/#rgx"
     },
     {
       "name": "roboguide-mcp",
       "role": "Architect / Builder",
-      "type": "MCP remote control for FANUC ROBOGUIDE cells (backup to workcell)",
+      "type": "MCP remote control for FANUC ROBOGUIDE cells",
       "visibility": "private",
       "started": "2026-11-09",
       "metrics": {
-        "commits": 320,
-        "baseline": "v0.5",
         "mcp_tools": 46,
-        "channels": 4
+        "channels": 4,
+        "pipeline": "backup -> workcell",
+        "baseline": "v0.5"
       },
-      "note_article": "https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html",
-      "published_boundary": "name, dates and commit counts only; no links, no contents"
-    },
-    {
-      "name": "account-ops-workflow",
-      "role": "Builder",
-      "type": "Zero-dependency CDP pipeline: one markdown draft to four Chinese platform drafts",
-      "visibility": "private",
-      "started": "2026-10-03",
-      "metrics": {
-        "commits_first_4_weeks": 154,
-        "publishing": "manual by design"
-      },
-      "note_article": "https://ikalus1988.github.io/cases/one-draft-four-platforms.html",
-      "published_boundary": "name, dates and commit counts only; no links, no contents"
-    },
-    {
-      "name": "Decompile-pcode",
-      "role": "Builder",
-      "type": "FANUC KAREL p-code to compilable .kl behind four quality gates",
-      "visibility": "public",
-      "repository": "https://github.com/Ikalus1988/Decompile-pcode",
-      "started": "2026-10-30",
-      "metrics": {
-        "version": "v0.1"
-      }
-    },
-    {
-      "name": "gas-bridge",
-      "role": "Builder",
-      "type": "Cindy plugin: packs a repository into web-LLM context and harvests the reply as a verified patch",
-      "visibility": "private",
-      "started": "2026-11-29",
-      "metrics": {
-        "commits": 7
-      },
-      "public_compliance_snapshot": "https://github.com/Ikalus1988/gas-bridge-docs"
+      "case_study": "https://ikalus1988.github.io/architecture/#roboguide"
     }
   ],
-  "case_studies": [
-    {
-      "title": "rgx: strangling ROBOGUIDE from the format layer up",
-      "status": "available",
-      "date": "2026-12-01",
-      "url": "https://ikalus1988.github.io/cases/rgx-format-layer-strangler.html",
-      "summary": "A FANUC OLP kernel in Rust replacing a cell simulator one file format at a time; 247 commits in its first 14 days."
-    },
-    {
-      "title": "46 MCP tools for a robot cell simulator, in 22 days",
-      "status": "available",
-      "date": "2026-12-01",
-      "url": "https://ikalus1988.github.io/cases/roboguide-mcp-46-tools.html",
-      "summary": "MCP remote control for ROBOGUIDE cells: backup to workcell, 46 tools across 4 channels, tool count as a design problem."
-    },
-    {
-      "title": "One draft, four platform drafts — and the button stays human",
-      "status": "available",
-      "date": "2026-12-01",
-      "url": "https://ikalus1988.github.io/cases/one-draft-four-platforms.html",
-      "summary": "Zero-dependency CDP pipeline turning one markdown draft into four Chinese platform drafts; publishing stays manual by design."
-    },
-    {
-      "title": "MisakaNet: Git as a Distributed Knowledge State Machine",
-      "status": "available",
-      "summary": "Git-backed lessons, autonomous nodes, and audit loops as a durable decentralized knowledge state."
-    },
-    {
-      "title": "Industrial RAG: From Robot Manuals to Self-Evolving Knowledge Base",
-      "status": "available",
-      "url": "https://ikalus1988.github.io/rag-journey/",
-      "summary": "Industrial robot manuals transformed into a Feishu-native RAG loop with retrieval quality feedback."
-    },
-    {
-      "title": "Audit Loops Against Low-Quality Automation",
-      "status": "draft",
-      "summary": "Shared audit patterns for resisting automated knowledge pollution."
-    }
+  "public_repositories": [
+    { "name": "MisakaNet", "description": "Failure-memory MCP server; Git-backed lessons, provenance gate, open benchmark corpus.", "stars": 568, "url": "https://github.com/Ikalus1988/MisakaNet" },
+    { "name": "misakanet-core", "description": "Zero-dependency BM25 + RRF search engine. pip install misakanet-core.", "stars": 5, "url": "https://github.com/Ikalus1988/misakanet-core" },
+    { "name": "pensieve", "description": "Procedural memory for agents: validated routine cards over SQLite FTS5.", "stars": 4, "url": "https://github.com/Ikalus1988/pensieve" },
+    { "name": "pre-commit-dco", "description": "43-line zero-dependency DCO sign-off hook with 16 edge-case tests.", "stars": 5, "url": "https://github.com/Ikalus1988/pre-commit-dco" },
+    { "name": "Decompile-pcode", "description": "FANUC KAREL p-code to recompilable .kl behind four quality gates.", "url": "https://github.com/Ikalus1988/Decompile-pcode" },
+    { "name": "Ikalus1988.github.io", "description": "This site: zero-dependency static, no build step.", "url": "https://github.com/Ikalus1988/Ikalus1988.github.io" }
   ],
-  "recent_repositories": {
-    "window": {
-      "from": "2026-09-02",
-      "to": "2026-12-01",
-      "days": 90,
-      "method": "Default-branch commits authored under this account's commit identities; forks excluded; private repositories listed by name only, without links."
-    },
-    "totals": {
-      "commits": 3200,
-      "repositories": 12,
-      "private_repositories": 6,
-      "owned_repositories": 63,
-      "private_owned_repositories": 12
-    },
-    "repositories": [
-      { "name": "MisakaNet", "visibility": "public", "commits": 2416, "monthly": { "2026-09": 1016, "2026-10": 766, "2026-11": 609, "2026-12": 25 }, "stars": 567, "url": "https://github.com/Ikalus1988/MisakaNet" },
-      { "name": "roboguide-mcp", "visibility": "private", "commits": 320, "monthly": { "2026-11": 320 } },
-      { "name": "roboguide-rust", "visibility": "private", "commits": 247, "monthly": { "2026-11": 208, "2026-12": 39 } },
-      { "name": "account-ops-workflow", "visibility": "private", "commits": 154, "monthly": { "2026-10": 154 } },
-      { "name": "self-grow-wiki", "visibility": "private", "commits": 24, "monthly": { "2026-09": 8, "2026-10": 16 } },
-      { "name": "Ikalus1988", "visibility": "public", "commits": 11, "monthly": { "2026-09": 4, "2026-10": 4, "2026-11": 3 }, "url": "https://github.com/Ikalus1988/Ikalus1988" },
-      { "name": "robot-utilization", "visibility": "private", "commits": 10, "monthly": { "2026-09": 10 } },
-      { "name": "gas-bridge", "visibility": "private", "commits": 7, "monthly": { "2026-11": 7 } },
-      { "name": "ai-robot-backup-checker-feedback", "visibility": "public", "commits": 6, "monthly": { "2026-10": 6 }, "url": "https://github.com/Ikalus1988/ai-robot-backup-checker-feedback" },
-      { "name": "Ikalus1988.github.io", "visibility": "public", "commits": 3, "monthly": { "2026-09": 2, "2026-11": 1 }, "url": "https://github.com/Ikalus1988/Ikalus1988.github.io" },
-      { "name": "Decompile-pcode", "visibility": "public", "commits": 1, "monthly": { "2026-10": 1 }, "url": "https://github.com/Ikalus1988/Decompile-pcode" },
-      { "name": "gas-bridge-docs", "visibility": "public", "commits": 1, "monthly": { "2026-11": 1 }, "url": "https://github.com/Ikalus1988/gas-bridge-docs" }
-    ]
-  },
+  "architecture_case_studies": [
+    { "id": "rgx", "title": "rgx: a format-first robot OLP kernel", "url": "https://ikalus1988.github.io/architecture/#rgx", "summary": "Byte-identical round-trip before the model layer; design public, fixtures private." },
+    { "id": "roboguide", "title": "roboguide-mcp: 46 tools across 4 channels", "url": "https://ikalus1988.github.io/architecture/#roboguide", "summary": "One MCP surface for a real cell simulator; writes to a real cell keep a human at the decision point." },
+    { "id": "rag", "title": "Industrial RAG: a four-layer quality loop", "url": "https://ikalus1988.github.io/architecture/#rag", "summary": "230k+ chunks, hybrid BM25 + vector + RRF, brand-pollution filtering before indexing." }
+  ],
   "milestones": [
-    { "date": "2026-12-01", "event": "MisakaNet v1.5.35 released; repository at 5,998 commits, 567 stars, 242 forks." },
-    { "date": "2026-12-01", "event": "roboguide-rust reaches 247 commits in its first 14 days." },
+    { "date": "2026-12-01", "event": "MisakaNet v1.5.35; 568 stars, 1,200 verified lessons, Glama #13 of 2,074." },
+    { "date": "2026-12-01", "event": "rgx publishes its first named dev snapshot." },
     { "date": "2026-11-25", "event": "Robot backup checker v6.31.1 released." },
-    { "date": "2026-11-24", "event": "rgx v0.1.0-dev.20261124 — first named dev snapshot of roboguide-rust." },
-    { "date": "2026-11-09", "event": "roboguide-mcp started; baseline v0.5 exposes 46 MCP tools across 4 channels." },
+    { "date": "2026-11-09", "event": "roboguide-mcp baseline v0.5: 46 MCP tools across 4 channels." },
     { "date": "2026-11-01", "event": "Glama ranks MisakaNet #13 of 2,074 (composite 51.2)." },
-    { "date": "2026-10-30", "event": "Decompile-pcode v0.1 — KAREL p-code to compilable .kl behind four quality gates." },
-    { "date": "2026-10-03", "event": "account-ops-workflow started; 154 commits in its first four weeks." },
-    { "date": "2026-07-02", "event": "Industrial RAG v1.0 — RAG + SAG + OKF pipeline frozen as a knowledge baseline." },
-    { "date": "2026-04-29", "event": "MisakaNet first commit." }
+    { "date": "2026-10-30", "event": "Decompile-pcode v0.1 — KAREL p-code to recompilable .kl behind four quality gates." },
+    { "date": "2026-07-02", "event": "Industrial RAG v1.0 — measured knowledge baseline." }
   ],
-  "contact_preference": {
-    "github": "https://github.com/Ikalus1988",
-    "misakanet": "https://misakanet.org"
-  }
+  "published_boundary": "Private repositories are named by design only: no links, no contents, no customer fixtures. Activity volume is not used as a quality signal."
 }

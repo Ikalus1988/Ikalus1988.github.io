@@ -97,13 +97,13 @@
   <a href="/" class="back">← back to hub</a>
   <span class="badge">✦ Project Note · Private Repository</span>
   <h1>One draft, four platform drafts — and the button stays human</h1>
-  <p class="meta">2026-12-01 · 4 min read · account-ops-workflow (private) · <a href="/#repositories">commit ledger</a></p>
+  <p class="meta">2026-12-01 · 4 min read · account-ops-workflow (private) · <a href="/#repositories">public code</a></p>
 
   <blockquote>
     <p>The expensive part of publishing is not writing. It is carrying the same article across four editors that each want it in a different shape — and doing it four times without letting the meaning drift.</p>
   </blockquote>
 
-  <p><code>account-ops-workflow</code> started on <strong>2026-10-03</strong> and took <strong>154 commits in its first four weeks</strong>. Its job is one sentence long: a single markdown draft goes in, four Chinese-platform drafts come out — the WeChat official-account post, the Juejin post, the Xiaohongshu post, and the fourth one that always has its own rules. The pipeline is <strong>zero-dependency</strong>, driven by <strong>CDP</strong> (Chrome DevTools Protocol) plus the platforms' draft APIs.</p>
+  <p><code>account-ops-workflow</code> started on <strong>2026-10-03</strong> and took four weeks to reach its first working pipeline. Its job is one sentence long: a single markdown draft goes in, four Chinese-platform drafts come out — the WeChat official-account post, the Juejin post, the Xiaohongshu post, and the fourth one that always has its own rules. The pipeline is <strong>zero-dependency</strong>, driven by <strong>CDP</strong> (Chrome DevTools Protocol) plus the platforms' draft APIs.</p>
 
   <h2>The shape of the problem</h2>
 
@@ -119,15 +119,15 @@
     <p><strong>The line I did not cross:</strong> publishing stays manual by design. The workflow produces drafts and stops. An automated publish that misfires on a real account is not a bug you patch — it is an audience you lose, and a platform that starts treating the account as a bot.</p>
   </div>
 
-  <h2>What 154 commits in four weeks actually bought</h2>
+  <h2>What four weeks actually bought</h2>
 
-  <p>Not four integrations. Reading the history honestly: most of those commits are the boring middle — the mapping layer that turns one markdown AST into four platform-specific shapes, the CDP steps that survive a slow page, and the retries when an editor takes a second to mount. The deliverable is one command that produces four drafts that are <em>recognisably the same article</em>. Everything else is scaffolding.</p>
+  <p>Not four integrations. Reading the work honestly: most of it is the boring middle — the mapping layer that turns one markdown AST into four platform-specific shapes, the CDP steps that survive a slow page, and the retries when an editor takes a second to mount. The deliverable is one command that produces four drafts that are <em>recognisably the same article</em>. Everything else is scaffolding.</p>
 
-  <p>This is the same accounting I did for MisakaNet in <a href="/cases/what-3775-commits-actually-buy.html">What 3,775 Commits Actually Buy</a>: count the thing a person receives, not the commits.</p>
+  <p>This is the same accounting I did for MisakaNet in <a href="/cases/what-3775-commits-actually-buy.html">What a public build log actually buys</a>: count the thing a person receives.</p>
 
   <h2>The public boundary</h2>
 
-  <p>Private repository, public name — the site's rule: name, dates and commit counts are published; contents are not. This one is private for a second reason as well: it drives logged-in sessions. Even described at this altitude, the specifics of how it holds a session are not something to publish.</p>
+  <p>Private repository, public name — the site's rule: name, dates and design are published; contents are not. This one is private for a second reason as well: it drives logged-in sessions. Even described at this altitude, the specifics of how it holds a session are not something to publish.</p>
 
   <h2>What is next</h2>
 

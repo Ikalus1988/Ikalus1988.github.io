@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Architecture case studies: rgx, roboguide-mcp and Industrial RAG — desensitized designs, trade-offs, and measured benchmarks.">
+  <meta name="theme-color" content="#0d1117">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Architecture case studies · Ikalus1988">
+  <meta property="og:description" content="Private systems, public design: the constraint, the trade-off, and the measured result.">
+  <meta property="og:url" content="https://ikalus1988.github.io/architecture/">
+  <meta property="og:image" content="https://ikalus1988.github.io/og/architecture.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://ikalus1988.github.io/og/architecture.png">
+  <link rel="canonical" href="https://ikalus1988.github.io/architecture/">
+  <title>Architecture case studies · Ikalus1988</title>
+  <style>
+    :root { color-scheme: dark; --bg:#0d1117; --surface:#161b22; --surface-2:#0f1520; --border:#30363d; --text:#c9d1d9; --muted:#8b949e; --green:#3fb950; --green-2:#238636; --blue:#58a6ff; --warning:#d29922; }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--bg); }
+    body { margin:0; color:var(--text); background:var(--bg); line-height:1.72;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { color: var(--green); }
+    .page { width: min(920px, calc(100% - 40px)); margin:0 auto; padding:44px 0 88px; }
+    .back { display:inline-block; color:var(--muted); font-size:0.82rem; margin-bottom:26px; padding:6px 2px; }
+    h1 { font-size:clamp(1.6rem,4vw,2.2rem); margin:0 0 10px; letter-spacing:-0.03em; }
+    .sub { color:var(--muted); font-size:0.9rem; margin:0 0 34px; max-width: 70ch; }
+    h2 { font-size:1.25rem; color:var(--green); margin:52px 0 6px; padding-bottom:8px; border-bottom:1px solid var(--border); scroll-margin-top: 24px; }
+    h3 { font-size:0.95rem; margin:26px 0 10px; color:var(--text); letter-spacing:0.01em; }
+    .kicker { color:var(--muted); font-size:0.76rem; letter-spacing:0.08em; text-transform:uppercase; margin:0 0 4px; }
+    p { color:var(--muted); }
+    p strong, li strong { color:var(--text); font-weight:400; }
+    .diagram { border:1px solid var(--border); border-radius:12px; background:var(--surface-2); padding:14px; margin:16px 0 8px; }
+    .diagram svg { display:block; width:100%; height:auto; color:var(--green); }
+    .diagram figcaption { color:var(--muted); font-size:0.72rem; margin-top:8px; }
+    .two { display:grid; grid-template-columns: 1.15fr 1fr; gap:22px; align-items:start; margin-top:10px; }
+    .card { border:1px solid var(--border); border-radius:12px; background:rgba(22,27,34,0.45); padding:14px 16px; }
+    .card h3 { margin-top:0; }
+    .card ul { margin:0; padding-left:18px; }
+    .card li { color:var(--muted); font-size:0.84rem; margin-bottom:6px; }
+    table { width:100%; border-collapse:collapse; font-size:0.8rem; margin-top:8px; }
+    th, td { border:1px solid var(--border); padding:8px 10px; text-align:left; vertical-align:top; }
+    th { background:var(--surface); color:var(--text); font-size:0.72rem; letter-spacing:0.04em; text-transform:uppercase; }
+    td { color:var(--muted); }
+    code { color:var(--text); background:rgba(110,118,129,0.18); padding:1px 5px; border-radius:4px; font-size:0.92em; }
+    .boundary { border-left:2px solid var(--warning); padding:8px 0 8px 14px; margin:18px 0 0; color:var(--muted); font-size:0.8rem; }
+    .number { color:var(--green); font-variant-numeric: tabular-nums; }
+    footer { padding:44px 0 0; border-top:1px solid var(--border); color:var(--muted); font-size:0.8rem; margin-top:56px; }
+    @media (max-width:720px) {
+      .page { padding:24px 0 56px; }
+      .two { grid-template-columns:1fr; }
+      table, thead, tbody, tr, th, td { display:block; }
+      thead { display:none; }
+      table { border:0; }
+      tr { border:1px solid var(--border); border-radius:10px; padding:8px 12px; margin-bottom:10px; }
+      td { border:0; padding:3px 0; }
+    }
+  </style>
+  <!-- tokens:preload:start -->
+  <link rel="preload" href="../assets/fonts/instrument-serif-400.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- tokens:preload:end -->
+  <link rel="stylesheet" href="../assets/tokens.css">
+</head>
+<body>
+<div class="page">
+  <a class="back" href="../">← back to hub</a>
+  <h1>Architecture case studies</h1>
+  <p class="sub">Private systems, public design. Three desensitized architectures: the constraint, the trade-off, and the result that was actually measured. No links to private repositories, no customer data, no invented benchmarks.</p>
+
+  <h2 id="rgx">rgx — a format-first robot OLP kernel</h2>
+  <p class="kicker">Private · Rust · started 2026-11-17 · first dev snapshot v0.1.0-dev.20261124</p>
+  <p><strong>Constraint.</strong> A robot cell simulator owns the project format. Every tool that wants to touch a cell has to go through it — which makes the format, not the simulation, the real integration boundary.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="rgx architecture: project file to format codec, model layer, kernel">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="8" y="52" width="140" height="56" rx="8"/>
+        <rect x="212" y="38" width="170" height="84" rx="8"/>
+        <rect x="446" y="52" width="140" height="56" rx="8"/>
+        <rect x="650" y="52" width="102" height="56" rx="8"/>
+        <path d="M148 80h64M382 80h64M586 80h64"/>
+      </g>
+      <g fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">
+        <text x="78" y="84">project file</text>
+        <text x="297" y="78">format codec</text>
+        <text x="516" y="84">model layer</text>
+        <text x="701" y="84">kernel</text>
+      </g>
+      <g fill="currentColor" font-size="11" font-family="monospace" text-anchor="middle" opacity="0.75">
+        <text x="297" y="98">read · write · round-trip</text>
+        <text x="297" y="134">gate: byte-identical</text>
+        <text x="516" y="98">cells · motions · tooling</text>
+        <text x="701" y="98">no UI</text>
+      </g>
+    </svg>
+    <figcaption>Desensitized. The only public claim is the shape and the gate; fixtures and customer formats stay private.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="card">
+      <h3>Key trade-offs</h3>
+      <ul>
+        <li><strong>Format layer before model layer.</strong> A file that comes back different after a read/write cycle invalidates everything above it.</li>
+        <li><strong>Byte-honest over tolerant.</strong> Reject any round-trip diff instead of silently normalising it. The boring layer has to be boring.</li>
+        <li><strong>Headless kernel over GUI.</strong> The exit criterion is a cell produced and checked on a build machine, with the old application installed nowhere.</li>
+        <li><strong>Design public, fixtures private.</strong> The architecture, dates and gate are publishable; customer files are not.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Measured / verifiable</h3>
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Gate</td><td class="number">100% byte-identical round-trip</td></tr>
+        <tr><td>First snapshot</td><td>v0.1.0-dev.20261124</td></tr>
+        <tr><td>Scope</td><td>format layer + kernel skeleton</td></tr>
+        <tr><td>Not claimed</td><td>simulator parity</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="boundary"><strong>What stays private:</strong> the corpus of round-trip files, the format fixtures, and the kernel internals. Publishing the commit count costs nothing; publishing the fixtures would expose customer assumptions.</p>
+
+  <h2 id="roboguide">roboguide-mcp — 46 tools across 4 channels</h2>
+  <p class="kicker">Private · MCP · baseline v0.5 · started 2026-11-09</p>
+  <p><strong>Constraint.</strong> An agent can read a robot manual, but it cannot act on the cell the manual describes. Every answer still has to be re-executed by a human with a mouse.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 760 170" role="img" aria-label="roboguide-mcp architecture: agent to MCP tools to simulator to cell, with a human gate">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="8" y="54" width="116" height="54" rx="8"/>
+        <rect x="184" y="34" width="180" height="94" rx="8"/>
+        <rect x="424" y="54" width="142" height="54" rx="8"/>
+        <rect x="626" y="54" width="126" height="54" rx="8"/>
+        <path d="M124 81h60M364 81h60M566 81h60"/>
+      </g>
+      <g fill="currentColor" font-size="13" font-family="monospace" text-anchor="middle">
+        <text x="66" y="86">agent</text>
+        <text x="274" y="66">MCP surface</text>
+        <text x="495" y="86">simulator</text>
+        <text x="689" y="86">real cell</text>
+      </g>
+      <g fill="currentColor" font-size="11" font-family="monospace" text-anchor="middle" opacity="0.75">
+        <text x="274" y="82">46 tools</text>
+        <text x="274" y="98">4 channels</text>
+        <text x="274" y="114">one protocol, many clients</text>
+        <text x="596" y="48">human gate</text>
+        <text x="689" y="98">writes</text>
+      </g>
+    </svg>
+    <figcaption>Desensitized. The same tool surface is reachable from Claude Code, Codex, Cursor and other MCP clients.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="card">
+      <h3>Key trade-offs</h3>
+      <ul>
+        <li><strong>46 tools vs a small surface.</strong> Tools are grouped into 4 channels by what they act on, so a client reasons about a channel instead of memorising names.</li>
+        <li><strong>Description quality as a feature.</strong> A tool is done only when its name and description say what it does to the world and when not to call it.</li>
+        <li><strong>Human gate on writes.</strong> Anything that changes a real cell, or a machine someone depends on, keeps a human at the decision point.</li>
+        <li><strong>Standard MCP over bespoke plugins.</strong> One surface across clients; no per-client integration.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Measured / verifiable</h3>
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Tools</td><td class="number">46</td></tr>
+        <tr><td>Channels</td><td class="number">4</td></tr>
+        <tr><td>Pipeline</td><td>backup → workcell</td></tr>
+        <tr><td>First baseline</td><td>v0.5 in 22 days</td></tr>
+        <tr><td>Not claimed</td><td>unattended writes</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="boundary"><strong>What stays private:</strong> repository contents, cell fixtures and write paths. The public artifacts are the tool count, the channel split, the pipeline shape, and the design reasoning.</p>
+
+  <h2 id="rag">Industrial RAG — a four-layer quality loop</h2>
+  <p class="kicker">Private corpus · Feishu-native · baseline measured 2026-07-02</p>
+  <p><strong>Constraint.</strong> 190+ proprietary FANUC manuals, inconsistent structure, industrial identifiers everywhere, and a knowledge base that had to stay useful under automated pollution.</p>
+
+  <figure class="diagram">
+    <svg viewBox="0 0 760 210" role="img" aria-label="Industrial RAG architecture: PDFs to chunking and entity index, hybrid retrieval, quality loop, Feishu">
+      <g fill="none" stroke="currentColor" stroke-width="1.6">
+        <rect x="8" y="24" width="130" height="62" rx="8"/>
+        <rect x="182" y="24" width="152" height="62" rx="8"/>
+        <rect x="378" y="24" width="168" height="62" rx="8"/>
+        <rect x="590" y="24" width="162" height="62" rx="8"/>
+        <path d="M138 55h44M334 55h44M546 55h44"/>
+        <path d="M464 86v28H120v38M120 152h520"/>
+        <rect x="120" y="152" width="520" height="40" rx="8"/>
+      </g>
+      <g fill="currentColor" font-size="12.5" font-family="monospace" text-anchor="middle">
+        <text x="73" y="60">190+ PDFs</text>
+        <text x="258" y="52">chunk +</text>
+        <text x="258" y="68">entity index</text>
+        <text x="462" y="52">BM25 ∥ vector</text>
+        <text x="462" y="68">+ RRF</text>
+        <text x="671" y="60">Feishu</text>
+      </g>
+      <text x="380" y="177" fill="currentColor" font-size="12.5" font-family="monospace" text-anchor="middle">four-layer quality loop · bad-case learning</text>
+      <g fill="currentColor" font-size="10.5" font-family="monospace" text-anchor="middle" opacity="0.72">
+        <text x="73" y="78">proprietary</text>
+        <text x="671" y="78">bot · web · API</text>
+        <text x="462" y="112">ranking is inspectable</text>
+        <text x="462" y="128">brand pollution filtered before indexing</text>
+      </g>
+    </svg>
+    <figcaption>Desensitized. The corpus stays private; the retrieval design, the baseline and the quality-loop shape are public.</figcaption>
+  </figure>
+
+  <div class="two">
+    <div class="card">
+      <h3>Key trade-offs</h3>
+      <ul>
+        <li><strong>Hybrid + RRF over a single vector index.</strong> BM25, entity search and vector results are fused so a wrong answer can be traced to a ranking term.</li>
+        <li><strong>Entity index over pure chunking.</strong> Alarm codes, VR variables and model numbers survive chunk boundaries.</li>
+        <li><strong>Filter pollution before indexing.</strong> Brand spam is removed at ingest, not after a model has already generated an answer.</li>
+        <li><strong>Four-layer loop over one similarity score.</strong> A retrieved chunk is not a verified answer; the loop keeps a bad case attached to the next revision.</li>
+        <li><strong>Feishu-native over a generic web UI.</strong> The system meets engineers where they already ask questions.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Measured / verifiable</h3>
+      <table>
+        <tr><th>Item</th><th>Value</th></tr>
+        <tr><td>Documents</td><td class="number">190+ PDFs</td></tr>
+        <tr><td>Index</td><td class="number">230k+ chunks</td></tr>
+        <tr><td>Lookup</td><td class="number">120–360× faster</td></tr>
+        <tr><td>Quality loop</td><td class="number">4 layers</td></tr>
+        <tr><td>Baseline</td><td>measured 2026-07-02</td></tr>
+      </table>
+    </div>
+  </div>
+  <p class="boundary"><strong>What stays private:</strong> the document corpus and the proprietary data. The build journal at <a href="../rag-journey/">/rag-journey/</a> describes how the corpus was cleaned and measured without republishing it.</p>
+
+  <footer>
+    <p><a href="../">← Back to homepage</a> · <a href="../#projects">Selected work</a> · <a href="../#repositories">Public code</a> · <a href="mailto:eric_jia2008@foxmail.com">eric_jia2008@foxmail.com</a> · <a href="https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/">LinkedIn</a></p>
+  </footer>
+</div>
+</body>
+</html>

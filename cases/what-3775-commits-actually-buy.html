@@ -3,22 +3,22 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="What 3,775 Commits Actually Buy — a composition analysis of a failure-memory knowledge base: 40% machine bookkeeping, 26% feature and fix work, and the four things a person who does not know AI actually receives.">
+  <meta name="description" content="What a public build log actually buys — an audit of a failure-memory knowledge base: what was machine bookkeeping, what was feature work, and the four things a person who does not know AI actually receives.">
   <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="article">
-  <meta property="og:title" content="What 3,775 Commits Actually Buy">
+  <meta property="og:title" content="What a public build log actually buys">
   <meta property="og:description" content="A composition analysis: 40% machine bookkeeping, 26% feature and fix work, four real deliverables.">
   <meta property="og:url" content="https://ikalus1988.github.io/cases/what-3775-commits-actually-buy.html">
   <meta property="og:image" content="https://ikalus1988.github.io/og/cases-what-3775-commits-actually-buy.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="What 3,775 Commits Actually Buy">
+  <meta property="og:image:alt" content="What a public build log actually buys">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="What 3,775 Commits Actually Buy">
+  <meta name="twitter:title" content="What a public build log actually buys">
   <meta name="twitter:description" content="A composition analysis: 40% machine bookkeeping, 26% feature and fix work, four real deliverables.">
   <meta name="twitter:image" content="https://ikalus1988.github.io/og/cases-what-3775-commits-actually-buy.png">
   <link rel="canonical" href="https://ikalus1988.github.io/cases/what-3775-commits-actually-buy.html">
-  <title>What 3,775 Commits Actually Buy · Ikalus1988</title>
+  <title>What a public build log actually buys · Ikalus1988</title>
   <style>
     :root { color-scheme: dark; --bg: #0d1117; --surface: #161b22; --border: #30363d; --text: #c9d1d9; --muted: #8b949e; --green: #3fb950; --green-2: #238636; --blue: #58a6ff; --warning: #d29922; --danger: #f85149; --shadow: rgba(1,4,9,0.78); }
     * { box-sizing: border-box; }
@@ -97,14 +97,14 @@
 <div class="page">
   <a href="/" class="back">← back to hub</a>
   <span class="badge">✦ Case Study · Field Notes</span>
-  <h1>What 3,775 Commits Actually Buy</h1>
+  <h1>What a public build log actually buys</h1>
   <p class="meta">2026-09-16 · 8 min read · <a href="https://github.com/Ikalus1988/MisakaNet">MisakaNet</a></p>
 
   <blockquote>
-    <p>It would be easy to write "3,775 commits" on a banner and walk away. The useful question is the opposite one: how much of that is worth anything to a person who does not know what an agent is, and does not want to.</p>
+    <p>It would be easy to put a build number on a banner and walk away. The useful question is the opposite one: how much of that is worth anything to a person who does not know what an agent is, and does not want to.</p>
   </blockquote>
 
-  <p>MisakaNet's repository crossed <strong>3,775 commits</strong> on its main branch this week, in about four months (2026-05-20 → 2026-09-16). I went through the log and counted what it is actually made of, because the goal was never commit volume — it was that an ordinary person, using an AI agent for the first time, stops being helpless in front of an error message. If the commits do not serve that, they are just motion.</p>
+  <p>MisakaNet's main branch completed its first four months of public history (2026-05-20 → 2026-09-16). I went through the log and counted what it is actually made of, because the goal was never activity volume — it was that an ordinary person, using an AI agent for the first time, stops being helpless in front of an error message. If the work does not serve that, it is just motion.</p>
 
   <h2>The composition, honestly</h2>
 
@@ -120,7 +120,7 @@
     </tbody>
   </table>
 
-  <p>So the honest headline is <em>not</em> "3,775 commits of engineering". Roughly <strong>40% of it is machine-written bookkeeping</strong> — a bot regenerating leaderboard snapshots, the lesson index, feeds and badges so that what the site shows matches what the corpus contains. Another large slice is documentation and generated lesson pages: the <code>docs/</code> tree alone was touched 4,463 times, almost all of it regenerated HTML for pages that already existed as markdown.</p>
+  <p>So the honest headline is <em>not</em> "a large amount of engineering". Roughly <strong>40% of it is machine-written bookkeeping</strong> — a bot regenerating leaderboard snapshots, the lesson index, feeds and badges so that what the site shows matches what the corpus contains. Another large slice is documentation and generated lesson pages: the <code>docs/</code> tree alone was touched 4,463 times, almost all of it regenerated HTML for pages that already existed as markdown.</p>
 
   <p>What remains — the <strong>991 feature and fix commits</strong> — is where the value actually lives. And even that is too coarse, because a fix to a CI job and a fix that stops a non-expert from pasting a fake source into a knowledge base are not the same kind of thing.</p>
 
@@ -135,7 +135,7 @@
     <li><strong>Gates that make the corpus worth trusting.</strong> Structure, sign-off, injection scanning — and, since this week, provenance: a cited source must actually resolve. That gate exists because four pull requests passed 24 of 24 checks while citing a repository that returns 404.</li>
   </ul>
 
-  <p>Those four things are the whole product surface for the intended user. Everything else in those 3,775 commits is the machinery that keeps them true: regenerating pages, syncing indexes, re-running counts, replacing checks that turned out to be hollow.</p>
+  <p>Those four things are the whole product surface for the intended user. Everything else in that history is the machinery that keeps them true: regenerating pages, syncing indexes, re-running counts, replacing checks that turned out to be hollow.</p>
 
   <h2>Why the churn is not waste</h2>
 
@@ -158,9 +158,9 @@
 
   <h2>What the number does not prove</h2>
 
-  <p>Commit count is a poor proxy for usefulness, and this repository is a good example of why. The measurement that would matter — does a search that hits a lesson actually save the user time? — does not exist yet. There was literally no denominator: the service recorded only <em>misses</em>. That instrumentation landed this week, which means the next honest blog post on this subject should contain a number with units, not a commit count.</p>
+  <p>Activity volume is a poor proxy for usefulness, and this repository is a good example of why. The measurement that would matter — does a search that hits a lesson actually save the user time? — does not exist yet. There was literally no denominator: the service recorded only <em>misses</em>. That instrumentation landed this week, which means the next honest blog post on this subject should contain a number with units, not a commit count.</p>
 
-  <p>Until then: 3,775 commits, 26% of them feature or fix work, four deliverables a non-expert touches, and a growing pile of evidence about the ways a green check can still mean nothing.</p>
+  <p>Until then: four months of public history, 26% of it feature or fix work, four deliverables a non-expert touches, and a growing pile of evidence about the ways a green check can still mean nothing.</p>
 
   <p style="color: var(--muted);">
     <strong>How these numbers were produced:</strong><br>

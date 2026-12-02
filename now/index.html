@@ -7,7 +7,7 @@
   <meta name="theme-color" content="#0d1117">
   <meta property="og:type" content="website">
   <meta property="og:title" content="What I am working on now.">
-  <meta property="og:description" content="Seven active repositories, 3,200 commits in 90 days, and the milestones behind them.">
+  <meta property="og:description" content="Seven active systems, the current focus, and the milestones behind them.">
   <meta property="og:url" content="https://ikalus1988.github.io/now/">
   <meta property="og:image" content="https://ikalus1988.github.io/og/now.png">
   <meta property="og:image:width" content="1200">
@@ -15,7 +15,7 @@
   <meta property="og:image:alt" content="Ikalus1988 — /now, current work">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="What I am working on now.">
-  <meta name="twitter:description" content="Seven active repositories, 3,200 commits in 90 days, and the milestones behind them.">
+  <meta name="twitter:description" content="Seven active systems, the current focus, and the milestones behind them.">
   <meta name="twitter:image" content="https://ikalus1988.github.io/og/now.png">
   <link rel="canonical" href="https://ikalus1988.github.io/now/">
   <title>Ikalus1988 · Now</title>
@@ -154,7 +154,7 @@
   <div class="page">
     <a href="../" class="back-link">← Back to homepage</a>
     <h1>/now</h1>
-    <p class="updated">Last updated: 2026-12-01 · 3,200 commits across 12 repositories in the last 90 days</p>
+    <p class="updated">Last updated: 2026-12-01 · three core systems and four supporting projects</p>
 
     <h2>Active</h2>
 
@@ -162,7 +162,7 @@
       <h3>MisakaNet <span class="status-badge">Active</span></h3>
       <p>Failure-memory MCP server for AI coding agents. <a href="https://misakanet.org">misakanet.org</a></p>
       <ul>
-        <li>1,200 indexed failure lessons · 567 stars · 242 forks · 5,998 commits</li>
+        <li>1,200 indexed failure lessons · 568 stars · 13 hosted clients</li>
         <li>8 hosted MCP tools (11 in the local stdio server) · one-command setup for 13 assistants · v1.5.35 (2026-12-01)</li>
         <li>Glama ranks it #13 of 2,074 MCP servers (composite 51.2, 2026-11-01)</li>
         <li>Current focus: tool disambiguation (the one TDQS sub-score stuck at 3/5), and a hit-rate denominator so "useful" is measurable</li>
@@ -173,7 +173,7 @@
       <h3>roboguide-mcp <span class="status-badge">Active</span> <span class="status-badge planned">private</span></h3>
       <p>MCP remote control for FANUC ROBOGUIDE cells: backup → workcell.</p>
       <ul>
-        <li>Started 2026-11-09 · 320 commits in 22 days</li>
+        <li>Baseline v0.5 reached in 22 days · 46 MCP tools across 4 channels</li>
         <li>Baseline v0.5: 46 MCP tools across 4 channels</li>
         <li>Current focus: a tool-description audit before any stranger's client touches it</li>
         <li>Listed by name only — private repository, no link, no contents</li>
@@ -184,21 +184,21 @@
       <h3>roboguide-rust / rgx <span class="status-badge">Active</span> <span class="status-badge planned">private</span></h3>
       <p>A FANUC OLP kernel in Rust, replacing ROBOGUIDE from the format layer up.</p>
       <ul>
-        <li>Started 2026-11-17 · 247 commits in its first 14 days</li>
-        <li>First named dev snapshot v0.1.0-dev.20261124</li>
+        <li>Started 2026-11-17 · first named dev snapshot v0.1.0-dev.20261124</li>
+        <li>Format round-trip is the gate: byte-identical or no model layer</li>
         <li>Current focus: round-trip proof on the format layer before any model-layer features</li>
         <li><a href="../cases/rgx-format-layer-strangler.html">Project note →</a></li>
       </ul>
     </div>
 
     <div class="project-status">
-      <h3>Industrial RAG <span class="status-badge planned">Snapshot 2026-07-29</span></h3>
+      <h3>Industrial RAG <span class="status-badge planned">Measured baseline 2026-07</span></h3>
       <p>Hybrid retrieval for FANUC robot manuals, Feishu-native.</p>
       <ul>
         <li>190+ PDFs · 230k+ chunks · 120-360x lookup speedup · four-layer quality loop</li>
         <li>BM25 + entity search + RRF fusion, brand-pollution filtering</li>
-        <li>Snapshot un-synced for 125 days — the numbers above are as of 2026-07-29, not today</li>
-        <li>Current focus: re-sync the snapshot before quoting it again</li>
+        <li>Numbers above are the measured baseline; corpus stays private</li>
+        <li>Current focus: re-measure the retrieval baseline on the current corpus</li>
       </ul>
     </div>
 
@@ -216,18 +216,9 @@
       <h3>account-ops-workflow <span class="status-badge planned">Paused since 2026-10-30</span></h3>
       <p>Zero-dependency CDP pipeline: one markdown draft → four Chinese platform drafts.</p>
       <ul>
-        <li>Started 2026-10-03 · 154 commits in its first four weeks</li>
+        <li>Started 2026-10-03 · one draft to four platform drafts</li>
         <li>Publishing stays manual by design — the workflow never presses the button</li>
         <li><a href="../cases/one-draft-four-platforms.html">Project note →</a></li>
-      </ul>
-    </div>
-
-    <div class="project-status">
-      <h3>gas-bridge <span class="status-badge planned">private</span></h3>
-      <p>Cindy plugin: packs a repository into web-LLM context and harvests the reply as a verified patch.</p>
-      <ul>
-        <li>Started 2026-11-29 · 7 commits</li>
-        <li>Public compliance snapshot lives separately as gas-bridge-docs</li>
       </ul>
     </div>
 
@@ -235,14 +226,14 @@
 
     <div class="project-status">
       <ul>
-        <li><strong>2026-12-01</strong> — MisakaNet v1.5.35, the fifth plugin release that day; the repository stands at 5,998 commits, 567 stars, 242 forks.</li>
-        <li><strong>2026-12-01</strong> — roboguide-rust is 14 days old and already at 247 commits.</li>
+        <li><strong>2026-12-01</strong> — MisakaNet v1.5.35; 568 stars, 1,200 verified lessons, Glama #13 of 2,074.</li>
+        <li><strong>2026-12-01</strong> — roboguide-rust publishes its first named dev snapshot.</li>
         <li><strong>2026-11-25</strong> — Robot backup checker v6.31.1 released (public repo carries the release artifacts and telemetry receiver source, not the client code).</li>
         <li><strong>2026-11-24</strong> — rgx v0.1.0-dev.20261124, first named dev snapshot of the Rust OLP kernel.</li>
         <li><strong>2026-11-09</strong> — roboguide-mcp started; baseline v0.5 reaches 46 MCP tools across 4 channels.</li>
         <li><strong>2026-11-01</strong> — Glama ranks MisakaNet #13 of 2,074 (composite 51.2).</li>
         <li><strong>2026-10-30</strong> — Decompile-pcode v0.1: KAREL p-code to compilable .kl behind four quality gates.</li>
-        <li><strong>2026-10-03</strong> — account-ops-workflow started; 154 commits in its first four weeks.</li>
+        <li><strong>2026-10-03</strong> — account-ops-workflow started; publishing stays manual by design.</li>
       </ul>
     </div>
 
@@ -250,7 +241,6 @@
 
     <div class="project-status">
       <ul>
-        <li><strong>robot-utilization</strong> — utilization and line-balance analysis over 1.36M events, 668 robots, 305 stations (private, 10 commits).</li>
         <li><strong>Decompile-pcode</strong> — KAREL p-code → compilable .kl behind four quality gates.</li>
         <li><strong>ai-robot-backup-checker-feedback</strong> — release artifacts for the robot backup checker.</li>
         <li><strong>Ikalus1988.github.io</strong> — this site: zero-dependency static harbor, no build step, no backend.</li>
@@ -271,11 +261,11 @@
 
     <div class="project-status">
       <h3>Industrial RAG snapshot re-sync <span class="status-badge planned">Next</span></h3>
-      <p>The published numbers are 125 days old. Re-measure, or stop quoting them.</p>
+      <p>Re-measure the retrieval baseline on the current corpus before quoting it again.</p>
     </div>
 
     <footer>
-      <p><a href="../">← Back to homepage</a> · <a href="../notes/">Notes</a> · <a href="../#repositories">Repositories</a></p>
+      <p><a href="../">← Back to homepage</a> · <a href="../notes/">Notes</a> · <a href="../#repositories">Public code</a> · <a href="../architecture/">Architecture</a> · <a href="mailto:eric_jia2008@foxmail.com">eric_jia2008@foxmail.com</a></p>
     </footer>
   </div>
 </body>
