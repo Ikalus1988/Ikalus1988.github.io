@@ -6,7 +6,7 @@ Core identity: auditable AI-agent infrastructure and industrial systems.
 
 Positioning: I build systems for AI agents, robots, and the pipelines between them — failure memory, industrial retrieval, and a format-first robot OLP kernel. Every answer, action and claim carries evidence, or it does not ship.
 
-Contact: eric_jia2008@foxmail.com · https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/ · https://github.com/Ikalus1988 · https://ikalus1988.github.io · https://x.com/emeifeng1990
+Contact: eric@misakanet.org · https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/ · https://github.com/Ikalus1988 · https://ikalus1988.github.io · https://x.com/emeifeng1990
 
 ## Core systems
 
