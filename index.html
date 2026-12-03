@@ -24,16 +24,16 @@
   {
     "@context": "https://schema.org",
     "@type": "Person",
-    "name": "Ikalus1988",
+    "name": "Eric (Ikalus)",
     "description": "I build auditable AI-agent infrastructure and industrial systems",
     "email": "mailto:eric@misakanet.org",
     "url": "https://ikalus1988.github.io",
-    "sameAs": ["https://github.com/Ikalus1988", "https://misakanet.org", "https://x.com/emeifeng1990"],
+    "sameAs": ["https://github.com/Ikalus1988", "https://misakanet.org", "https://x.com/emeifeng1990", "https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/"],
     "image": "https://ikalus1988.github.io/og.png",
     "knowsAbout": ["MCP Servers", "AI Agent Infrastructure", "Industrial RAG", "Failure Memory", "Automation-Resistant Engineering"],
     "mainEntityOfPage": {
       "@type": "WebSite",
-      "name": "Ikalus1988 · Personal Hub",
+      "name": "Eric (Ikalus) · Personal Hub",
       "description": "Architecture engineering logs, case studies, and live system pulse."
     }
   }
@@ -1277,7 +1277,6 @@
         <a href="activity/">Timeline</a>
         <a href="https://github.com/Ikalus1988" target="_blank" rel="noreferrer">GitHub</a>
         <a href="mailto:eric@misakanet.org">Contact</a>
-        <button class="lang-toggle" type="button" id="lang-toggle" aria-label="Switch language">中文</button>
         <button class="terminal-toggle" type="button" data-open-terminal>Terminal</button>
         <button class="terminal-toggle" type="button" id="theme-toggle" aria-label="Toggle light/dark mode">◐</button>
       </nav>
@@ -1323,10 +1322,8 @@
           <div class="profile-copy">
             <p class="kicker">AI Agent Infrastructure · Industrial Systems</p>
             <h1 id="profile-title">Eric (Ikalus)</h1>
-            <p class="identity lang-en">I build auditable systems for AI agents, robots, and the pipelines between them.</p>
-            <p class="identity lang-zh">给 Agent、机器人和它们之间的管道，构建可审计的系统。</p>
-            <p class="claim lang-en">Failure memory that agents can search, retrieval over industrial manuals, and a format-first kernel for a robot cell simulator. Every answer, action and claim carries evidence — or it does not ship.</p>
-            <p class="claim lang-zh">可检索的失败记忆、工业手册的检索层，以及从文件格式层重建的机器人离线编程内核。每个答案、每个动作、每条结论都带证据，否则不发布。</p>
+            <p class="identity">I build auditable systems for AI agents, robots, and the pipelines between them.</p>
+            <p class="claim">Failure memory that agents can search, retrieval over industrial manuals, and a format-first kernel for a robot cell simulator. Every answer, action and claim carries evidence — or it does not ship.</p>
             <div class="hero-actions">
               <span class="contact-note">Open to Staff / AI-Infrastructure roles</span>
               <a class="contact-mail" href="mailto:eric@misakanet.org">eric@misakanet.org</a>
@@ -1715,7 +1712,8 @@
         'Email:     eric@misakanet.org',
         'GitHub:    https://github.com/Ikalus1988',
         'Portfolio: https://ikalus1988.github.io',
-        'MisakaNet: https://misakanet.org'
+        'MisakaNet: https://misakanet.org',
+        'LinkedIn: https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E8%B4%BE-8b81b9104/'
       ],
       misaka: [
         'Project: MisakaNet',
@@ -1734,9 +1732,9 @@
         'Chunks: 230k+',
         'Lookup Speedup: 120-360x',
         'Quality Loop: 4 layers',
-        'Code Status: Semi-Private / Architectural Archive',
-        'Data Status: Proprietary data scrubbed',
-        'Archive: private — name only, no link'
+        'Code Status: private; design and baseline public',
+        'Data Status: proprietary corpus; not republished',
+        'Boundary: name and design only; no code or corpus'
       ]
     };
 
@@ -1839,7 +1837,8 @@
           '  2026-12-01  MisakaNet v1.5.35 · 568 stars · 1,200 lessons',
           '  2026-11-25  robot backup checker v6.31.1',
           '  2026-11-24  rgx first named dev snapshot',
-          '  2026-11-09  roboguide-mcp baseline v0.5 · 46 tools / 4 channels',
+          '  2026-11-30  roboguide-mcp baseline v0.5 · 46 tools / 4 channels',
+          '  2026-11-09  roboguide-mcp started',
           '  2026-11-01  Glama: MisakaNet #13 of 2,074',
           '  2026-10-30  Decompile-pcode v0.1',
           '  2026-07-02  Industrial RAG v1.0'
@@ -1925,7 +1924,7 @@
         '[PULSE] Checking MisakaNet snapshot... PASS.',
         '[PULSE] Node heartbeat sample: simulated latency 14ms.',
         '[PULSE] Auditing low-quality automation boundary... PASS.',
-        '[PULSE] Industrial RAG quality loop status... SNAPSHOT_ONLY.',
+        '[PULSE] Industrial RAG quality loop status... BASELINE_2026_07.',
         '[PULSE] Static site integrity: Zero-Dep Core Engine online.'
       ];
       lines.forEach((line, index) => {
@@ -1965,22 +1964,6 @@
     });
 
 
-
-    // Language toggle (EN default; one lightweight switch, no line-by-line bilingual stacking)
-    const langToggle = document.getElementById('lang-toggle');
-    const SITE_LANG_KEY = 'site-lang';
-    function applyLang(lang) {
-      document.documentElement.dataset.lang = lang;
-      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
-      langToggle.textContent = lang === 'zh' ? 'EN' : '中文';
-      langToggle.setAttribute('aria-label', lang === 'zh' ? 'Switch to English' : '切换到中文');
-    }
-    applyLang(localStorage.getItem(SITE_LANG_KEY) === 'zh' ? 'zh' : 'en');
-    langToggle.addEventListener('click', () => {
-      const next = document.documentElement.dataset.lang === 'zh' ? 'en' : 'zh';
-      applyLang(next);
-      localStorage.setItem(SITE_LANG_KEY, next);
-    });
 
     // Theme toggle
     const themeToggle = document.getElementById('theme-toggle');

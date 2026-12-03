@@ -95,9 +95,10 @@
   ],
   "milestones": [
     { "date": "2026-12-01", "event": "MisakaNet v1.5.35; 568 stars, 1,200 verified lessons, Glama #13 of 2,074." },
-    { "date": "2026-12-01", "event": "rgx publishes its first named dev snapshot." },
+    { "date": "2026-11-30", "event": "roboguide-mcp baseline v0.5: 46 MCP tools across 4 channels." },
     { "date": "2026-11-25", "event": "Robot backup checker v6.31.1 released." },
-    { "date": "2026-11-09", "event": "roboguide-mcp baseline v0.5: 46 MCP tools across 4 channels." },
+    { "date": "2026-11-24", "event": "rgx publishes its first named dev snapshot (v0.1.0-dev.20261124)." },
+    { "date": "2026-11-09", "event": "roboguide-mcp started." },
     { "date": "2026-11-01", "event": "Glama ranks MisakaNet #13 of 2,074 (composite 51.2)." },
     { "date": "2026-10-30", "event": "Decompile-pcode v0.1 — KAREL p-code to recompilable .kl behind four quality gates." },
     { "date": "2026-07-02", "event": "Industrial RAG v1.0 — measured knowledge baseline." }

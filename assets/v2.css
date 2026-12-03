@@ -4,29 +4,8 @@
    - 系统指标取代 commit 计数：★ / lessons / chunks / tools / 排名
    - 架构案例区（脱敏图 + trade-off + benchmark）
    - 公开仓索引（只列可验证的公开仓）
-   - EN / 中文 轻量切换（默认 EN，不逐句堆叠）
+   - 纯英文（EN/中文切换已按最终评审移除）
    ===================================================================== */
-
-/* ---------- 语言切换 ---------- */
-html[data-lang="en"] .lang-zh { display: none !important; }
-html[data-lang="zh"] .lang-en { display: none !important; }
-
-.lang-toggle {
-  border: 1px solid var(--border);
-  color: var(--muted);
-  background: transparent;
-  font: inherit;
-  cursor: pointer;
-  padding: 5px 10px;
-  border-radius: 999px;
-  letter-spacing: 0.02em;
-}
-.lang-toggle:hover,
-.lang-toggle:focus-visible {
-  color: var(--green);
-  border-color: var(--green-2);
-  outline: none;
-}
 
 /* ---------- 首屏 ---------- */
 .hero { padding: 36px 0 30px; }

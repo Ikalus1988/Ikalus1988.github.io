@@ -13,11 +13,11 @@
 | 5 · pinned repos | Current pins are MisakaNet, misakanet-core, pre-commit-dco, Decompile-pcode, Ikalus1988.github.io. `ai-robot-backup-checker-feedback` is not pinned. Added one-line English descriptions to MisakaNet / Decompile-pcode / pre-commit-dco / pensieve / the site / the profile repo. Added `.gitattributes` to Decompile-pcode so archived HTML reports stop counting as its primary language. |
 | 6 · contact funnel | Email (`eric@misakanet.org`) and LinkedIn in the hero, contact strip, footer and machine surfaces; also in the profile README. |
 | 7 · adversarial tone | Retitled the pre-commit case to “43 lines, zero dependencies”; replaced “Beat pre-commit’s core team” and “strangling ROBOGUIDE” with trade-off framing; kept the technical comparison table. |
-| 8 · bilingual + first screen | Default language is English. One lightweight EN / 中文 toggle (localStorage) switches the hero and key copy; removed line-by-line duplication. ASCII avatar is 260 px wide / 220 px tall on desktop and hidden under 768 px. At 1440×900, contact is at y≈680 — who + three systems + contact are above the fold. |
+| 8 · bilingual + first screen | Pure English. The earlier EN / 中文 toggle was removed after final review: it only translated two hero lines, so the button promised more than it delivered. ASCII avatar is 260 px wide / 220 px tall on desktop and hidden under 768 px. At 1366×768 and 1440×900, contact is at y≈680 — who + three systems + contact are above the fold. |
 
 ## New / touched files
 
-- `assets/v2.css` — systems grid, architecture cards, public-code index, contact strip, language toggle, compact hero.
+- `assets/v2.css` — systems grid, architecture cards, public-code index, contact strip, compact hero.
 - `architecture/index.html` — three architecture case studies (no private links).
 - `activity/index.html` — dated milestones + build windows, no commit totals.
 - `now/index.html`, `notes/index.html` — commit counts and stale-snapshot language removed.
@@ -29,8 +29,9 @@
 - Live pages return 200: `/`, `/architecture/`, `/activity/`, `/now/`, `/notes/`.
 - `grep` over all live pages: 0 hits for `3,200`, `2,416`, `5,998`, `247 commits`, `320 commits`, `154 commits`, `un-synced`, `strangling`, `Beat pre-commit`.
 - CDP overflow check at 390 / 768 / 1440: `scrollWidth == innerWidth`, 0 overflowing elements on `/`, `/architecture/`, `/activity/`, `/now/`, `/notes/`.
-- Language toggle: `data-lang` switches en→zh, Chinese claim becomes visible, English hides, label flips to `EN`.
+- Language toggle: removed. No `lang-toggle` / `lang-zh` / `lang-en` / `data-lang` references remain; `node --check` passes on the inline script.
 - Internal link checker over all HTML files: 0 broken relative links.
+- Final-review fixes: rgx first snapshot unified to 2026-11-24; roboguide-mcp split into start 2026-11-09 / baseline v0.5 2026-11-30; JSON-LD name is `Eric (Ikalus)`; `/notes` and `/activity` carry email + LinkedIn; terminal no longer says `Semi-Private` / `SNAPSHOT_ONLY`.
 
 ## Remaining / owner action
 
