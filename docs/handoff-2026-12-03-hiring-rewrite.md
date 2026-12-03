@@ -44,3 +44,19 @@
 ## Boundary
 
 Private systems stay name/design-only. No private repository links, no customer fixtures, no commit totals as a quality signal.
+
+## Round 2 (2026-12-03, after the Gemini re-review)
+
+Commit `a03d445`.
+
+| Fix | Where |
+|---|---|
+| Regenerated all 13 share cards with `Eric (Ikalus)` + `eric@misakanet.org` (old cards predated the rename) | `og.png`, `og/*.png`, generator `D:/tmp/genog.mjs` |
+| rgx "fourteen days" → "seven days" (2026-11-17 → 2026-11-24 is 7) | `cases/rgx-format-layer-strangler.html` |
+| Dropped leftover Chinese (`分割线17/20/21`, `方案A`) | `cases/openclaw-error-handler-pr-battle.html` |
+| Terminal milestones back in reverse-chronological order (11-30 before 11-24) | `index.html` |
+| Removed the duplicated `Baseline v0.5` line; roadmap renamed to "plugin v2" | `now/index.html` |
+| Identity in og/twitter meta, manifest developer, llms title, page titles | `index.html`, `manifest.json`, `llms.txt`, `architecture/`, `activity/` |
+| `6,074 Clones` moved off the homepage into `/notes`; homepage heading → "Engineering notes & postmortems"; two linkless cards removed (16 notes) | `index.html`, `notes/index.html` |
+
+**Open item (not changed, needs a decision):** the site still says plugin `v1.5.35`; the latest GitHub release is `v1.5.39` (2026-12-03). Updating it is a data edit, so it was left for the owner.
