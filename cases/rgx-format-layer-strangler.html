@@ -103,7 +103,7 @@
     <p>You do not replace a cell simulator that has been in production for decades by rewriting it. You replace its file formats, one at a time, and let the old tool keep reading the new files until it has nothing left to do.</p>
   </blockquote>
 
-  <p>On <strong>2026-11-17</strong> a new private repository appeared on my account: <code>roboguide-rust</code>, the home of <strong>rgx</strong> — a FANUC OLP kernel written in Rust, built to replace ROBOGUIDE starting from the format layer and working upward. Fourteen days later it published its first named dev snapshot, <code>v0.1.0-dev.20261124</code> (2026-11-24): a format layer and a kernel skeleton.</p>
+  <p>On <strong>2026-11-17</strong> a new private repository appeared on my account: <code>roboguide-rust</code>, the home of <strong>rgx</strong> — a FANUC OLP kernel written in Rust, built to replace ROBOGUIDE starting from the format layer and working upward. Seven days later it published its first named dev snapshot, <code>v0.1.0-dev.20261124</code> (2026-11-24): a format layer and a kernel skeleton.</p>
 
   <h2>What it is</h2>
 
@@ -125,7 +125,7 @@
   <p>Construction speed is not correctness. I wrote a whole piece about this after auditing MisakaNet's history: <a href="/cases/what-3775-commits-actually-buy.html">What a public build log actually buys</a> — most of the log was machine bookkeeping, and the number that mattered was four deliverables a person could use. The same discipline applies here. A repository being built fast says nothing about whether the format round-trip is correct.</p>
 
   <div class="verdict">
-    <p><strong>What actually shipped in those 14 days:</strong> a first named snapshot (<code>v0.1.0-dev.20261124</code>) and a kernel skeleton that parses and writes the formats it targets. That is a foundation, not a replacement. The claim I am willing to make is the small one: the format layer exists, and it is versioned.</p>
+    <p><strong>What actually shipped in those seven days:</strong> a first named snapshot (<code>v0.1.0-dev.20261124</code>) and a kernel skeleton that parses and writes the formats it targets. That is a foundation, not a replacement. The claim I am willing to make is the small one: the format layer exists, and it is versioned.</p>
   </div>
 
   <h2>Why a private repository, on a site that lists it</h2>

@@ -1,6 +1,6 @@
 {
   "schema_version": "misaka-manifest-v3",
-  "developer": "Ikalus1988",
+  "developer": "Eric (Ikalus)",
   "core_identity": "Auditable AI-agent infrastructure and industrial systems",
   "last_updated": "2026-12",
   "contact": {
@@ -30,7 +30,8 @@
         "lessons": "1,200 verified",
         "clients": 13,
         "ranking": "Glama #13 of 2,074 (composite 51.2)",
-        "version": "v1.5.35"
+        "version": "plugin v1.5.35",
+        "pypi_package_version": "3.24.0"
       },
       "evidence": [
         "Provenance gate in CI: a cited source must resolve",

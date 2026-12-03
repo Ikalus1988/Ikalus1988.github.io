@@ -1,6 +1,6 @@
-This file is a condensed, machine-readable overview of Ikalus1988's systems and the public evidence behind them.
+This file is a condensed, machine-readable overview of Eric (Ikalus)'s systems and the public evidence behind them.
 
-# Ikalus1988
+# Eric (Ikalus)
 
 Core identity: auditable AI-agent infrastructure and industrial systems.
 
@@ -13,7 +13,7 @@ Contact: eric@misakanet.org · https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E
 MisakaNet — failure-memory MCP server for coding agents. Git-backed verified lessons, a provenance gate in CI (a cited source must resolve), four required checks on main, and an open corpus plus benchmark query sets with per-file SHA-256.
 - Site: https://misakanet.org
 - Repository: https://github.com/Ikalus1988/MisakaNet
-- Metrics: 1,200 verified lessons · 568 stars · 13 hosted clients · Glama #13 of 2,074 · v1.5.35
+- Metrics: 1,200 verified lessons · 568 stars · 13 hosted clients · Glama #13 of 2,074 · plugin v1.5.35 (PyPI package 3.24.0)
 
 Industrial RAG — Feishu-native hybrid retrieval over FANUC robot manuals.
 - Architecture case study: https://ikalus1988.github.io/architecture/#rag

@@ -134,9 +134,9 @@
 }</code></pre>
   <p>Plus three hardening passes from ClawSweeper:</p>
   <ul>
-    <li><strong>Round 1 (分割线17):</strong> Added <code>## Real behavior proof</code> heading wrapper for policy compliance</li>
-    <li><strong>Round 2 (分割线20):</strong> <code>stdio: "ignore"</code> — full fire-and-forget, no terminal coupling</li>
-    <li><strong>Round 3 (分割线21):</strong> <code>env: { PATH: process.env.PATH }</code> — block secret inheritance, only expose PATH</li>
+    <li><strong>Round 1 (review line 17):</strong> Added <code>## Real behavior proof</code> heading wrapper for policy compliance</li>
+    <li><strong>Round 2 (review line 20):</strong> <code>stdio: "ignore"</code> — full fire-and-forget, no terminal coupling</li>
+    <li><strong>Round 3 (review line 21):</strong> <code>env: { PATH: process.env.PATH }</code> — block secret inheritance, only expose PATH</li>
   </ul>
   <p>ClawSweeper verdict: <span class="badge badge-gold">🦐 gold shrimp</span></p>
 
@@ -170,7 +170,7 @@
     <li class="done">2026-06-14 <span>Gemini v1 proposal (shell:true + stdin)</span></li>
     <li class="fail">2026-06-15 <span>minimax M3 audit: 7 issues, 2 blocking</span></li>
     <li class="done">2026-06-15 <span>v2 fix: shell:false + argv + RAW opt-in</span></li>
-    <li class="done">2026-06-16 00:38 <span>方案A decision: remove RAW entirely</span></li>
+    <li class="done">2026-06-16 00:38 <span>Option A decision: remove RAW entirely</span></li>
     <li class="done">2026-06-16 01:02 <span>fatal-error-hooks-rawless.ts committed</span></li>
     <li class="fail">2026-06-16 ~10:00 <span>ClawSweeper: missing Real behavior proof heading</span></li>
     <li class="done">2026-06-16 14:13 <span>PR body v3.1 PATCHed → policy passed</span></li>
