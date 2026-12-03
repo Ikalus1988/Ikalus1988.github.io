@@ -13,7 +13,7 @@ Contact: eric@misakanet.org · https://www.linkedin.com/in/%E6%81%92%E9%BE%99-%E
 MisakaNet — failure-memory MCP server for coding agents. Git-backed verified lessons, a provenance gate in CI (a cited source must resolve), four required checks on main, and an open corpus plus benchmark query sets with per-file SHA-256.
 - Site: https://misakanet.org
 - Repository: https://github.com/Ikalus1988/MisakaNet
-- Metrics: 1,200 verified lessons · 568 stars · 13 hosted clients · Glama #13 of 2,074 · plugin v1.5.35 (PyPI package 3.24.0)
+- Metrics: 1.2k+ verified lessons · 568 stars · 13 hosted clients · Glama #13 of 2,074 · plugin v1.5.35 (PyPI package 3.24.0)
 
 Industrial RAG — Feishu-native hybrid retrieval over FANUC robot manuals.
 - Architecture case study: https://ikalus1988.github.io/architecture/#rag
@@ -58,7 +58,7 @@ roboguide-mcp — MCP remote control for FANUC ROBOGUIDE cells.
 
 ## Milestones
 
-- 2026-12-01 — MisakaNet v1.5.35; 568 stars, 1,200 verified lessons, Glama #13 of 2,074.
+- 2026-12-01 — MisakaNet v1.5.35; 568 stars, 1.2k+ verified lessons, Glama #13 of 2,074.
 - 2026-11-30 — roboguide-mcp baseline v0.5: 46 MCP tools across 4 channels.
 - 2026-11-25 — Robot backup checker v6.31.1 released.
 - 2026-11-24 — rgx publishes its first named dev snapshot (v0.1.0-dev.20261124).
