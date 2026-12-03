@@ -21,6 +21,8 @@ Industrial RAG — Feishu-native hybrid retrieval over FANUC robot manuals.
 - Metrics: 190+ PDFs · 230k+ chunks · 120–360× lookup speedup · four-layer quality loop · baseline measured 2026-07-02
 - Boundary: corpus private; design and baseline public
 
+Both systems below are layers of the same **ROBOGUIDE stack**: rgx owns the file format, roboguide-mcp exposes it to agents.
+
 rgx / roboguide-rust — a format-first FANUC OLP kernel in Rust.
 - Architecture case study: https://ikalus1988.github.io/architecture/#rgx
 - Started 2026-11-17 · first dev snapshot v0.1.0-dev.20261124

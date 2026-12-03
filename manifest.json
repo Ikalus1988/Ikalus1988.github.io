@@ -55,6 +55,7 @@
     {
       "name": "rgx / roboguide-rust",
       "role": "Architect / Builder",
+      "stack": "ROBOGUIDE stack",
       "type": "format-first FANUC OLP kernel in Rust",
       "visibility": "private",
       "started": "2026-11-17",
@@ -68,6 +69,7 @@
     {
       "name": "roboguide-mcp",
       "role": "Architect / Builder",
+      "stack": "ROBOGUIDE stack",
       "type": "MCP remote control for FANUC ROBOGUIDE cells",
       "visibility": "private",
       "started": "2026-11-09",
